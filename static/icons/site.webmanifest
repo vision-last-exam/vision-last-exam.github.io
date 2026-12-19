@@ -1,0 +1,24 @@
+{
+  "name": "Vision’s Last Exam",
+  "short_name": "VLE",
+  "icons": [
+    {
+      "src": "./icon-192.png?v=bea941610841",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png?v=4223d03d5ecd",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0B57D0",
+  "background_color": "#F8FAFD",
+  "display": "browser",
+  "id": "../../",
+  "start_url": "../../",
+  "scope": "../../",
+  "lang": "en",
+  "description": "A benchmark for visual perception, tracking and inverse decoding in multimodal agents."
+}

@@ -1,0 +1,23 @@
+# Vision’s Last Exam (VLE)
+
+> Vision’s Last Exam is a benchmark by Freedom AI. It asks whether a single multimodal agent can extract information from images and silent video that trained observers cannot reliably recover, even with replay, slow motion and zoom.
+
+The answer must be recoverable from the pixels. Independent measurements or records establish ground truth. A deterministic verifier checks the agent’s JSON answer. A task earns 1 only when every required condition is met and 0 otherwise.
+
+## Benchmark
+
+- [Overview](https://vision-last-exam.github.io/#overview): What VLE measures and how tasks are selected.
+- [Task categories](https://vision-last-exam.github.io/tasks/): Superhuman Sensory Perception, Hyper-Capacity Tracking and Superhuman Inverse Decoding.
+- [Grading](https://vision-last-exam.github.io/#grading): Verification and binary scoring.
+
+## Public examples
+
+- [Superhuman Sensory Perception](https://vision-last-exam.github.io/#demo-sensing): Recover notes from vibrating guitar strings or read distant text on a sailboat.
+- [Hyper-Capacity Tracking](https://vision-last-exam.github.io/#demo-tracking): Count balls hidden under stacked bowls, track shuffled cards or reconstruct a masked cube face.
+- [Superhuman Inverse Decoding](https://vision-last-exam.github.io/#demo-decoding): Recover handwriting from pen motion or identify airfoil configurations from smoke trails.
+
+## Citation and release status
+
+- [Suggested citation](https://vision-last-exam.github.io/#citation): Freedom AI. Vision’s Last Exam. 2026.
+
+The examples show reference answers. Official VLE scores and model traces have not been released. The preview rankings and team profiles are placeholders.

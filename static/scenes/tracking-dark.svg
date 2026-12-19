@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="glow" r="50%"><stop offset="0%" stop-color="#1859d3" stop-opacity="0.46"/><stop offset="50%" stop-color="#1859d3" stop-opacity="0.22"/><stop offset="100%" stop-color="#1859d3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="orbit" x1="0%" y1="10%" x2="95%" y2="50%"><stop offset="0%" stop-color="#5adfff" stop-opacity="0.36"/><stop offset="25%" stop-color="#68a1ff" stop-opacity="0.85"/><stop offset="50%" stop-color="#a7d5ff" stop-opacity="0.98"/><stop offset="75%" stop-color="#68a1ff" stop-opacity="0.68"/><stop offset="100%" stop-color="#5adfff" stop-opacity="0.23"/></linearGradient>
+  </defs>
+  <g>
+    <g id="trails" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="200" cy="155" rx="235" ry="170" fill="url(#glow)"/><ellipse cx="209" cy="150" rx="151" ry="41" transform="rotate(-49 209 150)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="208.9" cy="152.1" rx="150" ry="44.1" transform="rotate(-46 208.9 152.1)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="208.7" cy="154" rx="149.1" ry="47.2" transform="rotate(-42.9 208.7 154)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="208.3" cy="155.7" rx="148.1" ry="50.2" transform="rotate(-39.9 208.3 155.7)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="207.8" cy="156.9" rx="147.2" ry="53" transform="rotate(-36.8 207.8 156.9)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="207.1" cy="157.7" rx="146.2" ry="55.6" transform="rotate(-33.8 207.1 157.7)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="206.4" cy="158" rx="145.3" ry="58" transform="rotate(-30.8 206.4 158)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="205.5" cy="157.7" rx="144.3" ry="60" transform="rotate(-27.7 205.5 157.7)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="204.5" cy="156.9" rx="143.3" ry="61.8" transform="rotate(-24.7 204.5 156.9)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="203.4" cy="155.7" rx="142.4" ry="63.2" transform="rotate(-21.6 203.4 155.7)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="202.3" cy="154" rx="141.4" ry="64.2" transform="rotate(-18.6 202.3 154)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="201.2" cy="152.1" rx="140.5" ry="64.8" transform="rotate(-15.5 201.2 152.1)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="200" cy="150" rx="139.5" ry="65" transform="rotate(-12.5 200 150)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="198.8" cy="147.9" rx="138.5" ry="64.8" transform="rotate(-9.5 198.8 147.9)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="197.7" cy="146" rx="137.6" ry="64.2" transform="rotate(-6.4 197.7 146)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="196.6" cy="144.3" rx="136.6" ry="63.2" transform="rotate(-3.4 196.6 144.3)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="195.5" cy="143.1" rx="135.7" ry="61.8" transform="rotate(-0.3 195.5 143.1)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="194.5" cy="142.3" rx="134.7" ry="60" transform="rotate(2.7 194.5 142.3)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="193.6" cy="142" rx="133.8" ry="58" transform="rotate(5.8 193.6 142)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="192.9" cy="142.3" rx="132.8" ry="55.6" transform="rotate(8.8 192.9 142.3)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="192.2" cy="143.1" rx="131.8" ry="53" transform="rotate(11.8 192.2 143.1)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="191.7" cy="144.3" rx="130.9" ry="50.2" transform="rotate(14.9 191.7 144.3)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="191.3" cy="146" rx="129.9" ry="47.2" transform="rotate(17.9 191.3 146)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="191.1" cy="147.9" rx="129" ry="44.1" transform="rotate(21 191.1 147.9)" stroke="url(#orbit)" stroke-width="1.1"/>
+      <ellipse cx="191" cy="150" rx="128" ry="41" transform="rotate(24 191 150)" stroke="url(#orbit)" stroke-width="1.1"/><circle cx="119.4" cy="267.1" r="5" fill="#e3f6ff" stroke="#1e1f20" stroke-width="1.6"/><circle cx="231.6" cy="210.4" r="4.5" fill="#68a1ff" stroke="#1e1f20" stroke-width="1.6"/><circle cx="76" cy="143.2" r="6" fill="#e3f6ff" stroke="#1e1f20" stroke-width="1.6"/><circle cx="303.4" cy="118" r="4" fill="#68a1ff" stroke="#1e1f20" stroke-width="1.6"/><circle cx="299.6" cy="210" r="7" fill="#e3f6ff" stroke="#1e1f20" stroke-width="1.6"/><circle cx="85.6" cy="128.8" r="3.5" fill="#68a1ff" stroke="#1e1f20" stroke-width="1.6"/><circle cx="230" cy="71.2" r="4" fill="#e3f6ff" stroke="#1e1f20" stroke-width="1.6"/></g>
+  </g>
+  <g transform="translate(312.6 45.9)">
+    <g id="focus" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="9" fill="#68a1ff" stroke="#1e1f20" stroke-width="2.4"/><circle r="16" stroke="#68a1ff" stroke-width="1.1"/></g>
+  </g>
+</svg>
