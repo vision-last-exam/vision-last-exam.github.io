@@ -4,4 +4,4 @@
 
 ## Acknowledgments
 
-We adapted the website design and interactions from [Physical-Engineering’s Last Exam (PLE)](https://ple-bench.com/). The leaderboard preview also uses PLE’s public development set results.
+We adapted the website design and interactions from [Physical-Engineering’s Last Exam (PLE)](https://ple-bench.com/).
