@@ -117,12 +117,14 @@ async function load() {
     if (!runs.length) return;
     choices(task, [...new Set(runs.map(r => r.task))]);
     chooseTask();
+    byId("content").classList.remove("coming-soon");
     byId("notice").hidden = true;
     byId("player").hidden = false;
   } catch (error) {
     console.error(error);
+    byId("notice").classList.add("load-error");
     byId("status").textContent = "Unable to load replays";
-    byId("message").textContent = "Please try again later.";
+    byId("message").hidden = false;
   }
 }
 load();

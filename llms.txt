@@ -1,13 +1,13 @@
 # Vision’s Last Exam (VLE)
 
-> Vision’s Last Exam is a benchmark by Freedom AI. It asks whether a single multimodal agent can extract information from images and silent video that trained observers cannot reliably recover, even with replay, slow motion and zoom.
+> Vision’s Last Exam is a benchmark by Freedom AI. It asks whether a single multimodal agent can recover information that trained observers miss even with replay, slow motion and zoom.
 
-The answer must be recoverable from the pixels. Independent measurements or records establish ground truth. A deterministic verifier checks the agent’s JSON answer. A task earns 1 only when every required condition is met and 0 otherwise.
+Each task requires visual evidence from images or video. Some tasks also include audio. Independent measurements or records establish ground truth. A deterministic verifier checks the agent’s JSON answer. A task earns 1 only when every required condition is met and 0 otherwise.
 
 ## Benchmark
 
 - [Overview](https://vision-last-exam.github.io/#overview): What VLE measures and how tasks are selected.
-- [Task categories](https://vision-last-exam.github.io/tasks/): Superhuman Sensory Perception, Hyper-Capacity Tracking and Superhuman Inverse Decoding.
+- [Tasks](https://vision-last-exam.github.io/tasks/): 122 tasks across 3 categories and 12 domains. Superhuman Sensory Perception has 33 tasks, Hyper-Capacity Tracking has 26 and Superhuman Inverse Decoding has 63.
 - [Grading](https://vision-last-exam.github.io/#grading): Verification and binary scoring.
 
 ## Public examples
@@ -20,4 +20,4 @@ The answer must be recoverable from the pixels. Independent measurements or reco
 
 - [Suggested citation](https://vision-last-exam.github.io/#citation): Freedom AI. Vision’s Last Exam. 2026.
 
-The examples show reference answers. Official VLE scores and model traces have not been released. The preview rankings and team profiles are placeholders.
+The examples show reference answers. Official VLE scores and model traces have not been released. The preview rankings are placeholders.

@@ -1,0 +1,7 @@
+@media (prefers-reduced-motion: no-preference) {
+  .blog-folio { transform-origin: center 86%; transform-box: view-box; animation: unfold .94s cubic-bezier(.18,.8,.25,1) both; }
+  .blog-leaves { transform-origin: center 48%; transform-box: view-box; animation: lift-leaf 1.2s .18s ease-out both; }
+  .blog-stars { animation: arrive .85s .5s both; }
+}
+@keyframes unfold { from { opacity: 0; transform: scale(.55,.78); } }
+@keyframes lift-leaf { from { opacity: 0; transform: rotate(13deg); } }

@@ -108,7 +108,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../static/style.css?v=1139dad3aa12">
+  <link rel="stylesheet" href="../static/style.css?v=b1ac0b7fe55a">
   <script type="module" src="../static/js/splash.js?v=3927a1774829"></script>
   <script type="importmap">{"imports": {"../static/js/stage.js": "../static/js/stage.js?v=b76aface31e7", "../static/js/scenes.js": "../static/js/scenes.js?v=8c5c63edf3de", "../static/vendor/three/three.min.js": "../static/vendor/three/three.min.js?v=26be961efb92"}}</script>
   
@@ -131,7 +131,7 @@
     <span class="w"><span>Vision’s</span> <span>Last Exam</span></span>
   </a>
   <nav class="tabs" aria-label="Sections">
-    <a href="../">Benchmark</a><a href="../leaderboard/" aria-current="page">Leaderboard</a><a href="../tasks/">Tasks</a><a href="../replays/">Replays</a>
+    <a href="../">Benchmark</a><a href="../leaderboard/" aria-current="page">Leaderboard</a><a href="../tasks/">Tasks</a><a href="../replays/">Replays</a><a href="../blog/">Blog</a>
   </nav>
   <button type="button" class="theme-switch" aria-pressed="false" aria-label="Dark theme">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none"
@@ -149,12 +149,12 @@
     <h1>Leaderboard</h1>
     <div>
       
-      <p class="lb-summary">VLE compares model and harness pairs by score, cost, and runtime.</p>
+      <p class="lb-summary">This leaderboard preview compares model and harness pairs by score, cost and runtime.</p>
       
     </div>
     
     <dl class="lb-spec">
-      <div><dt>Tasks</dt><dd>X in X categories</dd></div>
+      <div><dt>Tasks</dt><dd>122 in 3 categories</dd></div>
       <div><dt>Runs</dt><dd>X per pair</dd></div>
       <div><dt>Time limit</dt><dd>2 hours per task</dd></div>
       <div><dt>Scoring</dt><dd>Deterministic verifier</dd></div>
@@ -1698,7 +1698,7 @@
       
       
       
-      <li><span class="lead">Different pairs lead different disciplines:</span> <b>Gemini 4 Carbon</b> (opencode) in structural, <b>Opus 5.5</b> (codex) in civil, <b>Gemini 4 Neon</b> (codex) in electrical and <b>Gemini 4 Neon</b> (openhands) in mechanical.</li>
+      <li><span class="lead">Inverse decoding accounts for over half of VLE.</span> Of the 122 tasks, <b>63</b> test inverse decoding, <b>33</b> test sensory perception and <b>26</b> test tracking.</li>
       
     </ul>
   </div>
@@ -1718,7 +1718,7 @@
         <button type="button" data-show="score" aria-pressed="true">Score</button><button type="button" data-show="cost" aria-pressed="false">Cost</button><button type="button" data-show="time" aria-pressed="false">Time</button>
       </div>
       
-      <label class="pick"><span class="lab">Discipline</span>
+      <label class="pick" hidden><span class="lab">Discipline</span>
         <select data-domain>
           <option value="">Overall</option>
           <option value="structural">Structural engineering</option><option value="civil">Civil engineering</option><option value="electrical">Electrical engineering</option><option value="mechanical">Mechanical engineering</option>
@@ -1735,7 +1735,7 @@
         <th class="num own" title="A harness only this model runs">Additional</th>
       </tr></thead>
       
-      <tbody data-set="dev" data-domain="" data-tasks="X">
+      <tbody data-set="dev" data-domain="">
         
         <tr class="first" data-model="Gemini 4 Neon">
           <td class="rank">1</td>
@@ -2406,7 +2406,7 @@
         
       </tbody>
       
-      <tbody data-set="dev" data-domain="structural" data-tasks="X" hidden>
+      <tbody data-set="dev" data-domain="structural" hidden>
         
         <tr class="first" data-model="Gemini 4 Carbon">
           <td class="rank">1</td>
@@ -3077,7 +3077,7 @@
         
       </tbody>
       
-      <tbody data-set="dev" data-domain="civil" data-tasks="X" hidden>
+      <tbody data-set="dev" data-domain="civil" hidden>
         
         <tr class="first" data-model="Claude Opus 5.5">
           <td class="rank">1</td>
@@ -3748,7 +3748,7 @@
         
       </tbody>
       
-      <tbody data-set="dev" data-domain="electrical" data-tasks="X" hidden>
+      <tbody data-set="dev" data-domain="electrical" hidden>
         
         <tr class="first" data-model="Gemini 4 Neon">
           <td class="rank">1</td>
@@ -4419,7 +4419,7 @@
         
       </tbody>
       
-      <tbody data-set="dev" data-domain="mechanical" data-tasks="X" hidden>
+      <tbody data-set="dev" data-domain="mechanical" hidden>
         
         <tr class="first" data-model="Gemini 4 Neon">
           <td class="rank">1</td>
@@ -5098,7 +5098,7 @@
     <ul class="lb-card-foot lb-notes">
       <li class="heat-key"><i class="ramp" aria-hidden="true"></i>A stronger shade marks a higher score, cost, or time.</li>
       <li>Models rank by their best harness (bold). <i class="native" aria-hidden="true"></i>marks a model's native harness. The harness average covers the 21 models scored on every harness.</li>
-      <li><span data-count>X</span> tasks. Scores range from 0 to 1.</li>
+      <li>Scores range from 0 to 1.</li>
       <li>Additional, a harness only that model runs: Grok 4.7 (grok-build), DeepSeek-V4.1-Flash (dsh); codex only: GPT 6 Astra.</li>
       <li>Cost and time are per-task averages (≈ estimated cost; † no prompt caching).</li>
     </ul>
@@ -5175,7 +5175,7 @@
       const tables = [...card.querySelectorAll("table[data-set]")], bodies = [...card.querySelectorAll("tbody[data-set]")];
       const pick = bar.querySelector("select[data-domain]"), modes = [...bar.querySelectorAll("button[data-show]")];
       const top = root.querySelector(".lb-pickbar"), model = root.querySelector("select[data-model]");
-      const count = card.querySelector("[data-count]"), sets = [...bar.querySelectorAll("button[data-set]")];
+      const sets = [...bar.querySelectorAll("button[data-set]")];
       let set = bodies[0].dataset.set, mode = "score";
       const show = () => {
         const has = (d) => bodies.some((b) => b.dataset.set === set && b.dataset.domain === d);
@@ -5193,7 +5193,6 @@
         for (const m of modes) m.setAttribute("aria-pressed", String(m.dataset.show === mode));
         const caption = tables.find((t) => !t.hidden)?.querySelector("[data-caption]");
         if (caption) caption.textContent = `${caption.dataset.name}, ${pick.options[pick.selectedIndex].textContent}`;
-        if (shown) count.textContent = shown.dataset.tasks;
       };
 
       const area = root.querySelector("[data-scatter]");
@@ -5319,7 +5318,7 @@
   <dl class="titleblock">
     <div class="name"><dt>Project</dt><dd>Vision’s Last Exam</dd></div>
     <div><dt>Sheet</dt><dd>Leaderboard</dd></div>
-    <div><dt>Tasks</dt><dd>—</dd></div>
+    <div><dt>Tasks</dt><dd>122</dd></div>
     <div><dt>Visitors</dt><dd class="visitor-count"><img src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
   </dl>
 </footer>

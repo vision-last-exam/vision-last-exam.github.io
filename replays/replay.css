@@ -4,11 +4,26 @@
   border-radius: var(--r);
   overflow: hidden;
 }
-#notice { text-align: center; padding: clamp(2rem, 6vw, 5rem) 1rem; }
-#notice svg { width: min(100%, 25rem); color: var(--blueline); }
-#notice h2, #action { margin: .7rem 0 .45rem; }
-#notice p, #observation, #missing { color: var(--graphite); }
-#notice p { margin: 0 auto 1.35rem; text-wrap: balance; }
+#action { margin: .7rem 0 .45rem; }
+#message, #observation, #missing { color: var(--graphite); }
+#message { margin: 0 auto 1.35rem; text-wrap: balance; }
+#notice.load-error h1 { font-size: var(--fs-3xl); }
+.replay-echoes { opacity: .46; }
+@media (prefers-reduced-motion: no-preference) {
+  .replay-trail { stroke-dasharray: 600; animation: draw-route 1.4s ease-out both; }
+  .replay-echoes, .replay-sparks { animation: reveal .85s .5s backwards; }
+  .replay-symbol { animation: reveal .5s .3s backwards; }
+  .replay-node { animation: node-on .45s ease-out backwards; }
+  .replay-node:nth-child(2) { animation-delay: .18s; }
+  .replay-node:nth-child(3) { animation-delay: .65s; }
+  .replay-node:nth-child(4) { animation-delay: .9s; }
+}
+@keyframes draw-route { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@keyframes reveal { from { opacity: 0; } }
+@keyframes node-on {
+  from { opacity: 0; }
+  50% { fill: currentColor; stroke-width: 5px; }
+}
 .replay-options { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
 .replay-options label { flex: 1 1 13rem; min-width: 0; font-size: var(--fs-s); font-weight: 500; }
 .replay-options label:first-child { flex-grow: 2; }

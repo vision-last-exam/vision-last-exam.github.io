@@ -1,0 +1,34 @@
+.frame > main.coming-soon {
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 7vh, 6rem);
+  text-align: center;
+}
+.soon-intro { position: relative; isolation: isolate; }
+.soon-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% -35% 24%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--blueline) 10%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.soon-art { display: block; width: min(72vw, 24rem); height: auto; margin: auto; color: #2478ff; }
+[data-theme="dark"] .soon-art { color: #73b8ff; }
+.coming-soon h1 {
+  font-size: clamp(2.6rem, 7.8vw, 4.75rem);
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  margin: .26em 0 .48em;
+}
+.coming-soon .btn { min-height: 44px; }
+.soon-skip { position: fixed; top: .5rem; left: .5rem; z-index: 5; transform: translateY(-160%); }
+.soon-skip:focus { transform: none; background: var(--print); }
+@media (prefers-reduced-motion: no-preference) {
+  .coming-soon h1 { animation: arrive .7s .1s both; }
+  .coming-soon .btn { animation: arrive .7s .22s backwards; }
+  .coming-soon .btn svg { transition: transform .2s ease; }
+  .coming-soon .btn:hover svg { transform: translateX(-3px); }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }

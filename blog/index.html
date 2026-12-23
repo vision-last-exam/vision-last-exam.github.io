@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Vision’s Last Exam (VLE)</title>
+  <meta name="description" content="The Vision’s Last Exam (VLE) blog is coming soon.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://vision-last-exam.github.io/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vision’s Last Exam">
+  <meta property="og:title" content="Blog | Vision’s Last Exam (VLE)">
+  <meta property="og:description" content="The Vision’s Last Exam (VLE) blog is coming soon.">
+  <meta property="og:url" content="https://vision-last-exam.github.io/blog/">
+  <meta property="og:image" content="https://vision-last-exam.github.io/static/vle-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vision’s Last Exam — Superhuman Visual Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | Vision’s Last Exam (VLE)">
+  <meta name="twitter:description" content="The Vision’s Last Exam (VLE) blog is coming soon.">
+  <meta name="twitter:image" content="https://vision-last-exam.github.io/static/vle-preview.png">
+  <meta name="twitter:image:alt" content="Vision’s Last Exam — Superhuman Visual Intelligence">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vision-last-exam.github.io/#website",
+        "url": "https://vision-last-exam.github.io/",
+        "name": "Vision’s Last Exam",
+        "alternateName": "VLE",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://vision-last-exam.github.io/blog/#webpage",
+        "url": "https://vision-last-exam.github.io/blog/",
+        "name": "Blog | Vision’s Last Exam (VLE)",
+        "description": "The Vision’s Last Exam (VLE) blog is coming soon.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://vision-last-exam.github.io/#website"
+        },
+        "image": "https://vision-last-exam.github.io/static/vle-preview.png",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Vision’s Last Exam",
+              "item": "https://vision-last-exam.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://vision-last-exam.github.io/blog/"
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="../static/icons/favicon.svg?v=ae38aea02483" type="image/svg+xml">
+  <link rel="icon" href="../static/icons/favicon.ico?v=dfa222433083" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../static/icons/apple-touch-icon.png?v=a8852cd78d93">
+  <link rel="manifest" href="../static/icons/site.webmanifest?v=7132a01d28f7">
+  <meta name="theme-color" content="#0B57D0">
+  <link rel="preload" href="../static/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      const root = document.documentElement, system = matchMedia("(prefers-color-scheme: dark)");
+      const saved = () => {
+        try { const t = localStorage.getItem("theme"); return t === "dark" || t === "light" ? t : null; } catch { return null; }
+      };
+      let chosen = saved();
+      const apply = () => {
+        const theme = chosen || (system.matches ? "dark" : "light"), dark = theme === "dark";
+        for (const s of document.querySelectorAll("source[data-dark]")) s.media = dark ? "all" : "not all";
+        for (const b of document.querySelectorAll(".theme-switch")) {
+          b.setAttribute("aria-pressed", String(dark));
+          b.title = dark ? "Switch to light theme" : "Switch to dark theme";
+        }
+        if (root.dataset.theme === theme) return;
+        root.dataset.theme = theme;
+        document.dispatchEvent(new Event("themechange"));
+      };
+      const reread = () => { chosen = saved(); apply(); };
+      apply();
+      document.addEventListener("DOMContentLoaded", apply);                   /* the switches and thumbnails, parsed */
+      system.addEventListener("change", apply);
+      addEventListener("storage", (e) => { if (e.key === "theme" || e.key === null) reread(); });   /* another tab */
+      addEventListener("pageshow", (e) => { if (e.persisted) reread(); });                       /* Back, from the cache */
+      document.addEventListener("click", (e) => {
+        if (!(e.target instanceof Element) || !e.target.closest(".theme-switch")) return;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        chosen = next === (system.matches ? "dark" : "light") ? null : next;
+        try { chosen ? localStorage.setItem("theme", chosen) : localStorage.removeItem("theme"); } catch { /* this page only */ }
+        /* the page crossfades into the other sheet where the browser can, as the switch's half turns over */
+        if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply);
+        else apply();
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="../static/style.css?v=b1ac0b7fe55a">
+  <script type="module" src="../static/js/splash.js?v=3927a1774829"></script>
+
+  <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "../"}, {"href_matches": "../leaderboard/"},
+    {"href_matches": "../leaderboard/\\?*"}, {"href_matches": "../tasks/"}]},
+    "eagerness": "moderate"}]}</script>
+
+  <link rel="stylesheet" href="../static/coming-soon.css?v=6b0a33bd7837">
+  <link rel="stylesheet" href="./blog.css?v=5bd363d96aec">
+</head>
+<body>
+<a class="soon-skip btn" href="#content">Skip to content</a>
+<div class="frame">
+<header class="top"><div class="bar">
+  <a class="wordmark" href="../" aria-label="Vision’s Last Exam, home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <use href="../static/icons/favicon.svg?v=ae38aea02483#vle"/>
+    </svg>
+    <span class="w"><span>Vision’s</span> <span>Last Exam</span></span>
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="../">Benchmark</a><a href="../leaderboard/">Leaderboard</a><a href="../tasks/">Tasks</a><a href="../replays/">Replays</a><a href="../blog/" aria-current="page">Blog</a>
+  </nav>
+  <button type="button" class="theme-switch" aria-pressed="false" aria-label="Dark theme">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none"
+        stroke="currentColor" stroke-width="1.6"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+  </button>
+</div></header>
+<main id="content" class="coming-soon">
+  <div class="soon-intro" data-enter>
+    <svg class="soon-art" viewBox="-240 -158 480 233" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="164" y2="-40">
+          <stop stop-color="var(--blueline)"/>
+          <stop offset=".56" stop-color="currentColor"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity=".52"/>
+        </linearGradient>
+        
+        <path id="leaf" d="M0 44 C49 9 85 54 171 5"/>
+        <g id="lines">
+          <use href="#leaf"/>
+          <use href="#leaf" transform="translate(0 -6) scale(.987 1)"/>
+          <use href="#leaf" transform="translate(0 -12) scale(.974 1)"/>
+          <use href="#leaf" transform="translate(0 -18) scale(.961 1)"/>
+        </g>
+        <g id="pages" stroke="url(#ink)" stroke-linecap="round" stroke-width="1.6">
+          <use href="#lines"/>
+          <use href="#lines" transform="translate(0 -24) scale(.948 1)"/>
+          <use href="#lines" transform="translate(0 -48) scale(.896 1)"/>
+          <use href="#lines" transform="translate(0 -72) scale(.844 1)"/>
+          <path d="M0 51 C47 19 92 66 181 12" stroke-width="2.8"/>
+        </g>
+        <path id="star" fill="currentColor" d="M0-11 Q1-1 11 0 Q1 1 0 11 Q-1 1-11 0 Q-1-1 0-11"/>
+      </defs>
+      <g class="blog-folio">
+        <use href="#pages"/>
+        <use href="#pages" transform="scale(-1 1)"/>
+      </g>
+      <g class="blog-leaves" stroke="url(#ink)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M0 -46 C32 -86 87 -48 131 -96"/>
+        <path d="M0 -46 C28 -96 80 -61 120 -106"/>
+        <path d="M0 -46 C23 -104 73 -76 104 -114"/>
+      </g>
+      <g class="blog-stars">
+        <use href="#star" transform="translate(14 -117)"/>
+        <use href="#star" transform="translate(-160 -98) scale(.58)"/>
+        <use href="#star" transform="translate(184 -51) scale(.66)"/>
+        <circle cx="-43" cy="-94" r="2.4" fill="currentColor"/>
+        <circle cx="114" cy="-112" r="1.9" fill="currentColor"/>
+      </g>
+    </svg>
+    <h1>Coming Soon</h1>
+    <a class="btn" href="../">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      Back to benchmark
+    </a>
+  </div>
+</main>
+<footer class="foot">
+
+  <div class="links">
+    <span class="contact">For any inquiries or feedback, please contact us at <a href="mailto:tongxuluo@gmail.com">tongxuluo@gmail.com</a> or <a href="mailto:wangbenyou@cuhk.edu.cn">wangbenyou@cuhk.edu.cn</a>.</span>
+  </div>
+  <dl class="titleblock">
+    <div class="name"><dt>Project</dt><dd>Vision’s Last Exam</dd></div>
+    <div><dt>Sheet</dt><dd>Blog</dd></div>
+    <div><dt>Tasks</dt><dd>122</dd></div>
+    <div><dt>Visitors</dt><dd class="visitor-count"><img src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
+  </dl>
+</footer>
+</div>
+<script>
+  /* A tab row that scrolls sideways (a phone): the current tab, and any tab that takes focus, brought clear of the
+     edge fades; .scrolled and .at-end say which edges have more past them (style.css fades those). The row itself is
+     no Tab stop: Firefox makes a scroller one, with its ring cut off by the fade. */
+  for (const row of document.querySelectorAll(".tabs, .subtabs")) {
+    const fade = 32;
+    const bring = (el) => {
+      if (el === row || row.scrollWidth <= row.clientWidth || !(el instanceof Element)) return;   /* a click between tabs */
+      const s = row.getBoundingClientRect(), r = el.getBoundingClientRect();
+      if (r.left < s.left + fade) row.scrollLeft -= s.left + fade - r.left;
+      else if (r.right > s.right - fade) row.scrollLeft += r.right - (s.right - fade);
+    };
+    const ends = () => {
+      row.classList.toggle("scrolled", row.scrollLeft > 1);
+      row.classList.toggle("at-end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
+    };
+    const current = row.querySelector('[aria-current="page"]');
+    const settle = () => { if (current) bring(current); ends(); };   /* again once the web font has widened the tabs */
+    let width = window.innerWidth;
+    row.tabIndex = -1;
+    row.addEventListener("focusin", (e) => bring(e.target));
+    row.addEventListener("scroll", ends, { passive: true });
+    window.addEventListener("resize", () => {   /* a phone's toolbar sliding changes the height only: leave the row be */
+      if (window.innerWidth === width) { ends(); return; }
+      width = window.innerWidth;
+      settle();
+    }, { passive: true });
+    if (document.fonts) document.fonts.ready.then(settle);
+    settle();
+  }
+  /* The tabs' lens (style.css, "the tabs"): one raised piece of the glass under the current tab, sliding to the tab
+     under the pointer or the focus and back. It takes over from the current tab's own background only once it is
+     placed, so the first paint already shows the current tab raised. */
+  for (const row of document.querySelectorAll(".tabs")) {
+    const lens = document.createElement("span"), current = row.querySelector('[aria-current="page"]');
+    lens.className = "lens";
+    lens.setAttribute("aria-hidden", "true");
+    row.prepend(lens);
+    const to = (a) => {
+      lens.style.opacity = a ? "" : "0";
+      if (!a) return;
+      row.style.setProperty("--lens-x", a.offsetLeft + "px");
+      row.style.setProperty("--lens-y", a.offsetTop + "px");
+      row.style.setProperty("--lens-w", a.offsetWidth + "px");
+      row.style.setProperty("--lens-h", a.offsetHeight + "px");
+    };
+    const tab = (e) => (e.target instanceof Element ? e.target.closest(".tabs a") : null);
+    to(current);
+    requestAnimationFrame(() => row.classList.add("lensed"));     /* placed: from here on it slides */
+    row.addEventListener("pointerover", (e) => { const a = tab(e); if (a) to(a); });
+    row.addEventListener("pointerleave", () => to(current));
+    row.addEventListener("focusin", (e) => { const a = tab(e); if (a) to(a); });
+    row.addEventListener("focusout", (e) => { if (!row.contains(e.relatedTarget)) to(current); });
+    window.addEventListener("resize", () => to(current), { passive: true });
+    if (document.fonts) document.fonts.ready.then(() => to(current));
+  }
+</script>
+</body>
+</html>

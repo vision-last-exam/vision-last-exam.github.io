@@ -1,6 +1,6 @@
 # Vision’s Last Exam
 
-[Vision’s Last Exam (VLE)](https://vision-last-exam.github.io/) tests whether multimodal agents can recover details from images and silent videos that trained viewers often miss.
+[Vision’s Last Exam (VLE)](https://vision-last-exam.github.io/) tests visual perception, tracking and inverse decoding across 122 tasks in 12 domains.
 
 ## Acknowledgments
 

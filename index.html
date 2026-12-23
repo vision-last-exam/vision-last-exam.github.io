@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vision’s Last Exam (VLE) | Superhuman Visual Intelligence</title>
-  <meta name="description" content="Vision’s Last Exam (VLE) tests whether multimodal agents can recover details from images and silent videos that trained observers cannot reliably see.">
+  <meta name="description" content="Vision’s Last Exam (VLE) tests whether multimodal agents can see, track and decode what humans miss across 122 tasks in 12 domains.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://vision-last-exam.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vision’s Last Exam">
   <meta property="og:title" content="Vision’s Last Exam (VLE) | Superhuman Visual Intelligence">
-  <meta property="og:description" content="Vision’s Last Exam (VLE) tests whether multimodal agents can recover details from images and silent videos that trained observers cannot reliably see.">
+  <meta property="og:description" content="Vision’s Last Exam (VLE) tests whether multimodal agents can see, track and decode what humans miss across 122 tasks in 12 domains.">
   <meta property="og:url" content="https://vision-last-exam.github.io/">
   <meta property="og:image" content="https://vision-last-exam.github.io/static/vle-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Vision’s Last Exam — Superhuman Visual Intelligence">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vision’s Last Exam (VLE) | Superhuman Visual Intelligence">
-  <meta name="twitter:description" content="Vision’s Last Exam (VLE) tests whether multimodal agents can recover details from images and silent videos that trained observers cannot reliably see.">
+  <meta name="twitter:description" content="Vision’s Last Exam (VLE) tests whether multimodal agents can see, track and decode what humans miss across 122 tasks in 12 domains.">
   <meta name="twitter:image" content="https://vision-last-exam.github.io/static/vle-preview.png">
   <meta name="twitter:image:alt" content="Vision’s Last Exam — Superhuman Visual Intelligence">
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
         "author": {
           "@id": "https://vision-last-exam.github.io/#author"
         },
-        "description": "Vision’s Last Exam (VLE) tests whether multimodal agents can recover details from images and silent videos that trained observers cannot reliably see.",
+        "description": "Vision’s Last Exam (VLE) tests whether multimodal agents can see, track and decode what humans miss across 122 tasks in 12 domains.",
         "url": "https://vision-last-exam.github.io/",
         "about": [
           "Superhuman Sensory Perception",
@@ -60,7 +60,7 @@
         "@id": "https://vision-last-exam.github.io/#webpage",
         "url": "https://vision-last-exam.github.io/",
         "name": "Vision’s Last Exam (VLE) | Superhuman Visual Intelligence",
-        "description": "Vision’s Last Exam (VLE) tests whether multimodal agents can recover details from images and silent videos that trained observers cannot reliably see.",
+        "description": "Vision’s Last Exam (VLE) tests whether multimodal agents can see, track and decode what humans miss across 122 tasks in 12 domains.",
         "inLanguage": "en",
         "isPartOf": {
           "@id": "https://vision-last-exam.github.io/#website"
@@ -115,7 +115,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="./static/style.css?v=1139dad3aa12">
+  <link rel="stylesheet" href="./static/style.css?v=5851940dc127">
   <script type="module" src="./static/js/splash.js?v=3927a1774829"></script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "./"}, {"href_matches": "./leaderboard/"},
@@ -134,7 +134,7 @@
     <span class="w"><span>Vision’s</span> <span>Last Exam</span></span>
   </a>
   <nav class="tabs" aria-label="Sections">
-    <a href="./" aria-current="page">Benchmark</a><a href="./leaderboard/">Leaderboard</a><a href="./tasks/">Tasks</a><a href="./replays/">Replays</a>
+    <a href="./" aria-current="page">Benchmark</a><a href="./leaderboard/">Leaderboard</a><a href="./tasks/">Tasks</a><a href="./replays/">Replays</a><a href="./blog/">Blog</a>
   </nav>
   <button type="button" class="theme-switch" aria-pressed="false" aria-label="Dark theme">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none"
@@ -208,13 +208,13 @@
     <p><span class="vle-sheen">Vision’s Last Exam</span> asks whether superhuman vision can emerge as a general capability. Using independent measurements and records, we test whether a single multimodal agent can surpass human limits in detecting subtle signals, tracking complex motion, and inferring hidden causes from visible effects.</p></div>
   </div>
   <ul class="facts">
-    <li>Pixel sufficiency<span>The answer must be recoverable from the pixels. The prompt and statistical priors alone must not suffice.</span></li>
+    <li>Visual evidence<span>Solving each task requires information from the images or video. Some tasks also require matching visual cues to audio.</span></li>
     <li>Human-independent ground truth<span>Independent measurements or records, such as synchronized audio or keystroke logs, establish the answer.</span></li>
     <li>Strictly superhuman<span>Even with ample time for replay, slow motion, zoom and analysis, trained observers must still struggle to answer reliably.</span></li>
     <li>Generalist coverage<span>The same agent must detect subtle signals, track many objects and infer hidden actions or physical states.</span></li>
   </ul>
 </section>
-<section><div class="section-head"><h2>Task categories</h2><a href="./tasks/">All tasks</a></div><ul class="domains vle-domains"><li><a href="./tasks/#sensing"><span class="thumb"><svg class="category-art sensing" viewBox="0 0 400 300" aria-hidden="true">
+<section id="task-categories"><div class="section-head"><h2>Task categories</h2><a href="./tasks/">All 122 tasks</a></div><ul class="domains vle-domains"><li><a href="./tasks/#sensing"><span class="thumb"><svg class="category-art sensing" viewBox="0 0 400 300" aria-hidden="true">
     <g class="day">
       <use class="signal" href="./static/scenes/sensing.svg?v=3a8ac1a06da6#signal"/>
       <use class="lens" href="./static/scenes/sensing.svg?v=3a8ac1a06da6#lens"/>
@@ -223,7 +223,7 @@
       <use class="signal" href="./static/scenes/sensing-dark.svg?v=0902cf05ec0c#signal"/>
       <use class="lens" href="./static/scenes/sensing-dark.svg?v=0902cf05ec0c#lens"/>
     </g>
-  </svg></span><span><span class="name">Superhuman Sensory Perception</span><span class="count">X tasks</span></span></a></li>
+  </svg></span><span><span class="name">Superhuman Sensory Perception</span><span class="count">33 tasks · 10 domains</span></span></a></li>
 <li><a href="./tasks/#tracking"><span class="thumb"><svg class="category-art tracking" viewBox="0 0 400 300" aria-hidden="true">
     <g class="day">
       <use class="trails" href="./static/scenes/tracking.svg?v=0e21b0540f38#trails"/>
@@ -233,7 +233,7 @@
       <use class="trails" href="./static/scenes/tracking-dark.svg?v=347a83680174#trails"/>
       <use class="focus" href="./static/scenes/tracking-dark.svg?v=347a83680174#focus"/>
     </g>
-  </svg></span><span><span class="name">Hyper-Capacity Tracking</span><span class="count">X tasks</span></span></a></li>
+  </svg></span><span><span class="name">Hyper-Capacity Tracking</span><span class="count">26 tasks · 7 domains</span></span></a></li>
 <li><a href="./tasks/#decoding"><span class="thumb"><svg class="category-art decoding" viewBox="0 0 400 300" aria-hidden="true">
     <g class="day">
       <use class="base" href="./static/scenes/decoding.svg?v=9052d2c6b930#base"/>
@@ -243,14 +243,14 @@
       <use class="base" href="./static/scenes/decoding-dark.svg?v=6b2adca4facc#base"/>
       <use class="surface" href="./static/scenes/decoding-dark.svg?v=6b2adca4facc#surface"/>
     </g>
-  </svg></span><span><span class="name">Superhuman Inverse Decoding</span><span class="count">X tasks</span></span></a></li></ul></section>
+  </svg></span><span><span class="name">Superhuman Inverse Decoding</span><span class="count">63 tasks · 12 domains</span></span></a></li></ul></section>
 <section data-nosnippet id="leaderboard" class="lb lb-preview">
   <div class="section-head">
     <h2 id="vle-results">Results</h2>
     <a href="./leaderboard/">View leaderboard</a>
   </div>
   <div class="lb-lede">
-    <p class="lb-summary">Models ranked by mean pass rate across <mark>X tasks</mark> in <mark>X visual categories</mark>.</p>
+    <p class="lb-summary">VLE covers <mark>122 tasks</mark> across <mark>3 categories</mark> and <mark>12 domains</mark>. Models are ranked by mean pass rate.</p>
   </div>
   <div class="lb-split lb-bars-split">
     <figure class="lb-bars" aria-labelledby="bars-title">
@@ -410,7 +410,7 @@
   <div>
     <h2>How grading works</h2>
     <div class="prose">
-      <p>Each agent receives images or silent video and returns a JSON answer. A script checks it against an independent reference, such as a synchronized recording, a physical measurement or an official result.</p>
+      <p>Agents analyze images or video, sometimes paired with audio, and return a JSON answer. A deterministic verifier checks the answer against an independent reference, such as a recording or a physical measurement.</p>
       <p>Each task earns 1 for meeting every required condition and 0 otherwise. The verifier records detailed errors separately.</p>
     </div>
   </div>
@@ -421,16 +421,23 @@
   </ul>
 </section>
 
-<section data-nosnippet class="partners-band" aria-labelledby="partners-title">
-  <h2 id="partners-title">Team</h2>
+<section class="partners-band" aria-labelledby="partners-title">
+  <h2 id="partners-title">Affiliations</h2>
   <ul class="partners">
     <li>
-      <img src="./static/people/clara.svg" width="80" height="80" alt="" loading="lazy">
-      <span><span class="name">Clara Bennett</span><span class="place">Lumenbrook University</span></span>
+      <a class="cuhk" href="https://www.cuhk.edu.cn/en" target="_blank" rel="noopener">
+        <img src="./static/institutions/cuhk-shenzhen.png" width="697" height="100"
+             alt="The Chinese University of Hong Kong, Shenzhen" loading="lazy">
+      </a>
     </li>
     <li>
-      <img src="./static/people/owen.svg" width="80" height="80" alt="" loading="lazy">
-      <span><span class="name">Owen Parker</span><span class="place">Asterfield University</span></span>
+      <a class="arkevo" href="https://arkevo.ai/" target="_blank" rel="noopener">
+        <picture>
+          <source data-dark media="(prefers-color-scheme: dark)" srcset="./static/institutions/arkevo-dark.svg">
+          <img src="./static/institutions/arkevo.svg" width="32" height="32" alt="" loading="lazy">
+        </picture>
+        ARKEVO
+      </a>
     </li>
   </ul>
 </section>
@@ -438,12 +445,12 @@
 <div class="lanes">
   <section>
     <h2>Contribute a task</h2>
-    <p>Propose a visual task that challenges human perception. Include the images or video, independent ground truth and a deterministic verifier.</p>
+    <p>Propose a visual task that challenges human perception. Include the source media, independent ground truth and a deterministic verifier.</p>
     <span class="btn" role="link" aria-disabled="true" style="cursor: default">Open a GitHub pull request</span>
   </section>
   <section>
     <h2>Report an issue</h2>
-    <p>Found a problem with a task, its data or the scoring? Include the task ID and a brief description of what went wrong.</p>
+    <p>Found a problem with a task, its data or the scoring? Include the task name and a brief description of what went wrong.</p>
     <span class="btn" role="link" aria-disabled="true" style="cursor: default">Open a GitHub issue</span>
   </section>
 </div>
@@ -519,7 +526,7 @@
   <dl class="titleblock">
     <div class="name"><dt>Project</dt><dd>Vision’s Last Exam</dd></div>
     <div><dt>Sheet</dt><dd>Benchmark</dd></div>
-    <div><dt>Tasks</dt><dd>—</dd></div>
+    <div><dt>Tasks</dt><dd>122</dd></div>
     <div><dt>Visitors</dt><dd class="visitor-count"><img src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
   </dl>
 </footer>
