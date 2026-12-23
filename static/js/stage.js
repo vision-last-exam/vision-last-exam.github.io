@@ -1,4 +1,4 @@
-import { cases } from './scenes.js?v=b6d2dd3c68de';
+import { cases } from './scenes.js?v=a33a305a564e';
 import { glyph } from './fields.js?v=bb858b03cd8c';
 
 const root = document.querySelector('#showcase');
@@ -44,7 +44,7 @@ const time = t => Math.floor(t/60) + ':' + String(Math.floor(t % 60)).padStart(2
 const reel = i => './static/showcase/reels/' + i;
 const source = './static/showcase/challenge/';
 // Keep the original video filenames and deep links when a task moves between chapters.
-const chapters = [[0], [3, 5, 7, 8, 4], [6, 2, 1]];
+const chapters = [[0, 9], [3, 5, 7, 8, 4], [6, 2, 1]];
 const chapterOf = i => chapters.findIndex(group => group.includes(i));
 const id = i => {
   const chapter = chapterOf(i);

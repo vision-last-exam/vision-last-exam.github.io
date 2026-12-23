@@ -13,7 +13,7 @@ Each task requires visual evidence from images or video. Some tasks also include
 
 ## Public examples
 
-- [Micro-Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face.
+- [Micro-Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face and read six characters hidden in dynamic noise.
 - [Hyper-Capacity](https://vision-last-exam.github.io/#demo-tracking): Follow a sliding puzzle under a mask, track three shuffled cards, predict a folded paper cutout, place pieces in a 500-piece jigsaw and match a house tour to a floor plan.
 - [Super-Decoding](https://vision-last-exam.github.io/#demo-decoding): Reconstruct a rhythm from pen taps, identify a song from water ripples and locate a rainy parking lot.
 

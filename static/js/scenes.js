@@ -128,4 +128,17 @@ export const cases = [
     answer: 'Piece 23 · row 5, column 3 · 90° clockwise',
     detail: 'The curve becomes the flamingo’s closed eyelid. All 30 marked pieces must match the 25 × 20 grid in both position and rotation.',
   },
+  {
+    slug: 'hidden-code', fps: 30, duration: 6.4, answerAt: 5.0,
+    prompt: 'Watch the six seconds of dynamic noise and read the six uppercase characters from left to right. Any single frame looks like pure static.',
+    title: 'Hidden code',
+    question: 'Can you read the six hidden characters?',
+    steps: [
+      { at: 0, label: 'Pure static', text: 'Watch the six seconds of dynamic noise. No single frozen frame reveals a letter.' },
+      { at: 1.6, label: 'Frame alignment', text: 'Align adjacent frames to separate dots that drift coherently from the background static.' },
+      { at: 4.0, label: 'Six characters', text: 'As the background cancels out, six uppercase characters emerge from left to right.' },
+    ],
+    answer: 'K7M4Q9',
+    detail: 'Six uppercase alphanumeric characters hidden purely in kinetic coherence across frames. The task scores 1 only on an exact six-character match.',
+  },
 ];
