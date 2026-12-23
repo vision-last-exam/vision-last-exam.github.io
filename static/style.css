@@ -593,11 +593,10 @@ main > .section-head h2 { margin-top: 0; }
 }
 .hero .subtitle { font-size: 28px; font-weight: 500; line-height: 1.25; color: var(--ink); margin: 0 auto 0.7rem;
                   text-wrap: balance; }
-.hero .lead { margin: 0 auto 1.3rem; color: var(--graphite); max-width: 38rem; }
-/* the four buttons in one size (the user, 2026-10-16): the leaderboard, then the paper, its code and the dataset in the
-   ink, each with its mark (the user, 2026-10-20). One row of four where it fits, the leaderboard a gap apart (an empty
-   track); on a phone the leaderboard across the top and the other three in a row under it */
-.hero .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 0.6rem;
+.hero .lead { margin: 0 auto 1.3rem; color: var(--graphite); max-width: 44rem; text-wrap: balance; }
+/* Keep the resource buttons evenly spaced when the optional Dataset link is restored. */
+.hero .actions:has(.paper > :nth-child(3)) { --resource-count: 3; }
+.hero .actions { --resource-count: 2; display: grid; grid-template-columns: repeat(var(--resource-count), minmax(0, 1fr)); gap: 0.7rem 0.6rem;
   width: min(100%, 26.5rem); margin: 1rem auto 0.4rem; }   /* the drawing starts on the first screen */
 .hero .actions > span { display: contents; }
 .hero .actions > .primary { grid-column: 1 / -1; }
@@ -605,7 +604,7 @@ main > .section-head h2 { margin-top: 0; }
   -webkit-backdrop-filter: none; backdrop-filter: none; }   /* the haze is gone by here: a blur of it is redone every
                                                                frame for no visible change */
 @media (min-width: 960px) {
-  .hero .actions { width: auto; justify-content: center; grid-template-columns: 12.95rem 0 repeat(3, 12.95rem); }
+  .hero .actions { width: auto; justify-content: center; grid-template-columns: 12.95rem 0 repeat(var(--resource-count), 12.95rem); }
   .hero .actions > .primary { grid-column: 1; }
   .hero .actions .paper > :first-child { grid-column: 3; }
 }
@@ -953,10 +952,9 @@ main > .section-head h2 { margin-top: 0; }
   .film small {left:0; padding-inline:1px;}
 }
 
-/* The citation at the end of the front page: the BibTeX block with a copy symbol in its top-right corner, over the
-   block (which scrolls under it on a phone), on a pane of the page so no line shows through; a check once copied. */
+/* Wrap long BibTeX fields without inserting line breaks into the copied citation. */
 .cite-block { position: relative; margin: 0.4rem 0 0; }
-.cite-block pre { margin: 0; }
+.cite-block pre { margin: 0; padding-right: 3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cite-copy { position: absolute; top: 0.45rem; right: 0.45rem; z-index: 1; width: 2rem; height: 2rem; padding: 0;
   justify-content: center; border-radius: 0.6rem; color: var(--ink); background: var(--sheet); }
 .cite-copy .i-done, .cite-copy.is-done .i-copy { display: none; }

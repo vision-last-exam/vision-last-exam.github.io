@@ -1,6 +1,6 @@
 # Vision’s Last Exam (VLE)
 
-> Vision’s Last Exam is a benchmark by Freedom AI. It asks whether a single multimodal agent can recover information that trained observers miss even with replay, slow motion and zoom.
+> Vision’s Last Exam is a benchmark by CUHK-Shenzhen and Arkevo. It asks whether a single multimodal agent can recover information that trained observers miss even with replay, slow motion and zoom.
 
 Each task requires visual evidence from images or video. Some tasks also include audio. Independent measurements or records establish ground truth. A deterministic verifier checks the agent’s JSON answer. A task earns 1 only when every required condition is met and 0 otherwise.
 
@@ -19,6 +19,6 @@ Each task requires visual evidence from images or video. Some tasks also include
 
 ## Citation and release status
 
-- [Suggested citation](https://vision-last-exam.github.io/#citation): Freedom AI. Vision’s Last Exam. 2026.
+- [Suggested citation](https://vision-last-exam.github.io/#citation): CUHK-Shenzhen and Arkevo. Vision's Last Exam: Benchmarking Superhuman Visual Intelligence. 2026.
 
 The examples show reference answers. Official VLE scores and model traces have not been released. The preview rankings are placeholders.
