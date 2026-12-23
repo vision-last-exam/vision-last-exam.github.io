@@ -83,18 +83,11 @@ if (badge) {
   if (badge.complete && !badge.naturalWidth) hide();
 }
 
-// Give readers at the end of any page direct routes into the benchmark.
-const footer=document.querySelector('footer.foot')
-if (footer) {
-  const nav=document.createElement('nav')
-  nav.className='chapter-nav'
-  nav.setAttribute('aria-label','Explore the benchmark')
-  const home=document.querySelector('.wordmark').href
-  for (const [route,name] of [['#showcase','Task showcase'],['#task-categories','Visual capabilities'],['#results','Model performance'],['tasks/#domains','Task gallery'],['leaderboard/','Leaderboard'],['#citation','Citation']]) {
-    const link=document.createElement('a')
-    link.href=new URL(route,home)
-    link.textContent=name
-    nav.append(link)
-  }
-  footer.before(nav)
-}
+// Keep the selected task group or showcase case in the URL when returning.
+document.querySelector(".foot .return-top")?.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  document.querySelector(".wordmark").focus({preventScroll:true});
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0,behavior:reduce ? "instant" : "smooth"});
+});

@@ -414,27 +414,58 @@ header.top { background:var(--print); border-bottom:1px solid var(--hairline); }
   .task-index .domain-head .thumb { align-self:center; }
 }
 
-/* Colophon */
+/* The aperture closes the page. Global navigation stays in the header. */
 .frame .foot {
-  padding:1.9rem var(--edge); width:100%; max-width:76rem; margin:0 auto;
-  color:var(--muted); align-items:center; flex-wrap:wrap; gap:1.4rem;
+  display:grid; grid-template-columns:auto auto; align-items:center; justify-content:space-between;
+  width:100%; max-width:76rem; margin:0 auto; padding:0 var(--edge) 1.65rem; gap:1rem;
+  color:var(--muted); border:0; font:470 .875rem/1.45 var(--sans);
 }
-.foot .links { padding:0; flex:1 1 21rem; font-size:.87rem; }
-.foot .links .contact { color:var(--muted); }
-.foot .contact a { text-decoration:none; font-weight:520; color:var(--ink); }
-.foot .contact a:hover { color:var(--blueline); }
-.foot .titleblock { display:flex; flex-wrap:wrap; border:0; gap:1.5rem; }
-.foot .titleblock > div { border:0; min-width:0; padding:0; }
-.foot .titleblock dt { color:var(--muted); }
-.foot .titleblock dd { font-weight:520; }
-.foot .titleblock .visitor-count img { max-width:100px; display:block; }
-@media(max-width:960px) {
-  .frame .foot { display:block; }
-  .foot .titleblock { margin-top:1.3rem; gap:1rem; }
+.end-rule { grid-column:1/-1; display:flex; align-items:center; color:var(--blueline); }
+.end-rule::before,.end-rule::after {
+  content:""; flex:1; height:1px;
+  background:linear-gradient(90deg,var(--hairline),color-mix(in srgb,var(--blueline) 32%,var(--print)));
 }
-@media(max-width:480px) {
-  .foot .contact { display:flex; flex-direction:column; gap:.22rem; }
-  .foot .contact span { display:none; }
+.end-rule::after { transform:scaleX(-1); }
+.end-rule path { stroke:currentColor; opacity:.32; }
+.end-rule path + path { opacity:.18; }
+.end-rule use { fill:var(--ink); }
+.foot address,.end-meta,.foot a,.visits { display:flex; align-items:center; }
+.foot address { gap:1rem; font-style:normal; }
+.foot address svg { color:var(--muted); }
+.foot address a + a::before { content:""; width:3px; height:3px; background:var(--outline); border-radius:50%; margin-right:.65rem; }
+.foot a { min-height:44px; gap:.38rem; color:var(--graphite); text-decoration:none; transition:color .23s; }
+.foot a:is(:hover,:focus-visible) { color:var(--blueline); }
+.foot address a:hover { text-decoration:underline; text-underline-offset:.25em; }
+.end-meta { gap:1.6rem; }
+.end-meta a { color:var(--ink); font-weight:540; }
+.end-meta svg { color:var(--blueline); transition:transform .32s var(--ease); }
+.return-top:is(:hover,:focus-visible) svg { transform:translateY(-3px); }
+.cite-link:is(:hover,:focus-visible) svg { transform:translate(2px,-2px); }
+.foot .release,.visits { font-size:.8rem; font-variant-numeric:tabular-nums; }
+.visits { gap:.5rem; }
+.foot .visitor-count { display:flex; align-items:center; min-height:20px; overflow:hidden; border-radius:5px; }
+.foot .visitor-count img { max-width:none; filter:saturate(.62); }
+@media(max-width:930px) {
+  .frame .foot { grid-template-columns:1fr; justify-items:center; gap:.25rem; padding-bottom:1.15rem; }
+  .end-rule { width:100%; margin-bottom:.45rem; }
+  .end-meta { gap:1.2rem; }
+}
+@media(max-width:510px) {
+  .foot address { flex-direction:column; gap:0; }
+  .foot address svg,.foot address a + a::before { display:none; }
+  .foot address a { min-height:40px; }
+  .end-meta { flex-wrap:wrap; justify-content:center; gap:0 1rem; font-size:.83rem; }
+  .end-rule svg { width:96px; height:27px; }
+}
+@media(max-width:440px) {
+  .end-meta { column-gap:clamp(.55rem,3vw,1rem); }
+  .visits:not([hidden]) ~ .return-top { width:40px; justify-content:center; }
+  .visits:not([hidden]) ~ .return-top span { display:none; }
+  .visits:not([hidden]) ~ .return-top svg { width:20px; height:20px; }
+  .foot .visits { min-width:6.6rem; justify-content:center; gap:.3rem; }
+}
+@media(max-width:355px) {
+  .visits:not([hidden]) ~ .cite-link svg { display:none; }
 }
 
 /* Animation is supplementary. All content starts visible. */
@@ -599,20 +630,11 @@ header.top {
   }
 }
 .glyph { stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none; vertical-align:middle; }
-.chapter-nav {
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
-  gap:.3rem clamp(1rem,2.5vw,2.8rem); margin:1.6rem auto 0; padding:1.2rem var(--edge);
-  border-top:1px solid var(--hairline); max-width:76rem; width:100%;
-}
-.chapter-nav a { color:var(--graphite); font-size:.94rem; font-weight:500; text-decoration:none; padding:.55rem 0; }
-.chapter-nav a:hover { color:var(--blueline); text-decoration:underline; text-underline-offset:.35em; }
 @media(max-width:810px) {
   :root { --nav-height:45px; }
   header.top { top:calc(-38px - .8rem); }
   header.top:has(.wordmark:focus-visible,.theme-switch:focus-visible,.repo-link:focus-visible) { top:0; }
   .top .bar { grid-template-rows:38px var(--nav-height); }
-  .chapter-nav { gap:.25rem 1.2rem; }
-  .chapter-nav a { font-size:.84rem; }
 }
 @media print { header.top { position:static; } }
 
