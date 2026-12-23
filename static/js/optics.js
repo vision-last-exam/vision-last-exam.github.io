@@ -13,6 +13,7 @@ function svg(target, tag, attrs) {
 // at different speeds. The animation only changes their composite transforms.
 for (const field of document.querySelectorAll('.light-field')) {
   const end = field.closest('.signoff')
+  const cover = field.classList.contains('cover-light')
   const art = svg(field, 'svg', {viewBox:'0 0 1600 464', preserveAspectRatio:'none'})
   for (let side = 0; side < 2; side++) {
     const wing = svg(art,'g',{class:'wing'})
@@ -21,7 +22,9 @@ for (const field of document.querySelectorAll('.light-field')) {
       const t = i/64
       const y = (end ? 124 : 38) + t * 367
       const sweep = side ? 36 : 0
-      const d = end
+      const d = cover
+        ? 'M-12 '+(410-350*t)+' Q110 '+(48+280*t)+' 280 '+(155+98*t)+' T695 '+(-110+470*t)
+        : end
         ? 'M-32 '+y+' C200 '+(470-240*t)+' 400 '+(35+380*t)+' 800 '+(322+72*t)+' S1260 300 1632 '+(242+150*t)
         : 'M-32 '+y+' C214 '+(y-14-sweep)+' 280 '+(462-320*t)+' 512 '+(340-80*t+sweep)+' S840 '+(262+75*t)+' 1070 '+(204+150*t)
       svg(lines,'path',{d, opacity: .16 + .49 * Math.sin(t*Math.PI), 'stroke-width':i%8 ? 1 : 1.6})
@@ -123,10 +126,74 @@ const models = [...plot.querySelectorAll('li')].map(li => ({
 const groups=[total,...counts]
 const title=plot.querySelector('#rate-title')
 const buttons=[...controls.querySelectorAll('button')]
+
+// Each ray is one unit of the denominator. The illuminated portion shows a
+// count, not the identities or order of individual tasks.
+const exposure=plot.querySelector('.exposure')
+const field=exposure.querySelector('svg')
+const raysBySize=new Map()
+function bundle(size) {
+  if (raysBySize.has(size)) return raysBySize.get(size)
+  const wrap=svg(field,'g',{})
+  const rays=[]
+  for (let k=0;k<size;k++) {
+    const t=(k+.5)/size
+    const wave=Math.sin(Math.PI*t)
+    const x=16+448*t
+    const y=140-35*Math.cos(2*Math.PI*(t-.22))
+    const lean=70*Math.sin(2*Math.PI*t)
+    const h=24+Math.pow(Math.sin(Math.PI*(2.05*t+.025)),2)*73
+    const ray=svg(wrap,'path',{d:'M'+x+' '+(y-h)+' Q'+(x+lean*.65)+' '+(y+wave*18)+' '+(x+lean*.40)+' '+(y+h)})
+    ray.style.setProperty('--delay',Math.round(t*440)+'ms')
+    rays.push(ray)
+  }
+  const group={wrap,rays}
+  raysBySize.set(size,group)
+  return group
+}
+let selected=0
+let activeModel
+function inspect(model) {
+  const count=model.successes[selected]
+  const size=groups[selected]
+  const {wrap,rays}=bundle(size)
+  if (activeModel===model && wrap.classList.contains('shown')) return
+  activeModel=model
+  for (const group of raysBySize.values()) group.wrap.classList.toggle('shown',group.wrap===wrap)
+  exposure.dataset.family=model.li.dataset.family
+  exposure.querySelector('strong').textContent=count
+  exposure.querySelector('.exposure-total span').textContent=' / '+size
+  exposure.querySelector('b').textContent=model.li.querySelector('.model-label').textContent
+  rays.forEach((path,k)=>path.classList.toggle('lit',k<count))
+  if (!still.matches) exposure.querySelector('.exposure-caption').animate(
+    [{opacity:.64,transform:'translateY(4px)'},{opacity:1,transform:'none'}],
+    {duration:330,easing:ease})
+}
+let leader=models[0]
+for (const model of models) {
+  model.li.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') inspect(model) })
+  model.li.addEventListener('focusin',()=>inspect(model))
+}
+const list=plot.querySelector('ol')
+list.addEventListener('pointerleave',()=>inspect(models.find(m=>m.li.contains(document.activeElement)) || leader))
+list.addEventListener('focusout',e=>{ if (!list.contains(e.relatedTarget)) inspect(leader) })
+exposure.hidden=false
+inspect(leader)
+
+// A model click should open the breakdown the reader just compared.
+const resultLinks=[...document.querySelectorAll('.lb-preview a')].map(a=>[a,a.getAttribute('href')])
+const capabilityKeys=['','perception','tracking','decoding']
 function compare(index) {
   if (buttons[index].getAttribute('aria-pressed')==='true') return
   const size=groups[index]
   const sorted=[...models].sort((a,b)=>b.successes[index]-a.successes[index])
+  selected=index
+  for (const [link,base] of resultLinks) {
+    const join=base.includes('?') ? '&' : '?'
+    link.setAttribute('href', index ? base+join+'capability='+capabilityKeys[index] : base)
+  }
+  leader=sorted[0]
+  inspect(leader)
   const before=sorted.map(({li})=>[li,li.querySelector('i'),li.querySelector('.rate-plot b')].map(el=>el.getBoundingClientRect()))
   plot.classList.add('compared')
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed', i===index))
@@ -150,7 +217,7 @@ function compare(index) {
     const [r0,b0,l0]=before[i], [r1,b1,l1]=after[i]
     const timing={duration:640,easing:ease}
     row.animate([{transform:'translateY('+(r0.top-r1.top)+'px)'},{transform:'none'}],timing)
-    bar.animate([{transform:'scaleX('+(b0.width/b1.width)+')'},{transform:'none'}],timing)
+    if (b1.width) bar.animate([{transform:'scaleX('+(b0.width/b1.width)+')'},{transform:'none'}],timing)
     label.animate([{transform:'translateX('+(l0.left-l1.left)+'px)',opacity:.35},{transform:'none',opacity:1}],timing)
   })
 }

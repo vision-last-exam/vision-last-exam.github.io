@@ -118,10 +118,10 @@
     {"href_matches": "./leaderboard/\\?*"}, {"href_matches": "./tasks/"}]},
     "eagerness": "moderate"}]}</script>
   
-  <link rel="stylesheet" href="./static/site.css?v=69aca3ba9af8">
+  <link rel="stylesheet" href="./static/site.css?v=d8ae5253928c">
   <script type="module" src="./static/js/site.js?v=75f44bcfc63a"></script>
-  <link rel="stylesheet" href="./static/optics.css?v=dcc586e5d202">
-  <script type="module" src="./static/js/optics.js?v=51cb3719ed74"></script>
+  <link rel="stylesheet" href="./static/optics.css?v=3969961a4cee">
+  <script type="module" src="./static/js/optics.js?v=ce6542adfe56"></script>
 </head>
 <body>
 
@@ -155,6 +155,7 @@
 <section class="hero">
   
   <div class="hero-glow" aria-hidden="true"><canvas></canvas></div>
+  <div class="light-field cover-light" aria-hidden="true"></div>
   <button type="button" class="vision-replay" aria-label="Replay the journey from eyes to Earth and the stars" disabled>
     <canvas class="vision-scene" aria-hidden="true"></canvas>
   </button>
@@ -349,7 +350,7 @@
 
 <section id="showcase" aria-labelledby="showcase-heading">
   <nav class="demo-nav" aria-label="Task showcase">
-    <h2 id="showcase-heading">Task showcase</h2>
+    <h2 id="showcase-heading">Task <em>showcase</em></h2>
     <a href="#demo-sensing"><small>01</small><span>Superhuman Sensory Perception</span><span class="compact">Perception</span></a>
     <a href="#demo-tracking"><small>02</small><span>Hyper-Capacity Tracking</span><span class="compact">Tracking</span></a>
     <a href="#demo-decoding"><small>03</small><span>Superhuman Inverse Decoding</span><span class="compact">Decoding</span></a>
@@ -510,6 +511,13 @@
         <button type="button" aria-pressed="false">Inverse decoding</button>
       </span>
     </figcaption>
+    <div class="exposure" aria-hidden="true" hidden>
+      <div class="exposure-caption">
+        <div class="exposure-total"><strong></strong><span></span></div>
+        <span>Tasks passed by <b></b></span>
+      </div>
+      <svg viewBox="0 0 480 280" fill="none"></svg>
+    </div>
     <div class="rate-axis" aria-hidden="true">
       <span>Model</span>
       <div><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
@@ -552,12 +560,12 @@
         </a>
       </li>
     </ol>
-    <p>Each task counts equally. Timeouts count as zero.</p>
+    <p><span>Each line represents one task. </span>All tasks count equally. Timeouts count as zero.</p>
   </figure>
 </section>
 <section class="graded" id="grading">
   <div>
-    <h2>How grading works</h2>
+    <h2>How <em>grading</em> works</h2>
     <div class="prose">
       <p>Agents analyze images or video, sometimes paired with audio, and return a JSON answer. A deterministic verifier checks the answer against an independent reference, such as a recording or a physical measurement.</p>
       <p>Each task earns 1 for meeting every required condition and 0 otherwise. The verifier records detailed errors separately.</p>
@@ -596,13 +604,50 @@
 
 <div class="lanes">
   <section>
-    <h2>Contribute a task</h2>
-    <p>Propose a visual task that challenges human perception. Include the source media, independent ground truth and a deterministic verifier.</p>
+    <svg class="drawing stack" viewBox="0 0 184 144" aria-hidden="true">
+      <defs>
+        <path id="plate" d="M14 44 84 9Q88 7 92 9L166 46Q171 49 166 52L96 87Q92 89 88 87L14 50Q9 47 14 44Z"/>
+        <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="currentColor" stroke="none"/>
+        </pattern>
+      </defs>
+      <use href="#plate" y="48" fill="url(#halftone)" opacity=".6" stroke-dasharray="3 4"/>
+      <path d="M12 48v48M168 48v48M92 88v48" opacity=".65" stroke-dasharray="2 4"/>
+      <g class="middle">
+        <use href="#plate" y="32" fill="var(--mist)"/>
+        <use href="#plate" y="16" fill="var(--stroke)"/>
+      </g>
+      <g class="lid">
+        <use href="#plate" fill="var(--highlight)" fill-opacity=".88" stroke-width="1.6"/>
+        <path d="m73 40 34 17m-34 0 34-17" stroke-width="3.5"/>
+      </g>
+    </svg>
+    <h2>Contribute a <em>task</em></h2>
+    <p>Propose a visual challenge. Include the source media, independent ground truth and a deterministic verifier.</p>
     <a class="btn" href="https://github.com/vision-last-exam/vision-last-exam/compare" target="_blank" rel="noopener">Open a GitHub pull request</a>
   </section>
   <section>
-    <h2>Report an issue</h2>
-    <p>Found a problem with a task, its data or the scoring? Include the task name and a brief description of what went wrong.</p>
+    <svg class="drawing loupe" viewBox="0 0 184 144" aria-hidden="true">
+      <g opacity=".55" stroke-dasharray="3 4">
+        <path d="M4 58H173M76 2V141"/>
+        <circle cx="76" cy="58" r="55"/>
+      </g>
+      <g class="glass">
+        <path d="m112 88 13 13" stroke-width="5"/>
+        <path d="M118 101l6-6 36 30q7 6-2 12t-10-1Z" fill="var(--stroke)" stroke-width="1.6"/>
+        <path d="m123 100 33 31m-36-28 32 31" opacity=".55"/>
+        <circle cx="76" cy="58" r="47" fill="var(--highlight)" stroke-width="1.6"/>
+        <circle cx="76" cy="58" r="42" fill="url(#halftone)" opacity=".45"/>
+        <circle cx="76" cy="58" r="39" fill="var(--mist)"/>
+        <path d="M43 57a33 33 0 0 1 32-32" stroke="var(--sheet)" stroke-width="5"/>
+        <g class="target" stroke-width="2">
+          <path d="M59 50v-9h9m16 0h9v9m0 16v9h-9m-16 0h-9v-9"/>
+          <circle cx="76" cy="58" r="3" fill="currentColor"/>
+        </g>
+      </g>
+    </svg>
+    <h2>Report an <em>issue</em></h2>
+    <p>Found a problem with the data or scoring? Include the task name and a brief description of what went wrong.</p>
     <a class="btn" href="https://github.com/vision-last-exam/vision-last-exam/issues/new" target="_blank" rel="noopener">Open a GitHub issue</a>
   </section>
 </div>
@@ -611,6 +656,7 @@
 <section id="citation" class="cite" aria-labelledby="cite-title">
   <div class="section-head">
     <h2 id="cite-title">Citation</h2>
+    <a class="save-cite" download="VLE.bib" hidden>Download BibTeX</a>
   </div>
   <div class="cite-block">
   <button type="button" class="cite-copy" data-copy="bibtex" aria-label="Copy BibTeX" title="Copy BibTeX" hidden>
@@ -654,12 +700,16 @@
 </script>
 <script>
   (() => {
+    const download = document.querySelector(".save-cite");
+    const bibtex = document.getElementById("bibtex").textContent;
+    download.href = "data:application/x-bibtex;charset=utf-8," + encodeURIComponent(bibtex + "\n");
+    download.hidden = false;
     const button = document.querySelector("[data-copy]"), status = document.querySelector("[data-copied]");
     if (!button || !navigator.clipboard) return;
     button.hidden = false;
     button.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+        await navigator.clipboard.writeText(bibtex);
         button.classList.add("is-done");
         status.textContent = "Copied";
       } catch {

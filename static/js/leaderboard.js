@@ -9,8 +9,12 @@ const metric = board.querySelector('[data-metric]')
 const scroll = board.querySelector('.lb-scroll')
 const note = board.querySelector('[data-explain]')
 const overallNote = note.textContent
-const requested = new URLSearchParams(location.search).get('model')
+const query = new URLSearchParams(location.search)
+const requested = query.get('model')
 if ([...picker.options].some(option => option.value === requested)) picker.value = requested
+const ability = ['perception','tracking','decoding'].indexOf(query.get('capability'))
+const breakdown = board.querySelector('[data-group=capabilities]')
+const initialColumn = ability < 0 ? null : breakdown.tHead.rows[0].cells[ability+2]
 
 // Stagger by data position, independent of the number of models or groups.
 for (const table of tables) {
@@ -18,9 +22,29 @@ for (const table of tables) {
     row.style.setProperty('--stagger',Math.min(r*42,340)+'ms')
     for (const [c,cell] of [...row.cells].entries()) {
       cell.style.setProperty('--offset',Math.min(c*29,174)+'ms')
+      if (cell.matches('.heat')) {
+        cell.dataset.count=cell.querySelector('.v-count').textContent
+        cell.dataset.rate=cell.querySelector('.v-rate').textContent
+      }
     }
   }
 }
+
+// Follow a value up to its heading. Keep the original capability highlighted
+// when the pointer leaves a table opened from the home chart.
+let guide
+function trace(column) {
+  if (column===guide) return
+  guide?.classList.remove('reading')
+  guide=column
+  guide?.classList.add('reading')
+}
+scroll.addEventListener('pointerover',e=>{
+  if (e.pointerType==='touch') return
+  const cell=e.target.closest('.heat')
+  trace(cell ? cell.closest('table').tHead.rows[0].cells[cell.cellIndex] : initialColumn)
+})
+scroll.addEventListener('pointerleave',()=>trace(initialColumn))
 const rangeRows = [...board.querySelectorAll('.spread-row')]
 for (const items of [points,rangeRows]) {
   items.forEach((item,i) => item.style.setProperty('--stagger', (i*76)+'ms'))
@@ -28,8 +52,8 @@ for (const items of [points,rangeRows]) {
 
 // Keep the selected column visible next to the pinned domain names on small screens.
 function revealColumn() {
-  const table = board.querySelector('[data-group="domains"]:not([hidden])')
-  const column = table?.querySelector('thead th.on')
+  const table = board.querySelector('table[data-group]:not([hidden])')
+  const column = table===breakdown ? initialColumn : table.querySelector('thead th.on')
   if (!column || scroll.scrollWidth <= scroll.clientWidth) return
   const start = table.querySelector('thead th.model').getBoundingClientRect().right
   const end = scroll.getBoundingClientRect().right
@@ -103,6 +127,7 @@ for (const point of points) {
 picker.addEventListener('change', highlight)
 
 function show(view) {
+  trace(initialColumn)
   for (const button of views) button.setAttribute('aria-pressed', String(button.dataset.view === view))
   for (const table of tables) table.hidden = table.dataset.group !== view
   metric.closest('label').hidden = view === 'overall'
@@ -120,6 +145,6 @@ function setMetric() {
 }
 metric.addEventListener('change', setMetric)
 highlight()
-show('overall')
+show(initialColumn ? 'capabilities' : 'overall')
 setMetric()
 for (const filter of board.querySelectorAll('.lb-filters')) filter.hidden = false
