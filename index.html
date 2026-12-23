@@ -111,27 +111,32 @@
     })();
   </script>
   <link rel="stylesheet" href="./static/style.css?v=e772a8b06fad">
-  <link rel="stylesheet" href="./static/overview/overview.css?v=12e46d846012">
-  <script type="module" src="./static/js/splash.js?v=9eeb15d1fc97"></script>
+  <link rel="stylesheet" href="./static/overview/overview.css?v=c4c7921f5f66">
+  <script type="module" src="./static/js/splash.js?v=52cc4ffdf370"></script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "./"}, {"href_matches": "./leaderboard/"},
     {"href_matches": "./leaderboard/\\?*"}, {"href_matches": "./tasks/"}]},
     "eagerness": "moderate"}]}</script>
   
+  <link rel="stylesheet" href="./static/site.css?v=69aca3ba9af8">
+  <script type="module" src="./static/js/site.js?v=75f44bcfc63a"></script>
+  <link rel="stylesheet" href="./static/optics.css?v=dcc586e5d202">
+  <script type="module" src="./static/js/optics.js?v=966d15b14ff2"></script>
 </head>
 <body>
 
-<div class="frame">
+<div class="frame" id="top">
 <header class="top"><div class="bar">
   <a class="wordmark" href="./" aria-label="Vision’s Last Exam, home">
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
       <use href="./static/icons/favicon.svg?v=ae38aea02483#vle"/>
     </svg>
-    <span class="w"><span>Vision’s</span> <span>Last Exam</span></span>
+    <span class="w">Vision’s <em>Last</em> Exam</span>
   </a>
   <nav class="tabs" aria-label="Sections">
     <a href="./" aria-current="page">Benchmark</a><a href="./leaderboard/">Leaderboard</a><a href="./tasks/">Tasks</a><a href="./replays/">Replays</a><a href="./blog/">Blog</a>
   </nav>
+  <a class="repo-link" href="https://github.com/vision-last-exam/vision-last-exam" aria-label="GitHub repository" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
   <button type="button" class="theme-switch" aria-pressed="false" aria-label="Dark theme">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none"
         stroke="currentColor" stroke-width="1.6"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
@@ -153,7 +158,7 @@
   <button type="button" class="vision-replay" aria-label="Replay the journey from eyes to Earth and the stars" disabled>
     <canvas class="vision-scene" aria-hidden="true"></canvas>
   </button>
-  <h1><span>Vision’s</span> <span>Last Exam</span></h1>
+  <h1><span>Vision’s</span> <span><em>Last</em> Exam</span></h1>
   <p class="subtitle">A Native Multimodal Benchmark for Superhuman Visual Intelligence</p>
   <p class="lead">Can frontier models see, track and decode what trained observers miss?</p>
   
@@ -322,6 +327,7 @@
       <circle class="atlas-glint" cx="-58" cy="-93" r="52" fill="url(#atlas-glint)"/>
     </g>
   </svg>
+  <div class="directory"></div>
   <figcaption>
     <div class="atlas-actions">
       <button class="atlas-motion" type="button" hidden aria-label="Pause animation" title="Pause animation">
@@ -339,7 +345,7 @@
     </div>
   </figcaption>
 </figure>
-<script type="module" src="./static/overview/overview.js?v=899f7a4d9d4f"></script>
+<script type="module" src="./static/overview/overview.js?v=2b8383235716"></script>
 
 <section id="showcase" aria-labelledby="showcase-heading">
   <nav class="demo-nav" aria-label="Task showcase">
@@ -347,7 +353,7 @@
     <a href="#demo-sensing"><small>01</small><span>Superhuman Sensory Perception</span><span class="compact">Perception</span></a>
     <a href="#demo-tracking"><small>02</small><span>Hyper-Capacity Tracking</span><span class="compact">Tracking</span></a>
     <a href="#demo-decoding"><small>03</small><span>Superhuman Inverse Decoding</span><span class="compact">Decoding</span></a>
-    <a href="#research">Skip to overview <span aria-hidden="true">↓</span></a>
+    <a href="#research">Overview <span aria-hidden="true">↓</span></a>
   </nav>
   <div class="players">
     <noscript>
@@ -421,30 +427,43 @@
 </section>
 <script type="module" src="./static/js/stage.js?v=0dbcab19c0ca"></script>
 
-<section class="sourced" id="research" aria-labelledby="sourced-title">   
-  <div class="sourced-field" aria-hidden="true"><canvas></canvas></div>
+<section class="sourced" id="research" aria-labelledby="sourced-title">
+  <div class="light-field" aria-hidden="true"></div>
   <h2 id="sourced-title" class="sourced-title"><span>Can AI see more</span> <span>than the human eye?</span></h2>
 </section>
-<script src="./static/js/banner.js?v=ff130b963fa2" defer></script>
-
-
 
 
 <section class="graded vle-measure" id="overview">
-  <div><h2>What does VLE measure?</h2>
+  <div><h2>What does VLE <em>measure?</em></h2>
     <div class="prose">
-      <p>How can we measure superhuman visual intelligence if people cannot reliably see the answer? A camera can capture changes in skin color too subtle for a trained observer to see. A heart rate monitor lets us verify whether a model can recover a person’s pulse from those changes.</p>
-      <p><span class="vle-sheen">Vision’s Last Exam</span> is a native multimodal benchmark that tests whether frontier coding and multimodal agents can detect subtle signals, track complex motion and infer hidden causes from visible effects. Its 122 tasks span <a href="./tasks/#domains">12&nbsp;domains</a> and follow the Harbor 1.4 format. Of these, 77 use silent video, 30 pair video with its original synchronized audio, and 15 use sets of specialized images.</p>
+      <p>A camera can capture changes in skin color too subtle for a trained observer to see. Can a model recover a person’s pulse from those changes? A heart rate monitor gives us an independent way to check.</p>
+      <p><span class="vle-sheen">Vision’s Last Exam</span> is a native multimodal benchmark that tests whether frontier coding and multimodal agents can detect subtle signals, track complex motion and infer hidden causes from visible effects. Its 122 tasks span <a href="./tasks/#domains">12&nbsp;domains</a> and follow the Harbor 1.4 format.</p>
+      <figure class="media-mix">
+        <figcaption class="visually-hidden">Task count by input type</figcaption>
+        <div class="media-track" aria-hidden="true"></div>
+        <dl>
+          <div><dt>Silent video</dt><dd>77</dd></div>
+          <div><dt>Video with <span class="visually-hidden">original synchronized </span>audio</dt><dd>30</dd></div>
+          <div><dt><span class="visually-hidden">Specialized </span>Image sets</dt><dd>15</dd></div>
+        </dl>
+      </figure>
     </div>
   </div>
   <ul class="facts">
-    <li>Human-Intractable<span>Trained observers cannot reliably solve these tasks even with unlimited frame-by-frame replay.</span></li>
-    <li>Pixel-Recoverable &amp; 100% Objective Ground Truth<span>Visual evidence is essential. Independent sources such as sensor readings, DNA barcodes and official match telemetry establish the answers.</span></li>
-    <li>Coding-Agent-Hard &amp; Native Multimodal<span>Agents combine visual reasoning across space and time with code execution and vision tools. Simple thresholds, single frames and prompt hints cannot reliably solve the tasks.</span></li>
-    <li>Privacy-by-Design<span>Of the 122 tasks, 108 exclude faces entirely, 11 allow exceptions for public footage, and 3 require a view of the face or chest to measure heart rate or breathing.</span></li>
+    <li>Beyond human perception<span>Trained observers cannot reliably solve these tasks even with unlimited frame-by-frame replay.</span></li>
+    <li>Independently verified answers<span>Visual evidence is essential. Independent sources such as sensor readings, DNA barcodes and official match telemetry establish the answers.</span></li>
+    <li>Multimodal reasoning with code<span>Agents combine visual reasoning across space and time with code execution and vision tools. Simple thresholds, single frames and prompt hints cannot reliably solve the tasks.</span></li>
+    <li>Privacy by design<span>Of the 122 tasks, 108 exclude faces entirely, 11 allow exceptions for public footage, and 3 require a view of the face or chest to measure heart rate or breathing.</span></li>
   </ul>
 </section>
-<section id="task-categories"><div class="section-head"><h2>Visual capabilities</h2><a href="./tasks/#domains">All 122 tasks</a></div><ul class="domains vle-domains"><li><a href="./tasks/#sensing"><span class="thumb"><svg class="category-art sensing" viewBox="0 0 400 300" aria-hidden="true">
+<section id="task-categories" aria-labelledby="capability-title">
+  <div class="section-head"><h2 id="capability-title">Visual <em>capabilities</em></h2><a href="./tasks/#domains">All 122 tasks</a></div>
+  <div class="capability-index">
+    <div class="iris-figure" aria-hidden="true">
+      <svg viewBox="-260 -260 520 520" class="iris-dial"></svg>
+      <div class="iris-key"><strong>122</strong><span>tasks</span></div>
+    </div>
+    <ul class="domains vle-domains"><li><a href="./tasks/#sensing"><span class="thumb"><svg class="category-art sensing" viewBox="0 0 400 300" aria-hidden="true">
     <g class="day">
       <use class="signal" href="./static/scenes/sensing.svg?v=3a8ac1a06da6#signal"/>
       <use class="lens" href="./static/scenes/sensing.svg?v=3a8ac1a06da6#lens"/>
@@ -453,7 +472,7 @@
       <use class="signal" href="./static/scenes/sensing-dark.svg?v=0902cf05ec0c#signal"/>
       <use class="lens" href="./static/scenes/sensing-dark.svg?v=0902cf05ec0c#lens"/>
     </g>
-  </svg></span><span><span class="name">Superhuman Sensory Perception</span><span class="count">33 tasks</span></span></a></li>
+  </svg></span><span><span class="name">Superhuman Sensory Perception</span><span class="explain">Detect signals too faint or brief for the human eye.</span></span><span class="count"><b>33</b> tasks</span></a></li>
 <li><a href="./tasks/#tracking"><span class="thumb"><svg class="category-art tracking" viewBox="0 0 400 300" aria-hidden="true">
     <g class="day">
       <use class="trails" href="./static/scenes/tracking.svg?v=0e21b0540f38#trails"/>
@@ -463,7 +482,7 @@
       <use class="trails" href="./static/scenes/tracking-dark.svg?v=347a83680174#trails"/>
       <use class="focus" href="./static/scenes/tracking-dark.svg?v=347a83680174#focus"/>
     </g>
-  </svg></span><span><span class="name">Hyper-Capacity Tracking</span><span class="count">26 tasks</span></span></a></li>
+  </svg></span><span><span class="name">Hyper-Capacity Tracking</span><span class="explain">Follow fast motion and many objects at once.</span></span><span class="count"><b>26</b> tasks</span></a></li>
 <li><a href="./tasks/#decoding"><span class="thumb"><svg class="category-art decoding" viewBox="0 0 400 300" aria-hidden="true">
     <g class="day">
       <use class="base" href="./static/scenes/decoding.svg?v=9052d2c6b930#base"/>
@@ -473,82 +492,68 @@
       <use class="base" href="./static/scenes/decoding-dark.svg?v=6b2adca4facc#base"/>
       <use class="surface" href="./static/scenes/decoding-dark.svg?v=6b2adca4facc#surface"/>
     </g>
-  </svg></span><span><span class="name">Superhuman Inverse Decoding</span><span class="count">63 tasks</span></span></a></li></ul></section>
+  </svg></span><span><span class="name">Superhuman Inverse Decoding</span><span class="explain">Infer hidden actions from their visible effects.</span></span><span class="count"><b>63</b> tasks</span></a></li></ul>
+  </div>
+</section>
 <section data-nosnippet id="leaderboard" class="lb lb-preview">
   <div class="section-head">
-    <h2 id="vle-results">Results</h2>
+    <h2 id="vle-results">Model <em>performance</em></h2>
     <a href="./leaderboard/">View leaderboard</a>
   </div>
-  <div class="lb-lede">
-    <p class="lb-summary">VLE tests <mark>three visual capabilities</mark> across <mark>122 tasks</mark>. Models are ranked by pass rate.</p>
-  </div>
-  <div class="lb-split lb-bars-split">
-    <figure class="lb-bars" aria-labelledby="bars-title">
-      <figcaption id="bars-title"><b>Pass rate by model</b></figcaption>
-      <div class="bars-plot" style="--max:0.4">
-    <div class="bars-grid" aria-hidden="true"><span style="--v:0"><em>0%</em></span><span style="--v:0.1"><em>10%</em></span><span style="--v:0.2"><em>20%</em></span><span style="--v:0.30000000000000004"><em>30%</em></span><span style="--v:0.4"><em>40%</em></span></div>
-    <ol class="bars" role="list"><li data-model="GPT-6.3 Astra" data-family="gpt" style="--v:0.3442622950819672;--e:0">
-      <span class="who"><b>GPT-6.3 Astra</b></span>
-      <span class="track" aria-hidden="true"><span class="fill"></span></span>
-      <span class="val">34.4%</span>
-    </li>
-<li data-model="GPT-6.1 Sol" data-family="gpt" style="--v:0.1885245901639344;--e:0">
-      <span class="who"><b>GPT-6.1 Sol</b></span>
-      <span class="track" aria-hidden="true"><span class="fill"></span></span>
-      <span class="val">18.9%</span>
-    </li>
-<li data-model="DeepSeek-V4.1-Flash" data-family="deepseek" style="--v:0.18032786885245902;--e:0">
-      <span class="who"><b>DeepSeek-V4.1-Flash</b></span>
-      <span class="track" aria-hidden="true"><span class="fill"></span></span>
-      <span class="val">18.0%</span>
-    </li>
-<li data-model="MiniMax-M4" data-family="minimax" style="--v:0.11475409836065574;--e:0">
-      <span class="who"><b>MiniMax-M4</b></span>
-      <span class="track" aria-hidden="true"><span class="fill"></span></span>
-      <span class="val">11.5%</span>
-    </li>
-<li data-model="GPT-5.6 Sol" data-family="gpt" style="--v:0.09836065573770492;--e:0">
-      <span class="who"><b>GPT-5.6 Sol</b></span>
-      <span class="track" aria-hidden="true"><span class="fill"></span></span>
-      <span class="val">9.8%</span>
-    </li></ol>
-  </div>
-    </figure>
-    <div class="lb-card lb-table lb-mini">
-      <div class="lb-scroll" data-scroll="VLE rankings">
-        <table>
-          <caption class="visually-hidden">VLE rankings by pass rate</caption>
-          <thead><tr><th class="rank">#</th><th>Model</th><th class="num">Passed</th><th class="num">Pass rate</th></tr></thead>
-          <tbody><tr class="first top" data-model="GPT-6.3 Astra" data-family="gpt">
-      <td class="rank">1</td>
-      <td class="model"><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-6.3 Astra</span></td>
-      <td class="num">42/122</td><td class="num score"><b>34.4%</b></td>
-    </tr>
-<tr class="" data-model="GPT-6.1 Sol" data-family="gpt">
-      <td class="rank">2</td>
-      <td class="model"><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-6.1 Sol</span></td>
-      <td class="num">23/122</td><td class="num score"><b>18.9%</b></td>
-    </tr>
-<tr class="" data-model="DeepSeek-V4.1-Flash" data-family="deepseek">
-      <td class="rank">3</td>
-      <td class="model"><span class="model-label"><img src="./static/icons/lobe/deepseek-color.svg" width="18" height="18" alt="">DeepSeek-V4.1-Flash</span></td>
-      <td class="num">22/122</td><td class="num score"><b>18.0%</b></td>
-    </tr>
-<tr class="" data-model="MiniMax-M4" data-family="minimax">
-      <td class="rank">4</td>
-      <td class="model"><span class="model-label"><img src="./static/icons/lobe/minimax-color.svg" width="18" height="18" alt="">MiniMax-M4</span></td>
-      <td class="num">14/122</td><td class="num score"><b>11.5%</b></td>
-    </tr>
-<tr class="" data-model="GPT-5.6 Sol" data-family="gpt">
-      <td class="rank">5</td>
-      <td class="model"><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-5.6 Sol</span></td>
-      <td class="num">12/122</td><td class="num score"><b>9.8%</b></td>
-    </tr></tbody>
-        </table>
-      </div>
-      <p class="lb-card-foot">Each task counts equally. Timeouts count as zero.</p>
+  <figure class="performance" aria-labelledby="rate-title" style="--max:.4">
+    <figcaption>
+      <span id="rate-title" aria-live="polite">Pass rate across all 122 tasks</span>
+      <span class="chart-filters" role="group" aria-label="Compare pass rates by capability" hidden>
+        <button type="button" aria-pressed="true">Overall</button>
+        <button type="button" aria-pressed="false">Perception</button>
+        <button type="button" aria-pressed="false">Tracking</button>
+        <button type="button" aria-pressed="false">Inverse decoding</button>
+      </span>
+    </figcaption>
+    <div class="rate-axis" aria-hidden="true">
+      <span>Model</span>
+      <div><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
+      <span>Passed</span>
     </div>
-  </div>
+    <ol role="list">
+      <li data-passed="13 9 20" data-family="gpt" style="--s:0.3442622950819672">
+        <a href="./leaderboard/?model=GPT-6.3%20Astra">
+          <span class="model-name"><span class="place">1</span><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-6.3 Astra</span></span>
+          <span class="rate-plot"><i aria-hidden="true"></i><b>34.4%</b></span>
+          <span class="passed">42/122<span class="visually-hidden"> tasks passed</span></span>
+        </a>
+      </li>
+      <li data-passed="9 6 8" data-family="gpt" style="--s:0.1885245901639344">
+        <a href="./leaderboard/?model=GPT-6.1%20Sol">
+          <span class="model-name"><span class="place">2</span><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-6.1 Sol</span></span>
+          <span class="rate-plot"><i aria-hidden="true"></i><b>18.9%</b></span>
+          <span class="passed">23/122<span class="visually-hidden"> tasks passed</span></span>
+        </a>
+      </li>
+      <li data-passed="11 5 6" data-family="deepseek" style="--s:0.18032786885245902">
+        <a href="./leaderboard/?model=DeepSeek-V4.1-Flash">
+          <span class="model-name"><span class="place">3</span><span class="model-label"><img src="./static/icons/lobe/deepseek-color.svg" width="18" height="18" alt="">DeepSeek-V4.1-Flash</span></span>
+          <span class="rate-plot"><i aria-hidden="true"></i><b>18.0%</b></span>
+          <span class="passed">22/122<span class="visually-hidden"> tasks passed</span></span>
+        </a>
+      </li>
+      <li data-passed="8 4 2" data-family="minimax" style="--s:0.11475409836065574">
+        <a href="./leaderboard/?model=MiniMax-M4">
+          <span class="model-name"><span class="place">4</span><span class="model-label"><img src="./static/icons/lobe/minimax-color.svg" width="18" height="18" alt="">MiniMax-M4</span></span>
+          <span class="rate-plot"><i aria-hidden="true"></i><b>11.5%</b></span>
+          <span class="passed">14/122<span class="visually-hidden"> tasks passed</span></span>
+        </a>
+      </li>
+      <li data-passed="5 2 5" data-family="gpt" style="--s:0.09836065573770492">
+        <a href="./leaderboard/?model=GPT-5.6%20Sol">
+          <span class="model-name"><span class="place">5</span><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-5.6 Sol</span></span>
+          <span class="rate-plot"><i aria-hidden="true"></i><b>9.8%</b></span>
+          <span class="passed">12/122<span class="visually-hidden"> tasks passed</span></span>
+        </a>
+      </li>
+    </ol>
+    <p>Each task counts equally. Timeouts count as zero.</p>
+  </figure>
 </section>
 <section class="graded" id="grading">
   <div>
@@ -558,11 +563,14 @@
       <p>Each task earns 1 for meeting every required condition and 0 otherwise. The verifier records detailed errors separately.</p>
     </div>
   </div>
-  <ul class="facts">
-    <li>Harbor 1.4</li>
-    <li>90 minutes per task</li>
-    <li>Binary scoring with a deterministic verifier</li>
-  </ul>
+  <div class="verification">
+    <svg viewBox="0 0 540 236" class="verifier" aria-hidden="true"></svg>
+    <dl>
+      <div><dt>Harness</dt><dd>Harbor 1.4</dd></div>
+      <div><dt>Time per task</dt><dd>90 min</dd></div>
+      <div><dt>Binary score</dt><dd>0 or 1</dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="partners-band" aria-labelledby="partners-title">
@@ -664,16 +672,21 @@
 
 
 </main>
+<div class="signoff" aria-hidden="true">
+  <div class="light-field"></div>
+  <span>Vision’s <em>Last</em> Exam</span>
+</div>
 <footer class="foot">
   
   <div class="links">
-    <span class="contact">For any inquiries or feedback, please contact us at <a href="mailto:tongxuluo@gmail.com">tongxuluo@gmail.com</a> or <a href="mailto:wangbenyou@cuhk.edu.cn">wangbenyou@cuhk.edu.cn</a>.</span>
+    <span class="contact">Contact <a href="mailto:tongxuluo@gmail.com">tongxuluo@gmail.com</a> <span aria-hidden="true">·</span> <a href="mailto:wangbenyou@cuhk.edu.cn">wangbenyou@cuhk.edu.cn</a></span>
   </div>
+  <a class="return-top" href="#top" aria-label="Back to top">↑</a>
   <dl class="titleblock">
     <div class="name"><dt>Project</dt><dd>Vision's Last Exam</dd></div>
     <div><dt>Version</dt><dd>v0.1.0</dd></div>
     <div><dt>Tasks</dt><dd>122</dd></div>
-    <div><dt>Visitors</dt><dd class="visitor-count"><img src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
+    <div><dt>Visitors</dt><dd class="visitor-count"><img loading="lazy" src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
   </dl>
 </footer>
 </div>

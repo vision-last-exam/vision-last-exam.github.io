@@ -9,10 +9,77 @@ const metric = board.querySelector('[data-metric]')
 const scroll = board.querySelector('.lb-scroll')
 const note = board.querySelector('[data-explain]')
 const overallNote = note.textContent
+const requested = new URLSearchParams(location.search).get('model')
+if ([...picker.options].some(option => option.value === requested)) picker.value = requested
+
+// Stagger by data position, independent of the number of models or groups.
+for (const table of tables) {
+  for (const [r,row] of [...table.tBodies[0].rows].entries()) {
+    row.style.setProperty('--stagger',Math.min(r*42,340)+'ms')
+    for (const [c,cell] of [...row.cells].entries()) {
+      cell.style.setProperty('--offset',Math.min(c*29,174)+'ms')
+    }
+  }
+}
+const rangeRows = [...board.querySelectorAll('.spread-row')]
+for (const items of [points,rangeRows]) {
+  items.forEach((item,i) => item.style.setProperty('--stagger', (i*76)+'ms'))
+}
+
+// Keep the selected column visible next to the pinned domain names on small screens.
+function revealColumn() {
+  const table = board.querySelector('[data-group="domains"]:not([hidden])')
+  const column = table?.querySelector('thead th.on')
+  if (!column || scroll.scrollWidth <= scroll.clientWidth) return
+  const start = table.querySelector('thead th.model').getBoundingClientRect().right
+  const end = scroll.getBoundingClientRect().right
+  const box = column.getBoundingClientRect()
+  if (box.left < start || box.right > end - 22) scroll.scrollLeft += box.left - start
+}
+
+function edge() {
+  scroll.classList.toggle('more-right', scroll.scrollWidth - scroll.clientWidth - scroll.scrollLeft > 2)
+}
+scroll.addEventListener('scroll', edge, {passive:true})
+const resize = new ResizeObserver(edge)
+resize.observe(scroll)
+tables.forEach(table => resize.observe(table))
+
+// Selecting a model works from a row heading, a domain column, or a plot point.
+const logos = { gpt: 'openai', deepseek: 'deepseek-color', minimax: 'minimax-color' }
+for (const cell of board.querySelectorAll('tr[data-model] th.model, thead th[data-model]')) {
+  const {model, family} = cell.closest('[data-model]').dataset
+  const button = document.createElement('button')
+  button.className = 'model-pick'
+  button.type = 'button'
+  button.title = 'Highlight ' + model
+  if (logos[family]) {
+    const logo = new Image(18, 18)
+    logo.src = '../static/icons/lobe/' + logos[family] + '.svg'
+    logo.alt = ''
+    if (family === 'gpt') logo.className = 'mono'
+    button.append(logo)
+  }
+  button.append(model)
+  button.addEventListener('click', () => pick(model))
+  cell.replaceChildren(button)
+}
+
+function pick(model) {
+  picker.value = picker.value === model ? '' : model
+  highlight()
+}
 
 function describe(point) {
   const current = point || points.find(el => el.dataset.model === picker.value)
   detail.textContent = current ? current.dataset.model + ' · ' + current.dataset.detail : initial
+  const area = board.querySelector('.scatter-area')
+  area.classList.toggle('locating', !!current)
+  if (current) {
+    area.style.setProperty('--cx',current.style.getPropertyValue('--x'))
+    area.style.setProperty('--cy',current.style.getPropertyValue('--y'))
+    area.style.setProperty('--guide',getComputedStyle(current).getPropertyValue('--fam'))
+  }
 }
 
 function highlight() {
@@ -21,15 +88,15 @@ function highlight() {
     const selected = item.dataset.model === picker.value
     item.classList.toggle('on', selected)
     if (item.matches('.pt')) item.setAttribute('aria-pressed', String(selected))
+    item.querySelector('.model-pick')?.setAttribute('aria-pressed', String(selected))
   }
   describe()
+  revealColumn()
+  edge()
 }
 
 for (const point of points) {
-  point.addEventListener('click', () => {
-    picker.value = picker.value === point.dataset.model ? '' : point.dataset.model
-    highlight()
-  })
+  point.addEventListener('click', () => pick(point.dataset.model))
   for (const event of ['pointerenter', 'focus']) point.addEventListener(event, () => describe(point))
   for (const event of ['pointerleave', 'blur']) point.addEventListener(event, () => describe())
 }
@@ -42,10 +109,14 @@ function show(view) {
   note.textContent = view === 'overall' ? overallNote :
     'Numbers in parentheses give the task count. Darker cells indicate higher pass rates. Bold marks the highest rate in each group.'
   scroll.scrollLeft = 0
+  revealColumn()
+  edge()
 }
 for (const button of views) button.addEventListener('click', () => show(button.dataset.view))
 function setMetric() {
   scroll.classList.toggle('show-counts', metric.value === 'count')
+  revealColumn()
+  edge()
 }
 metric.addEventListener('change', setMetric)
 highlight()

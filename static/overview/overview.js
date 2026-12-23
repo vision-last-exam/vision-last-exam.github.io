@@ -1,9 +1,11 @@
+import { labelDomains } from "./labels.js?v=cd4424fcf399";
 import { setupMotion } from "./motion.js";
 
 const atlas = document.querySelector(".atlas");
 const map = atlas.querySelector(".atlas-map");
 const scenes = [...map.querySelectorAll(".atlas-domains a")];
-const links = [...map.querySelectorAll("a[data-domain]")];
+labelDomains(atlas, scenes);
+const links = [...atlas.querySelectorAll("a[data-domain]")];
 const summary = atlas.querySelector(".atlas-go");
 const counts = [...atlas.querySelectorAll(".atlas-counts b")];
 const totals = counts.map(node => node.textContent);

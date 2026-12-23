@@ -140,3 +140,25 @@
 @media (prefers-reduced-motion: reduce) {
   .atlas * { transition: none !important; animation: none !important; }
 }
+
+/* Keep the original SVG labels when JavaScript is unavailable. */
+.atlas .directory, .labelled .atlas-domains a > text, .compact .ruler { display:none; }
+.atlas-domains .ruler text { display:block; font-size:32px; font-weight:610; letter-spacing:-.76px; }
+.atlas-domains .ruler .task-total { font-size:23px; font-weight:545; text-anchor:start; fill:var(--graphite); }
+.compact .directory {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px clamp(12px,4cqw,21px);
+  margin-top:10px;
+}
+@container (width > 36rem) { .compact .directory { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.directory a {
+  display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr auto; gap:6px 4px; align-items:end;
+  color:var(--ink); padding-block:6px; min-height:49px; line-height:1.2;
+  font-size:clamp(.875rem,3.75cqw,1.04rem); font-weight:540; letter-spacing:-.02em; text-decoration:none;
+}
+.directory a span { text-wrap:balance; }
+.directory b { color:var(--graphite); font-weight:560; font-size:.92em; }
+.directory .small-scale { grid-column:1 / -1; }
+.directory a.current span { color:var(--blueline); text-decoration:underline; }
+.compact .atlas-scope { display:none; }
+.compact .atlas-number { font-size:118px; transform:translateY(22px); }
+.compact .atlas-readout text:nth-child(2) { font-size:51px; transform:translateY(32px); }

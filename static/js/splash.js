@@ -2,14 +2,13 @@
 // Velocities are measured in simulation cells/second. Ink has an independent,
 // finer grid so fine filaments don't require a high resolution pressure solve.
 const settings = {
-  radius: 16, force: 1.35, swirl: 17, trail: 1.1, momentum: 1.15, intensity: 1,
+  radius: 12, force: 1, swirl: 12, trail: .72, momentum: .9, intensity: .42,
   iterations: 11, fadeAfter: 1850,
 };
 
-// Follow the same blue, cyan, violet and rose sequence as the title highlight.
+// A short trace in the blue and teal of the optical illustrations.
 const palette = [
-  [36, 91, 243], [10, 177, 218], [43, 126, 255], [131, 68, 240],
-  [224, 70, 148], [117, 95, 241], [52, 118, 255],
+  [45, 94, 196], [40, 137, 169], [77, 123, 226], [65, 89, 192],
 ];
 function hue(t) {
   const i = Math.floor(t) % palette.length;
@@ -368,7 +367,7 @@ function listen() {
     const now = performance.now();
     const to = {x:point.clientX,y:point.clientY};
     // Leave visual evidence and fine scrubbing controls easier to inspect.
-    const subtle = point.target?.closest?.('.footage, .solution, .replays #frame, .transport, .atlas');
+    const subtle = point.target?.closest?.('.footage, .solution, .replays #frame, .transport, .atlas, table, .lb-card, .task-names, .top, .performance, .capability-index, .cite, .sourced');
     const from = previous;
     previous = to;
     if (!burst && (!from || (to.x === from.x && to.y === from.y))) return;

@@ -109,13 +109,15 @@
     })();
   </script>
   <link rel="stylesheet" href="../static/style.css?v=e772a8b06fad">
-  <script type="module" src="../static/js/splash.js?v=3927a1774829"></script>
+  <script type="module" src="../static/js/splash.js?v=52cc4ffdf370"></script>
   <script type="importmap">{"imports": {"../static/js/stage.js": "../static/js/stage.js?v=b76aface31e7", "../static/js/scenes.js": "../static/js/scenes.js?v=8c5c63edf3de", "../static/vendor/three/three.min.js": "../static/vendor/three/three.min.js?v=26be961efb92"}}</script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "../"}, {"href_matches": "../leaderboard/"},
     {"href_matches": "../leaderboard/\\?*"}, {"href_matches": "../tasks/"}]},
     "eagerness": "moderate"}]}</script>
   
+  <link rel="stylesheet" href="../static/site.css?v=69aca3ba9af8">
+  <script type="module" src="../static/js/site.js?v=75f44bcfc63a"></script>
 </head>
 <body>
 
@@ -128,145 +130,26 @@
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
       <use href="../static/icons/favicon.svg?v=ae38aea02483#vle"/>
     </svg>
-    <span class="w"><span>Vision’s</span> <span>Last Exam</span></span>
+    <span class="w">Vision’s <em>Last</em> Exam</span>
   </a>
   <nav class="tabs" aria-label="Sections">
     <a href="../">Benchmark</a><a href="../leaderboard/" aria-current="page">Leaderboard</a><a href="../tasks/">Tasks</a><a href="../replays/">Replays</a><a href="../blog/">Blog</a>
   </nav>
+  <a class="repo-link" href="https://github.com/vision-last-exam/vision-last-exam" aria-label="GitHub repository" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
   <button type="button" class="theme-switch" aria-pressed="false" aria-label="Dark theme">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none"
         stroke="currentColor" stroke-width="1.6"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
   </button>
 </div></header>
-<main class="">
+<main>
 <section id="leaderboard" class="lb lb-page">
-  <header class="lb-intro">
+  <header class="page-intro">
     <h1>Leaderboard</h1>
-    <div>
-      <p class="lb-summary">Models are ranked by <mark>pass rate</mark> across all <mark>122 tasks</mark>. Compare results by visual capability, domain or input modality.</p>
-    </div>
-    <dl class="lb-spec">
-      <div><dt>Tasks</dt><dd>122</dd></div>
-      <div><dt>Visual capabilities</dt><dd>3</dd></div>
-      <div><dt>Domains</dt><dd>12</dd></div>
-      <div><dt>Scoring</dt><dd>Binary (0 or 1)</dd></div>
-    </dl>
+    <p>Pass rates for 122 tasks across 3 visual capabilities and 12 domains.</p>
   </header>
 
-  <div class="lb-filters lb-pickbar" hidden>
-    <label class="pick"><span class="lab">Model</span>
-      <select data-model-picker>
-        <option value="">All models</option>
-        <option>GPT-6.3 Astra</option>
-<option>GPT-6.1 Sol</option>
-<option>DeepSeek-V4.1-Flash</option>
-<option>MiniMax-M4</option>
-<option>GPT-5.6 Sol</option>
-      </select>
-    </label>
-    <span class="hint">Highlight a model across charts and rankings</span>
-  </div>
-
-  <figure class="lb-card lb-scatter" aria-labelledby="scatter-title">
-    <figcaption class="lb-card-head">
-      <b id="scatter-title">Benchmark</b><span>Pass rate vs. average recorded time per task</span>
-    </figcaption>
-    <div class="lb-key">
-      <span data-detail-line aria-live="polite">Select a point to highlight a model.</span>
-      <span class="fam-key"><span data-family="gpt"><i class="fam"></i>GPT</span><span data-family="deepseek"><i class="fam"></i>DeepSeek</span><span data-family="minimax"><i class="fam"></i>MiniMax</span></span>
-    </div>
-    <div class="scatter-plot">
-      <span class="scatter-y">Pass rate</span>
-      <div class="scatter-area"><span class="tick y decade" style="--f:0"><em>0%</em></span><span class="tick y decade" style="--f:0.25"><em>10%</em></span><span class="tick y decade" style="--f:0.5"><em>20%</em></span><span class="tick y decade" style="--f:0.75"><em>30%</em></span><span class="tick y decade" style="--f:1"><em>40%</em></span><span class="tick x decade" style="--f:0"><em>0</em></span><span class="tick x decade" style="--f:0.25"><em>30</em></span><span class="tick x decade" style="--f:0.5"><em>60</em></span><span class="tick x decade" style="--f:0.75"><em>90</em></span><span class="tick x decade" style="--f:1"><em>120</em></span><button type="button" class="pt named r" data-model="GPT-6.3 Astra" data-family="gpt" style="--x:0.13448770491803277;--y:0.860655737704918"
-        data-detail="34.4% · 16.1 min · 122/122 timed" aria-label="GPT-6.3 Astra, 34.4% · 16.1 min · 122/122 timed" aria-pressed="false"><em><b>GPT-6.3 Astra</b></em></button>
-<button type="button" class="pt named r" data-model="GPT-6.1 Sol" data-family="gpt" style="--x:0.21107232232232231;--y:0.47131147540983603"
-        data-detail="18.9% · 25.3 min · 111/122 timed" aria-label="GPT-6.1 Sol, 18.9% · 25.3 min · 111/122 timed" aria-pressed="false"><em><b>GPT-6.1 Sol</b></em></button>
-<button type="button" class="pt named l" data-model="DeepSeek-V4.1-Flash" data-family="deepseek" style="--x:0.8847004132231404;--y:0.45081967213114754"
-        data-detail="18.0% · 106.2 min · 121/122 timed" aria-label="DeepSeek-V4.1-Flash, 18.0% · 106.2 min · 121/122 timed" aria-pressed="false"><em><b>DeepSeek-V4.1-Flash</b></em></button>
-<button type="button" class="pt named l interior" data-model="MiniMax-M4" data-family="minimax" style="--x:0.59272427140255;--y:0.28688524590163933"
-        data-detail="11.5% · 71.1 min · 122/122 timed" aria-label="MiniMax-M4, 11.5% · 71.1 min · 122/122 timed" aria-pressed="false"><em><b>MiniMax-M4</b></em></button>
-<button type="button" class="pt named r" data-model="GPT-5.6 Sol" data-family="gpt" style="--x:0.17924217907227613;--y:0.2459016393442623"
-        data-detail="9.8% · 21.5 min · 103/122 timed" aria-label="GPT-5.6 Sol, 9.8% · 21.5 min · 103/122 timed" aria-pressed="false"><em><b>GPT-5.6 Sol</b></em></button></div>
-      <span class="scatter-x">Average time per task (min)</span>
-    </div>
-    <p class="lb-card-foot">Averages use only tasks with recorded times. The rankings show how many tasks were timed for each model.</p>
-  </figure>
-
-  <figure class="lb-card lb-spread" aria-labelledby="spread-title">
-    <figcaption class="lb-card-head">
-      <b id="spread-title">Visual capabilities</b><span>Pass rates across perception, tracking and inverse decoding</span>
-    </figcaption>
-    <div class="lb-key"><span class="ends"><i></i>Lowest to highest capability pass rate</span><span class="avg"><i></i>Overall pass rate</span></div>
-    <div class="spread-plot" style="--lo:0;--hi:0.4">
-    <div class="spread-head"><span>Model</span><span></span><span>Overall</span></div>
-    <div class="spread-grid" aria-hidden="true"><span style="--v:0"><em>0%</em></span><span style="--v:0.1"><em>10%</em></span><span style="--v:0.2"><em>20%</em></span><span style="--v:0.30000000000000004"><em>30%</em></span><span style="--v:0.4"><em>40%</em></span></div><div class="spread-row" data-model="GPT-6.3 Astra" data-family="gpt">
-    <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.3 Astra</span>
-    <div class="spread-track">
-      <span class="spread-band" style="--a:0.31746031746031744;--b:0.3939393939393939"></span>
-      <span class="spread-avg" style="--v:0.3442622950819672"></span>
-      <span class="spread-dot low" style="--v:0.31746031746031744"><em>Inverse decoding<b>31.7%</b></em></span>
-      <span class="spread-dot high" style="--v:0.3939393939393939"><em>Perception<b>39.4%</b></em></span>
-    </div>
-    <span class="spread-ends">Inverse decoding 31.7% – Perception 39.4%</span>
-    <span class="spread-value"><i>Overall </i>34.4%</span>
-  </div>
-<div class="spread-row" data-model="GPT-6.1 Sol" data-family="gpt">
-    <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.1 Sol</span>
-    <div class="spread-track">
-      <span class="spread-band" style="--a:0.12698412698412698;--b:0.2727272727272727"></span>
-      <span class="spread-avg" style="--v:0.1885245901639344"></span>
-      <span class="spread-dot low" style="--v:0.12698412698412698"><em>Inverse decoding<b>12.7%</b></em></span>
-      <span class="spread-dot high" style="--v:0.2727272727272727"><em>Perception<b>27.3%</b></em></span>
-    </div>
-    <span class="spread-ends">Inverse decoding 12.7% – Perception 27.3%</span>
-    <span class="spread-value"><i>Overall </i>18.9%</span>
-  </div>
-<div class="spread-row" data-model="DeepSeek-V4.1-Flash" data-family="deepseek">
-    <span class="spread-name"><i class="fam" data-family="deepseek" aria-hidden="true"></i>DeepSeek-V4.1-Flash</span>
-    <div class="spread-track">
-      <span class="spread-band" style="--a:0.09523809523809523;--b:0.3333333333333333"></span>
-      <span class="spread-avg" style="--v:0.18032786885245902"></span>
-      <span class="spread-dot low" style="--v:0.09523809523809523"><em>Inverse decoding<b>9.5%</b></em></span>
-      <span class="spread-dot high" style="--v:0.3333333333333333"><em>Perception<b>33.3%</b></em></span>
-    </div>
-    <span class="spread-ends">Inverse decoding 9.5% – Perception 33.3%</span>
-    <span class="spread-value"><i>Overall </i>18.0%</span>
-  </div>
-<div class="spread-row" data-model="MiniMax-M4" data-family="minimax">
-    <span class="spread-name"><i class="fam" data-family="minimax" aria-hidden="true"></i>MiniMax-M4</span>
-    <div class="spread-track">
-      <span class="spread-band" style="--a:0.031746031746031744;--b:0.24242424242424243"></span>
-      <span class="spread-avg" style="--v:0.11475409836065574"></span>
-      <span class="spread-dot low" style="--v:0.031746031746031744"><em>Inverse decoding<b>3.2%</b></em></span>
-      <span class="spread-dot high" style="--v:0.24242424242424243"><em>Perception<b>24.2%</b></em></span>
-    </div>
-    <span class="spread-ends">Inverse decoding 3.2% – Perception 24.2%</span>
-    <span class="spread-value"><i>Overall </i>11.5%</span>
-  </div>
-<div class="spread-row" data-model="GPT-5.6 Sol" data-family="gpt">
-    <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</span>
-    <div class="spread-track">
-      <span class="spread-band" style="--a:0.07692307692307693;--b:0.15151515151515152"></span>
-      <span class="spread-avg" style="--v:0.09836065573770492"></span>
-      <span class="spread-dot low" style="--v:0.07692307692307693"><em>Tracking<b>7.7%</b></em></span>
-      <span class="spread-dot high" style="--v:0.15151515151515152"><em>Perception<b>15.2%</b></em></span>
-    </div>
-    <span class="spread-ends">Tracking 7.7% – Perception 15.2%</span>
-    <span class="spread-value"><i>Overall </i>9.8%</span>
-  </div>
-  </div>
-  </figure>
-
-  <div class="lb-takeaways">
-    <h2>Key takeaways</h2>
-    <ul role="list">
-      <li><span class="lead">GPT-6.3 Astra passed 42 of 122 tasks.</span>It led all three capabilities, passing 13 perception tasks, 9 tracking tasks and 20 inverse decoding tasks.</li>
-    <li><span class="lead">Every model scored highest on perception.</span>Pass rates on the 33 perception tasks ranged from 15.2% for GPT-5.6 Sol to 39.4% for GPT-6.3 Astra.</li>
-    </ul>
-  </div>
-
   <div class="lb-card lb-table">
-    <div class="lb-card-head"><b>Rankings</b><span>Models ordered by overall pass rate</span></div>
+    <h2 class="visually-hidden">Rankings</h2>
     <div class="lb-filters" hidden>
       <div class="seg" role="group" aria-label="Group results">
         <button type="button" data-view="overall" aria-pressed="true">Overall</button>
@@ -277,33 +160,43 @@
       <label class="pick" hidden><span class="lab">Show</span>
         <select data-metric><option value="rate">Pass rate</option><option value="count">Passed / total</option></select>
       </label>
+      <label class="pick model-picker"><span class="lab">Highlight</span>
+      <select data-model-picker>
+        <option value="">All models</option>
+        <option>GPT-6.3 Astra</option>
+<option>GPT-6.1 Sol</option>
+<option>DeepSeek-V4.1-Flash</option>
+<option>MiniMax-M4</option>
+<option>GPT-5.6 Sol</option>
+      </select>
+    </label>
     </div>
     <div class="lb-scroll" data-scroll="Rankings" tabindex="0" role="region" aria-label="Rankings">
       <table class="lb-grid" data-group="overall">
     <caption class="visually-hidden">VLE results · overall</caption>
     <thead><tr><th class="rank" scope="col">#</th><th class="model" scope="col">Model</th><th class="num" scope="col">Pass rate</th><th class="num" scope="col">Passed</th><th class="num" scope="col">Failed</th><th class="num" scope="col">Timeouts</th><th class="num" scope="col">Avg. time</th><th class="num" scope="col">Timed tasks</th></tr></thead>
     <tbody><tr data-model="GPT-6.3 Astra" data-family="gpt" class="first"><td class="rank">1</td><th class="model" scope="row"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.3 Astra</th>
-      <td class="num heat top" style="--s:0.3442622950819672">34.4%</td>
+      <td class="num rate-cell" style="--s:0.3442622950819672"><b>34.4%</b></td>
         <td class="num">42</td><td class="num">71</td><td class="num">9</td>
         <td class="num">16.1 min</td><td class="num">122/122</td>
     </tr>
 <tr data-model="GPT-6.1 Sol" data-family="gpt" class=""><td class="rank">2</td><th class="model" scope="row"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.1 Sol</th>
-      <td class="num heat top" style="--s:0.1885245901639344">18.9%</td>
+      <td class="num rate-cell" style="--s:0.1885245901639344"><b>18.9%</b></td>
         <td class="num">23</td><td class="num">99</td><td class="num">0</td>
         <td class="num">25.3 min</td><td class="num">111/122</td>
     </tr>
 <tr data-model="DeepSeek-V4.1-Flash" data-family="deepseek" class=""><td class="rank">3</td><th class="model" scope="row"><i class="fam" data-family="deepseek" aria-hidden="true"></i>DeepSeek-V4.1-Flash</th>
-      <td class="num heat top" style="--s:0.18032786885245902">18.0%</td>
+      <td class="num rate-cell" style="--s:0.18032786885245902"><b>18.0%</b></td>
         <td class="num">22</td><td class="num">100</td><td class="num">0</td>
         <td class="num">106.2 min</td><td class="num">121/122</td>
     </tr>
 <tr data-model="MiniMax-M4" data-family="minimax" class=""><td class="rank">4</td><th class="model" scope="row"><i class="fam" data-family="minimax" aria-hidden="true"></i>MiniMax-M4</th>
-      <td class="num heat top" style="--s:0.11475409836065574">11.5%</td>
+      <td class="num rate-cell" style="--s:0.11475409836065574"><b>11.5%</b></td>
         <td class="num">14</td><td class="num">108</td><td class="num">0</td>
         <td class="num">71.1 min</td><td class="num">122/122</td>
     </tr>
 <tr data-model="GPT-5.6 Sol" data-family="gpt" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</th>
-      <td class="num heat top" style="--s:0.09836065573770492">9.8%</td>
+      <td class="num rate-cell" style="--s:0.09836065573770492"><b>9.8%</b></td>
         <td class="num">12</td><td class="num">110</td><td class="num">0</td>
         <td class="num">21.5 min</td><td class="num">103/122</td>
     </tr></tbody>
@@ -503,6 +396,105 @@
     </div>
     <p class="lb-card-foot" data-explain>Timeouts count as zero and are listed separately from other failures.</p>
   </div>
+
+  <div class="lb-takeaways">
+    <h2>Key takeaways</h2>
+    <ul role="list">
+      <li><span class="finding">42 <i>of</i> 122</span><span class="lead">Tasks passed by GPT-6.3 Astra</span>It led all three capabilities, passing 13 perception tasks, 9 tracking tasks and 20 inverse decoding tasks.</li>
+      <li><span class="finding">15.2% <i>to</i> 39.4%</span><span class="lead">Pass rates on the 33 perception tasks</span>Every model scored highest on perception. Scores ranged from GPT-5.6 Sol at the low end to GPT-6.3 Astra at the high end.</li>
+    </ul>
+  </div>
+
+  <figure class="lb-card lb-scatter" aria-labelledby="scatter-title">
+    <figcaption class="lb-card-head">
+      <b id="scatter-title">Accuracy and time</b><span>Pass rate vs. mean time per task</span>
+    </figcaption>
+    <div class="lb-key">
+      <span data-detail-line aria-live="polite">Select a point to highlight a model.</span>
+      <span class="fam-key"><span data-family="gpt"><i class="fam"></i>GPT</span><span data-family="deepseek"><i class="fam"></i>DeepSeek</span><span data-family="minimax"><i class="fam"></i>MiniMax</span></span>
+    </div>
+    <div class="scatter-plot">
+      <span class="scatter-y">Pass rate</span>
+      <div class="scatter-area"><span class="tick y decade" style="--f:0"><em>0%</em></span><span class="tick y decade" style="--f:0.25"><em>10%</em></span><span class="tick y decade" style="--f:0.5"><em>20%</em></span><span class="tick y decade" style="--f:0.75"><em>30%</em></span><span class="tick y decade" style="--f:1"><em>40%</em></span><span class="tick x decade" style="--f:0"><em>0</em></span><span class="tick x decade" style="--f:0.25"><em>30</em></span><span class="tick x decade" style="--f:0.5"><em>60</em></span><span class="tick x decade" style="--f:0.75"><em>90</em></span><span class="tick x decade" style="--f:1"><em>120</em></span><button type="button" class="pt named r" data-model="GPT-6.3 Astra" data-family="gpt" style="--x:0.13448770491803277;--y:0.860655737704918"
+        data-detail="34.4% · 16.1 min · 122/122 timed" aria-label="GPT-6.3 Astra, 34.4% · 16.1 min · 122/122 timed" aria-pressed="false"><em><b>GPT-6.3 Astra</b></em></button>
+<button type="button" class="pt named r" data-model="GPT-6.1 Sol" data-family="gpt" style="--x:0.21107232232232231;--y:0.47131147540983603"
+        data-detail="18.9% · 25.3 min · 111/122 timed" aria-label="GPT-6.1 Sol, 18.9% · 25.3 min · 111/122 timed" aria-pressed="false"><em><b>GPT-6.1 Sol</b></em></button>
+<button type="button" class="pt named l" data-model="DeepSeek-V4.1-Flash" data-family="deepseek" style="--x:0.8847004132231404;--y:0.45081967213114754"
+        data-detail="18.0% · 106.2 min · 121/122 timed" aria-label="DeepSeek-V4.1-Flash, 18.0% · 106.2 min · 121/122 timed" aria-pressed="false"><em><b>DeepSeek-V4.1-Flash</b></em></button>
+<button type="button" class="pt named l interior" data-model="MiniMax-M4" data-family="minimax" style="--x:0.59272427140255;--y:0.28688524590163933"
+        data-detail="11.5% · 71.1 min · 122/122 timed" aria-label="MiniMax-M4, 11.5% · 71.1 min · 122/122 timed" aria-pressed="false"><em><b>MiniMax-M4</b></em></button>
+<button type="button" class="pt named r" data-model="GPT-5.6 Sol" data-family="gpt" style="--x:0.17924217907227613;--y:0.2459016393442623"
+        data-detail="9.8% · 21.5 min · 103/122 timed" aria-label="GPT-5.6 Sol, 9.8% · 21.5 min · 103/122 timed" aria-pressed="false"><em><b>GPT-5.6 Sol</b></em></button></div>
+      <span class="scatter-x">Average time per task (min)</span>
+    </div>
+    <p class="lb-card-foot">Averages use only tasks with recorded times. The rankings show how many tasks were timed for each model.</p>
+  </figure>
+
+  <figure class="lb-card lb-spread" aria-labelledby="spread-title">
+    <figcaption class="lb-card-head">
+      <b id="spread-title">Visual capabilities</b><span>Pass rates across perception, tracking and inverse decoding</span>
+    </figcaption>
+    <div class="lb-key"><span class="ends"><i></i>Lowest to highest capability pass rate</span><span class="avg"><i></i>Overall pass rate</span></div>
+    <div class="spread-plot" style="--lo:0;--hi:0.4">
+    <div class="spread-head"><span>Model</span><span></span><span>Overall</span></div>
+    <div class="spread-grid" aria-hidden="true"><span style="--v:0"><em>0%</em></span><span style="--v:0.1"><em>10%</em></span><span style="--v:0.2"><em>20%</em></span><span style="--v:0.30000000000000004"><em>30%</em></span><span style="--v:0.4"><em>40%</em></span></div><div class="spread-row" data-model="GPT-6.3 Astra" data-family="gpt">
+    <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.3 Astra</span>
+    <div class="spread-track">
+      <span class="spread-band" style="--a:0.31746031746031744;--b:0.3939393939393939"></span>
+      <span class="spread-avg" style="--v:0.3442622950819672"></span>
+      <span class="spread-dot low" style="--v:0.31746031746031744"><em>Inverse decoding<b>31.7%</b></em></span>
+      <span class="spread-dot high" style="--v:0.3939393939393939"><em>Perception<b>39.4%</b></em></span>
+    </div>
+    <span class="spread-ends">Inverse decoding 31.7% – Perception 39.4%</span>
+    <span class="spread-value"><i>Overall </i>34.4%</span>
+  </div>
+<div class="spread-row" data-model="GPT-6.1 Sol" data-family="gpt">
+    <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.1 Sol</span>
+    <div class="spread-track">
+      <span class="spread-band" style="--a:0.12698412698412698;--b:0.2727272727272727"></span>
+      <span class="spread-avg" style="--v:0.1885245901639344"></span>
+      <span class="spread-dot low" style="--v:0.12698412698412698"><em>Inverse decoding<b>12.7%</b></em></span>
+      <span class="spread-dot high" style="--v:0.2727272727272727"><em>Perception<b>27.3%</b></em></span>
+    </div>
+    <span class="spread-ends">Inverse decoding 12.7% – Perception 27.3%</span>
+    <span class="spread-value"><i>Overall </i>18.9%</span>
+  </div>
+<div class="spread-row" data-model="DeepSeek-V4.1-Flash" data-family="deepseek">
+    <span class="spread-name"><i class="fam" data-family="deepseek" aria-hidden="true"></i>DeepSeek-V4.1-Flash</span>
+    <div class="spread-track">
+      <span class="spread-band" style="--a:0.09523809523809523;--b:0.3333333333333333"></span>
+      <span class="spread-avg" style="--v:0.18032786885245902"></span>
+      <span class="spread-dot low" style="--v:0.09523809523809523"><em>Inverse decoding<b>9.5%</b></em></span>
+      <span class="spread-dot high" style="--v:0.3333333333333333"><em>Perception<b>33.3%</b></em></span>
+    </div>
+    <span class="spread-ends">Inverse decoding 9.5% – Perception 33.3%</span>
+    <span class="spread-value"><i>Overall </i>18.0%</span>
+  </div>
+<div class="spread-row" data-model="MiniMax-M4" data-family="minimax">
+    <span class="spread-name"><i class="fam" data-family="minimax" aria-hidden="true"></i>MiniMax-M4</span>
+    <div class="spread-track">
+      <span class="spread-band" style="--a:0.031746031746031744;--b:0.24242424242424243"></span>
+      <span class="spread-avg" style="--v:0.11475409836065574"></span>
+      <span class="spread-dot low" style="--v:0.031746031746031744"><em>Inverse decoding<b>3.2%</b></em></span>
+      <span class="spread-dot high" style="--v:0.24242424242424243"><em>Perception<b>24.2%</b></em></span>
+    </div>
+    <span class="spread-ends">Inverse decoding 3.2% – Perception 24.2%</span>
+    <span class="spread-value"><i>Overall </i>11.5%</span>
+  </div>
+<div class="spread-row" data-model="GPT-5.6 Sol" data-family="gpt">
+    <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</span>
+    <div class="spread-track">
+      <span class="spread-band" style="--a:0.07692307692307693;--b:0.15151515151515152"></span>
+      <span class="spread-avg" style="--v:0.09836065573770492"></span>
+      <span class="spread-dot low" style="--v:0.07692307692307693"><em>Tracking<b>7.7%</b></em></span>
+      <span class="spread-dot high" style="--v:0.15151515151515152"><em>Perception<b>15.2%</b></em></span>
+    </div>
+    <span class="spread-ends">Tracking 7.7% – Perception 15.2%</span>
+    <span class="spread-value"><i>Overall </i>9.8%</span>
+  </div>
+  </div>
+  </figure>
+
 </section>
 
 <section class="graded lb-methods" aria-labelledby="methods-title">
@@ -516,6 +508,7 @@
   <div class="lb-card lb-settings">
     <div class="lb-card-head"><b>Evaluation settings</b><span>All five models</span></div>
     <dl class="lb-legend">
+      <div><dt>Scoring</dt><dd>Binary (0 or 1)</dd></div>
       <div><dt>Reasoning</dt><dd>High</dd></div>
       <div><dt>Network</dt><dd>Air-gapped</dd></div>
       <div><dt>Web search</dt><dd>Disabled</dd></div>
@@ -548,17 +541,17 @@
     if (document.fonts) document.fonts.ready.then(update);
   })();
 </script>
-<script type="module" src="../static/js/leaderboard.js?v=0a617ab79dbc"></script>
+<script type="module" src="../static/js/leaderboard.js?v=0bb57ff6cc83"></script>
 <footer class="foot">
   
   <div class="links">
-    <span class="contact">For any inquiries or feedback, please contact us at <a href="mailto:tongxuluo@gmail.com">tongxuluo@gmail.com</a> or <a href="mailto:wangbenyou@cuhk.edu.cn">wangbenyou@cuhk.edu.cn</a>.</span>
+    <span class="contact">Contact <a href="mailto:tongxuluo@gmail.com">tongxuluo@gmail.com</a> <span aria-hidden="true">·</span> <a href="mailto:wangbenyou@cuhk.edu.cn">wangbenyou@cuhk.edu.cn</a></span>
   </div>
   <dl class="titleblock">
     <div class="name"><dt>Project</dt><dd>Vision's Last Exam</dd></div>
     <div><dt>Version</dt><dd>v0.1.0</dd></div>
     <div><dt>Tasks</dt><dd>122</dd></div>
-    <div><dt>Visitors</dt><dd class="visitor-count"><img src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
+    <div><dt>Visitors</dt><dd class="visitor-count"><img loading="lazy" src="https://visitor-badge.laobi.icu/badge?page_id=vision-last-exam&amp;left_text=visitors&amp;left_color=%23b9a42d&amp;right_color=%233E71D7&amp;radius=8" alt="visitor badge"></dd></div>
   </dl>
 </footer>
 </div>
