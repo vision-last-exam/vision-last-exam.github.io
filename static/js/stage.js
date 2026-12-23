@@ -6,6 +6,7 @@ const $ = selector => root.querySelector(selector);
 const chapterLinks = [...root.querySelectorAll('.demo-nav a[href^="#demo-"]')];
 const article = $('.case-study'), strip = $('.filmstrip'), screen = $('.footage');
 const surface = $('.play-surface'), seek = $('.seek input'), clock = $('.transport output');
+const rail = seek.parentElement, tip = $('.seek .seek-tip');
 const guide = $('.cue-list'), reading = $('.reading'), dialog = $('dialog');
 const modes = [...root.querySelectorAll('[data-view]')];
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,14 +52,18 @@ const id = i => {
 };
 let video = $('video'), current = -1, task, study = false, fps, duration;
 let muted = false, captions = false, speed = 1, activeCue, pendingFrame, raf, frame = 0;
+let drag, seekRequest, localSource, resumeAfterSeek = false;
 
 function syncControls() {
-  const playing = !video.paused && !video.ended;
+  const playing = (!video.paused && !video.ended) || resumeAfterSeek;
   const name = playing ? 'pause' : video.ended ? 'restart' : 'play';
   const title = playing ? 'Pause' : video.ended ? 'Replay' : 'Play';
   setIcon(buttons.play, name, title);
   surface.setAttribute('aria-label', title + ' ' + task.title);
-  surface.firstChild.innerHTML = icon(name);
+  if (surface.dataset.icon !== name) {
+    surface.firstChild.innerHTML = icon(name);
+    surface.dataset.icon = name;
+  }
   screen.classList.toggle('playing', playing);
   setIcon(buttons.audio, muted ? 'muted' : 'sound', muted ? 'Unmute' : 'Mute');
   buttons.captions.setAttribute('aria-pressed', String(captions));
@@ -97,19 +102,20 @@ function describe(t) {
 }
 
 function paint(seconds) {
-  if (pendingFrame !== null) return;
   const last = Number(seek.max);
   const next = Math.min(last, Math.max(0, Math.floor(seconds * fps + .001)));
   if (frame === next && activeCue !== null && !study && !video.ended) return;
   frame = next;
   seek.value = frame;
-  seek.parentElement.style.setProperty('--played', (100 * frame / (last || 1)) + '%');
-  const elapsed = time(seconds) + ' / ' + (duration ? time(duration) : '–:––');
-  if (clock.textContent !== elapsed) {
-    clock.textContent = elapsed;
-    seek.setAttribute('aria-valuetext', elapsed);
+  rail.style.setProperty('--played', (100 * frame / (last || 1)) + '%');
+  const elapsed = time(seconds), total = duration ? time(duration) : '–:––';
+  if (clock.firstElementChild.textContent !== elapsed || clock.lastElementChild.textContent !== total) {
+    clock.firstElementChild.textContent = elapsed;
+    clock.lastElementChild.textContent = total;
+    seek.setAttribute('aria-valuetext', elapsed + ' of ' + total);
   }
   if (!study) return describe(frame / fps);
+  seek.setAttribute('aria-valuetext', 'Frame ' + (frame + 1) + ' of ' + (last + 1));
   buttons.back.disabled = !frame;
   buttons.forward.disabled = frame >= last;
   $('.stepper output').textContent = duration ? 'Frame ' + (frame + 1) + ' / ' + (last + 1) : 'Loading…';
@@ -118,22 +124,62 @@ function paint(seconds) {
 function tick() {
   cancelAnimationFrame(raf);
   if (video.paused) return;
-  if (!video.seeking) paint(video.currentTime);
+  if (!video.seeking && !drag && pendingFrame === null) paint(video.currentTime);
   raf = requestAnimationFrame(tick);
 }
-function jump(n, pause = true) {
-  if (pause) video.pause();
-  const target = Math.min(Number(seek.max), Math.max(0, n));
-  screen.classList.add('started');
-  if (!video.readyState) {
-    pendingFrame = target;
-    video.preload = 'auto';
+// Static servers without byte ranges can report a fully loaded MP4 with
+// seekable.end(0) === 0. Only buffer the active clip when a seek needs it.
+async function bufferForSeeking(clip) {
+  const request = new AbortController();
+  seekRequest = request;
+  try {
+    const response = await fetch(clip.currentSrc || clip.src, {signal:request.signal, cache:'force-cache'});
+    if (!response.ok) throw new Error(response.status);
+    const blob = await response.blob();
+    if (clip !== video) return;
+    localSource = URL.createObjectURL(blob);
+    clip.preload = 'auto';
+    clip.src = localSource;
+    clip.load();
+  } catch (error) {
+    if (clip !== video || error.name === 'AbortError') return;
+    pendingFrame = null;
+    resumeAfterSeek = false;
+    paint(clip.currentTime);
+    syncControls();
+    errorMessage('Could not load this frame. Try seeking again.');
+  } finally {
+    if (request === seekRequest) seekRequest = null;
+  }
+}
+function applySeek() {
+  if (pendingFrame === null || seekRequest || !video.readyState) return;
+  const ranges = video.seekable;
+  if (!localSource && (!ranges.length || ranges.end(ranges.length - 1) === 0)) {
+    bufferForSeeking(video);
     return;
   }
+  // Seek inside the requested frame, including 59.94 fps source footage.
+  const target = Math.min(pendingFrame, Number(seek.max));
   pendingFrame = null;
-  // Seek inside the requested frame, including 59.94 fps and one-frame-per-step footage.
   video.currentTime = target === 0 ? 0 : (target + .1) / fps;
-  paint(video.currentTime);
+  $('.player-message').hidden = true;
+  if (resumeAfterSeek) play();
+}
+function jump(n, pause = true) {
+  if (pause) pauseMedia();
+  pendingFrame = Math.min(Number(seek.max), Math.max(0, n));
+  screen.classList.add('started');
+  // Show the requested frame immediately, even before metadata arrives.
+  paint(pendingFrame / fps);
+  if (!video.readyState) video.preload = 'auto';
+  applySeek();
+}
+function pauseMedia() {
+  if (drag) drag.resume = false;
+  resumeAfterSeek = false;
+  video.pause();
+  syncControls();
 }
 function play(fromStart = false) {
   const clip = video;
@@ -141,14 +187,16 @@ function play(fromStart = false) {
     $('.player-message').hidden = true;
     clip.load();
   }
-  if (fromStart || clip.ended) jump(0);
+  if (fromStart || (clip.ended && pendingFrame === null)) jump(0);
+  resumeAfterSeek = pendingFrame !== null;
+  if (resumeAfterSeek) return syncControls();
   clip.play().catch(error => {
     if (clip !== video || error.name === 'AbortError') return;
     syncControls();
     errorMessage('Playback paused. Press play to retry.');
   });
 }
-function toggle() { if (video.paused) play(); else video.pause(); }
+function toggle() { if (video.paused && !resumeAfterSeek) play(); else pauseMedia(); }
 function errorMessage(message) {
   $('.player-message').textContent = message;
   $('.player-message').hidden = false;
@@ -158,6 +206,12 @@ function tracks() {
 }
 function openMedia() {
   cancelAnimationFrame(raf);
+  stopDrag(false);
+  rail.classList.remove('pointer-seek');
+  tip.hidden = true;
+  seekRequest?.abort();
+  seekRequest = null;
+  resumeAfterSeek = false;
   video.pause();
   const old = video;
   // Only the new video owns the player. A still of the previous frame bridges
@@ -183,6 +237,8 @@ function openMedia() {
   old.replaceWith(video);
   old.removeAttribute('src');
   old.load();
+  if (localSource) URL.revokeObjectURL(localSource);
+  localSource = null;
   const v = video;
   fps = study ? task.fps : 30;
   duration = study ? 0 : task.duration;
@@ -217,8 +273,9 @@ function openMedia() {
     duration = v.duration;
     seek.max = Math.max(0, Math.round(duration * fps) - 1);
     seek.disabled = false;
-    if (pendingFrame !== null) jump(pendingFrame, false);
-    paint(v.currentTime);
+    v.playbackRate = speed;
+    if (pendingFrame !== null) applySeek();
+    else paint(v.currentTime);
     tracks();
   });
   on('play', () => {
@@ -228,9 +285,17 @@ function openMedia() {
     tick();
   });
   on('pause', () => { cancelAnimationFrame(raf); syncControls(); });
-  on('ended', () => { paint(duration); syncControls(); });
-  on('seeked', () => { paint(v.currentTime); syncControls(); });
-  on('error', () => errorMessage('Video unavailable. Press play to retry.'));
+  on('ended', () => { if (!drag && pendingFrame === null) paint(duration); syncControls(); });
+  on('seeked', () => {
+    if (!drag && pendingFrame === null) paint(v.currentTime);
+    syncControls();
+  });
+  on('error', () => {
+    pendingFrame = null;
+    resumeAfterSeek = false;
+    syncControls();
+    errorMessage('Video unavailable. Press play to retry.');
+  });
   v.src = study ? source + current + '.mp4' : reel(current) + '.mp4';
   screen.classList.remove('started');
   $('.player-message').hidden = true;
@@ -277,8 +342,8 @@ function choose(index) {
     strip.innerHTML = chapters[chapter].map(i => {
       const {title, duration} = cases[i];
       return `<a href="${id(i)}" data-case="${i}">
-        <span class="still"><img src="${reel(i)}.webp" width="1600" height="736" alt=""></span>
-        <span>${title}<small>${duration.toFixed(1)} s</small></span></a>`;
+        <span class="still"><img src="${reel(i)}.webp" width="1600" height="736" alt=""><small>${time(duration)}</small></span>
+        <span class="clip-name">${title}</span></a>`;
     }).join('');
     strip.scrollLeft=0;
     [...strip.children].forEach((link,i)=>arrive(link,45*i));
@@ -351,8 +416,64 @@ buttons.full.onclick = async () => {
 document.addEventListener('fullscreenchange', syncControls);
 buttons.back.onclick = () => jump(frame - 1);
 buttons.forward.onclick = () => jump(frame + 1);
-seek.oninput = () => jump(Number(seek.value));
+// Map the entire visible rail to frames. Capture keeps a finger or mouse in
+// control outside the narrow track, including when crossing a cue marker.
+function previewFrame(event) {
+  const rect = seek.getBoundingClientRect();
+  const fraction = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const target = Math.round(fraction * Number(seek.max));
+  rail.style.setProperty('--preview', (fraction * 100) + '%');
+  const seconds = target / fps;
+  tip.textContent = study ? 'Frame ' + (target + 1) : time(seconds) + '.' + Math.floor(seconds * 10) % 10;
+  tip.hidden = false;
+  return target;
+}
+function stopDrag(resume) {
+  if (!drag) return;
+  const {id, resume:wasPlaying} = drag;
+  drag = null;
+  if (seek.hasPointerCapture(id)) seek.releasePointerCapture(id);
+  rail.classList.remove('scrubbing');
+  tip.hidden = true;
+  if (resume && wasPlaying) play();
+}
+seek.onpointerdown = event => {
+  if (event.button !== 0 || !event.isPrimary || drag || seek.disabled) return;
+  event.preventDefault();
+  const resume = !video.paused || resumeAfterSeek;
+  pauseMedia();
+  drag = {id:event.pointerId, resume};
+  seek.setPointerCapture(event.pointerId);
+  seek.focus({preventScroll:true});
+  rail.classList.add('scrubbing','pointer-seek');
+  jump(previewFrame(event), false);
+};
+seek.onpointermove = event => {
+  if (seek.disabled || !event.isPrimary || (drag && event.pointerId !== drag.id)) return;
+  const target = previewFrame(event);
+  if (drag && target !== frame) jump(target, false);
+};
+seek.onpointerup = event => {
+  if (event.pointerId !== drag?.id) return;
+  const target = previewFrame(event);
+  if (target !== frame) jump(target, false);
+  stopDrag(true);
+};
+seek.onpointercancel = seek.onlostpointercapture = event => {
+  if (event.pointerId === drag?.id) stopDrag(true);
+};
+seek.onpointerleave = () => { if (!drag) tip.hidden = true; };
+seek.onblur = seek.onkeydown = () => {
+  rail.classList.remove('pointer-seek');
+  tip.hidden = true;
+};
+seek.oninput = () => { if (!drag) jump(Number(seek.value)); };
 screen.onkeydown = event => {
+  if (event.target === seek && event.key === ' ') {
+    event.preventDefault();
+    if (!event.repeat) toggle();
+    return;
+  }
   if (event.target === seek || event.altKey || event.metaKey || event.ctrlKey) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
@@ -360,7 +481,7 @@ screen.onkeydown = event => {
   }
 };
 $('.reference').onclick = () => {
-  video.pause();
+  pauseMedia();
   $('#reference-title').textContent = task.sheetTitle;
   $('.magnify img').src = $('.reference img').src;
   $('.magnify img').alt = task.sheetTitle;
@@ -381,7 +502,7 @@ $('.magnify').onclick = event => {
 buttons.close.onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 new IntersectionObserver(entries => {
-  if (!entries.at(-1).isIntersecting) video.pause();
+  if (!entries.at(-1).isIntersecting) pauseMedia();
 }).observe(screen);
-document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseMedia(); });
 route();

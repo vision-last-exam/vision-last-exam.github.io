@@ -120,7 +120,7 @@
   
   <link rel="stylesheet" href="./static/site.css?v=0e45ab5875d1">
   <script type="module" src="./static/js/site.js?v=9a43e671d786"></script>
-  <link rel="stylesheet" href="./static/optics.css?v=866efbe111dd">
+  <link rel="stylesheet" href="./static/optics.css?v=f32747975520">
   <script type="module" src="./static/js/optics.js?v=cf6c28c28f80"></script>
 </head>
 <body>
@@ -389,16 +389,17 @@
             <button class="play-surface" aria-label="Play"><span></span></button>
             <p class="player-message" role="status" hidden></p>
           </div>
-          <div class="transport">
+          <div class="transport" role="group" aria-label="Video controls">
             <div class="seek">
               <i aria-hidden="true"></i>
+              <span class="seek-tip" aria-hidden="true" hidden></span>
               <input type="range" min="0" value="0" step="1" aria-label="Video position">
             </div>
             <button data-action="play" aria-label="Play"></button>
             <button data-action="restart" aria-label="Restart"></button>
-            <output aria-live="off"></output>
+            <output aria-live="off"><span></span> / <span></span></output>
             <button data-action="audio" aria-label="Mute"></button>
-            <button data-action="captions" aria-label="English captions" aria-pressed="false">CC</button>
+            <button data-action="captions" aria-label="English captions" aria-pressed="false"><span>CC</span></button>
             <button data-action="speed" aria-label="Playback speed">1×</button>
             <button data-action="full" aria-label="Full screen"></button>
           </div>
@@ -426,7 +427,7 @@
     </article>
   </div>
 </section>
-<script type="module" src="./static/js/stage.js?v=312e4ca4bb93"></script>
+<script type="module" src="./static/js/stage.js?v=c19df97203ae"></script>
 
 <section class="sourced" id="research" aria-labelledby="sourced-title">
   <div class="light-field" aria-hidden="true"></div>
