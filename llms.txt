@@ -7,15 +7,15 @@ Each task requires visual evidence from images or video. Some tasks also include
 ## Benchmark
 
 - [Overview](https://vision-last-exam.github.io/#overview): What VLE measures and how tasks are selected.
-- [Visual capabilities](https://vision-last-exam.github.io/tasks/#categories): Micro-Perception (33 tasks), Hyper-Capacity (25 tasks) and Super-Decoding (64 tasks).
+- [Visual capabilities](https://vision-last-exam.github.io/tasks/#categories): Micro-Perception (34 tasks), Hyper-Capacity (18 tasks) and Super-Decoding (70 tasks).
 - [Domain coverage](https://vision-last-exam.github.io/tasks/#domains): Browse all 122 tasks by name across 12 domains.
 - [Grading](https://vision-last-exam.github.io/#grading): Verification and binary scoring.
 
 ## Public examples
 
-- [Micro-Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face and locate a rainy parking lot.
-- [Hyper-Capacity](https://vision-last-exam.github.io/#demo-tracking): Follow a sliding puzzle under a mask and track three shuffled cards.
-- [Super-Decoding](https://vision-last-exam.github.io/#demo-decoding): Reconstruct a rhythm from pen taps, predict a folded paper cutout, place pieces in a 500-piece jigsaw, identify a song from water ripples and match a house tour to a floor plan.
+- [Micro-Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face.
+- [Hyper-Capacity](https://vision-last-exam.github.io/#demo-tracking): Follow a sliding puzzle under a mask, track three shuffled cards, predict a folded paper cutout, place pieces in a 500-piece jigsaw and match a house tour to a floor plan.
+- [Super-Decoding](https://vision-last-exam.github.io/#demo-decoding): Reconstruct a rhythm from pen taps, identify a song from water ripples and locate a rainy parking lot.
 
 ## Citation and release status
 

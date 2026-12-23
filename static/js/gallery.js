@@ -9,8 +9,8 @@ const still=matchMedia('(prefers-reduced-motion: reduce)')
 const asset=key=>'../static/previews/'+key
 const selectedSamples={
   sensing:['med-brain-mri-tumor-001','ind-pcb-defect-001','sport-tt-spin-001'],
-  tracking:['trans-f1-speed-001','game-rubik-blind-001','bio-cell-tracking-001'],
-  decoding:['music-piano-silent-001','art-origami-crease-001','phys-chladni-video-001']
+  tracking:['art-origami-crease-001','game-rubik-blind-001','bio-cell-tracking-001'],
+  decoding:['music-piano-silent-001','trans-f1-speed-001','phys-chladni-video-001']
 }
 
 for (const a of document.querySelectorAll('.vle-bank nav a')) {
