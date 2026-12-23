@@ -7,15 +7,15 @@ Each task requires visual evidence from images or video. Some tasks also include
 ## Benchmark
 
 - [Overview](https://vision-last-exam.github.io/#overview): What VLE measures and how tasks are selected.
-- [Visual capabilities](https://vision-last-exam.github.io/tasks/#categories): Superhuman Sensory Perception (33 tasks), Hyper-Capacity Tracking (26 tasks) and Superhuman Inverse Decoding (63 tasks).
+- [Visual capabilities](https://vision-last-exam.github.io/tasks/#categories): Superhuman Sensory Perception (33 tasks), Hyper-Capacity Tracking (25 tasks) and Superhuman Inverse Decoding (64 tasks).
 - [Domain coverage](https://vision-last-exam.github.io/tasks/#domains): Browse all 122 tasks by name across 12 domains.
 - [Grading](https://vision-last-exam.github.io/#grading): Verification and binary scoring.
 
 ## Public examples
 
-- [Superhuman Sensory Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face, locate a rainy parking lot and identify a song from water ripples.
-- [Hyper-Capacity Tracking](https://vision-last-exam.github.io/#demo-tracking): Follow a sliding puzzle under a mask, match a house tour to a floor plan and track three shuffled cards.
-- [Superhuman Inverse Decoding](https://vision-last-exam.github.io/#demo-decoding): Reconstruct a rhythm from pen taps, predict a folded paper cutout and place pieces in a 500-piece jigsaw.
+- [Superhuman Sensory Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face and locate a rainy parking lot.
+- [Hyper-Capacity Tracking](https://vision-last-exam.github.io/#demo-tracking): Follow a sliding puzzle under a mask and track three shuffled cards.
+- [Superhuman Inverse Decoding](https://vision-last-exam.github.io/#demo-decoding): Reconstruct a rhythm from pen taps, predict a folded paper cutout, place pieces in a 500-piece jigsaw, identify a song from water ripples and match a house tour to a floor plan.
 
 ## Citation and release status
 
