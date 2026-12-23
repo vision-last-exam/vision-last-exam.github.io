@@ -31,7 +31,13 @@ for (const key of ['restart', 'back', 'forward', 'close']) setIcon(buttons[key],
 const time = t => Math.floor(t/60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 const reel = i => './static/showcase/reels/' + i;
 const source = './static/showcase/challenge/';
-const id = i => i % 3 ? '#demo-' + cases[i].slug : chapterLinks[i/3].hash;
+// Keep the original video filenames and deep links when a task moves between chapters.
+const chapters = [[0, 1], [3, 5], [6, 7, 8, 2, 4]];
+const chapterOf = i => chapters.findIndex(group => group.includes(i));
+const id = i => {
+  const chapter = chapterOf(i);
+  return chapters[chapter][0] === i ? chapterLinks[chapter].hash : '#demo-' + cases[i].slug;
+};
 let video = $('video'), current = -1, task, study = false, fps, duration;
 let muted = false, captions = false, speed = 1, activeCue, pendingFrame, raf, frame = 0;
 
@@ -217,14 +223,14 @@ function loadMode(isStudy) {
 
 function choose(index) {
   if (current === index) return;
-  const chapter = Math.floor(index/3);
-  if (Math.floor(current/3) !== chapter) {
+  const chapter = chapterOf(index);
+  if (chapterOf(current) !== chapter) {
     chapterLinks.forEach((link, j) => {
       if (j === chapter) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    strip.innerHTML = cases.slice(chapter*3, chapter*3+3).map(({title, duration}, j) => {
-      const i = chapter*3+j;
+    strip.innerHTML = chapters[chapter].map(i => {
+      const {title, duration} = cases[i];
       return `<a href="${id(i)}" data-case="${i}">
         <span class="still"><img src="${reel(i)}.webp" width="1600" height="736" alt=""></span>
         <span>${title}<small>${duration.toFixed(1)} s</small></span></a>`;
