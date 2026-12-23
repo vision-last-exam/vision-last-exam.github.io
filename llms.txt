@@ -1,6 +1,6 @@
-# Vision’s Last Exam (VLE)
+# Vision's Last Exam: Benchmarking Superhuman Visual Intelligence
 
-> Vision’s Last Exam is a benchmark by CUHK-Shenzhen and Arkevo. It asks whether a single multimodal agent can recover information that trained observers miss even with replay, slow motion and zoom.
+> Vision's Last Exam (VLE) is a benchmark by CUHK-Shenzhen and Arkevo. It tests whether frontier models can recover information that trained observers miss even with replay, slow motion and zoom.
 
 Each task requires visual evidence from images or video. Some tasks also include audio. Independent measurements or records establish ground truth. A deterministic verifier checks the agent’s JSON answer. A task earns 1 only when every required condition is met and 0 otherwise.
 

@@ -1,5 +1,5 @@
 {
-  "name": "Vision’s Last Exam",
+  "name": "Vision's Last Exam: Benchmarking Superhuman Visual Intelligence",
   "short_name": "VLE",
   "icons": [
     {
@@ -20,5 +20,5 @@
   "start_url": "../../",
   "scope": "../../",
   "lang": "en",
-  "description": "A benchmark for visual perception, tracking and inverse decoding in multimodal agents."
+  "description": "Vision's Last Exam (VLE) tests whether frontier models can outperform trained observers in perception, tracking and inverse decoding on 122 tasks in 12 domains."
 }
