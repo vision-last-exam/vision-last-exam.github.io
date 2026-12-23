@@ -1,0 +1,142 @@
+/* Keep the introduction above the illustration and keep the illustration on the page grid. */
+.frame > main.benchmark-home { padding-top: 1.25rem; }
+.benchmark-home .hero { padding-top: .6rem; }
+.benchmark-home .hero .vision-replay {
+  height: clamp(9rem, min(20svh, 23vw), 15rem);
+  margin-top: -.4rem;
+}
+.atlas {
+  --perception: #386ba6;
+  --tracking: #0c7c6d;
+  --decoding: #a3621a;
+  margin: clamp(2.1rem, 3.4vw, 3.5rem) auto 0;
+  container-type: inline-size;
+}
+[data-theme="dark"] .atlas {
+  --perception: #91bfff;
+  --tracking: #61d4bf;
+  --decoding: #f9be71;
+}
+.atlas-map {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.atlas-domains path { mask: url(#atlas-blend); }
+.atlas-readout {
+  fill: #fff;
+  font: 500 38px var(--sans);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.atlas-number { font-weight: 610; font-size: 102px; letter-spacing: -4px; }
+.atlas-scope { font-size: 29px; font-weight: 550; fill: #ffda94; }
+.atlas-map a { outline: none; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.atlas-domains text {
+  fill: var(--ink);
+  font: 510 27px var(--sans);
+  text-anchor: middle;
+  letter-spacing: -.55px;
+  transition: fill .18s;
+}
+.atlas-domains .total { fill: var(--blueline); font-weight: 640; font-size: 28px; }
+.atlas-domains .short { display: none; }
+.atlas-map .atlas-details path { fill: transparent; stroke: none; }
+.atlas-map a path {
+  fill: #001b25;
+  fill-opacity: 0;
+  stroke: #ffe0a1;
+  stroke-width: 5;
+  stroke-opacity: 0;
+  transition: fill-opacity .25s, stroke-opacity .24s;
+}
+.atlas-domains a:is(.current, :focus-visible) text { fill: var(--blueline); }
+.atlas-map.has-domain .atlas-domains a:not(.current) path { fill-opacity: .19; }
+.atlas-map.has-domain .atlas-iris a:not(.current) path { fill-opacity: .35; }
+.atlas-map a:is(.current, :focus-visible) path { stroke-opacity: 1; }
+.atlas-map a:focus-visible path { stroke: #fff; stroke-width: 9; }
+.atlas-domains a:focus-visible text { text-decoration: underline; }
+.atlas-eye, .atlas-glint, .atlas-zoom { pointer-events: none; }
+.atlas-zoom { opacity: 0; transition: opacity .2s; }
+.atlas-zoom use { transform-origin: var(--x) var(--y); }
+.has-domain .atlas-zoom { opacity: 1; }
+.atlas-iris a.current path { stroke-width: 7; animation: atlas-trace .46s .20s ease-out both; }
+@keyframes atlas-trace { from { stroke-dasharray: 0 1000; } to { stroke-dasharray: 1000 1000; } }
+.atlas-glint { opacity:.6; transition: transform .4s ease-out; }
+.atlas-illustrations svg { overflow: hidden; }
+.atlas-wing { transform-origin: -12px 9px; }
+.atlas .ruler g rect, .atlas .small-scale rect { transform-box: fill-box; transform-origin:center; }
+.atlas .small-scale { overflow: visible; }
+.atlas-actions { display: flex; align-items: center; gap: .85rem; }
+.atlas-motion {
+  width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%;
+  flex:none; display:grid; place-items:center;
+  color:var(--graphite); background:transparent; border-color:var(--glass-edge); box-shadow:none;
+}
+.atlas-motion:hover { color:var(--blueline); background:var(--wash); }
+.atlas:not(.no-motion) .atlas-motion .play, .no-motion .atlas-motion .pause { display:none; }
+.atlas.no-motion * { transition:none !important; animation:none !important; }
+@media print { .atlas-motion, .atlas-light, .atlas-rim { display:none; } }
+.atlas-core:hover ~ .atlas-glint { animation: atlas-shine 1.1s ease-out; }
+@keyframes atlas-shine {
+  0%, 100% { opacity: 1; }
+  50% { transform: translate(95px, 5px) scale(1.3); opacity: .8; }
+  85% { transform: translate(143px, 30px); opacity: 0; }
+  86% { transform: translate(0); opacity: 0; }
+}
+.atlas-counts b.changed { animation: atlas-count .28s ease-out; }
+@keyframes atlas-count { from { transform: translateY(3px); opacity: .3; } }
+.atlas figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  gap: .8rem;
+  margin-top: 1rem;
+  min-height: 2.75rem;
+  color: var(--graphite);
+  font-size: var(--fs-m);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.22;
+}
+.atlas-go {
+  display: inline-flex;
+  align-items: center;
+  text-align: right;
+  gap: .4rem;
+  color: var(--blueline);
+  text-decoration: none;
+  font-size: var(--fs-s);
+  min-height: 2.75rem;
+}
+.atlas-go svg { flex: none; transition: transform .2s; }
+.atlas-go:hover svg { transform: translateX(3px); }
+.atlas-go:is(:hover,:focus-visible) { text-decoration: underline; }
+.atlas-go:focus-visible { outline: 2px solid var(--blueline); outline-offset: 2px; }
+.atlas-counts { display: grid; grid-template-columns: 1.02fr .92fr 1.34fr; gap: 2.9cqw; }
+.atlas-counts span { display: flex; align-items: center; gap: .38em; }
+.atlas-counts b { white-space: nowrap; font-size: 1.24em; color: var(--perception); font-weight: 620; min-width: 1.65em; text-align: right; }
+.atlas-counts span:nth-child(2) b { color: var(--tracking); }
+.atlas-counts span:last-child b { color: var(--decoding); }
+.atlas-counts b::before { content: ""; display: inline-block; width: .42em; height: .42em; margin-bottom: .12em; border-radius: 50%; background: currentColor; margin-right: .4em; }
+.benchmark-home #showcase { margin-top: clamp(2rem, 4vw, 3.5rem); }
+@container (width < 48rem) {
+  .atlas figcaption { flex-direction: column-reverse; gap: .22rem; margin-top: 1rem; font-size: var(--fs-s); }
+  .atlas-counts { width: 100%; justify-items: center; }
+  .atlas-domains text { display: none; }
+  .atlas-domains .short { display: block; font-size: 38px; }
+  .atlas-domains a:nth-child(9) .short { font-size: 33px; }
+  .atlas-domains a:nth-child(7) .short { font-size: 40px; }
+}
+@container (width < 29rem) {
+  .atlas-counts { gap: .4rem; font-size: clamp(.72rem, 3.55cqw, .94rem); }
+  .atlas-counts span { flex-direction: column; gap: .2em; text-align: center; }
+  .atlas-counts span:last-child { white-space: nowrap; }
+  .atlas-domains .short { font-size: 48px; font-weight: 580; }
+  .atlas-domains a:nth-child(9) .short { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas * { transition: none !important; animation: none !important; }
+}

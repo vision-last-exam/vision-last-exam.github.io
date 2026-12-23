@@ -368,7 +368,7 @@ function listen() {
     const now = performance.now();
     const to = {x:point.clientX,y:point.clientY};
     // Leave visual evidence and fine scrubbing controls easier to inspect.
-    const subtle = point.target?.closest?.('.footage, .solution, .replays #frame, .transport');
+    const subtle = point.target?.closest?.('.footage, .solution, .replays #frame, .transport, .atlas');
     const from = previous;
     previous = to;
     if (!burst && (!from || (to.x === from.x && to.y === from.y))) return;

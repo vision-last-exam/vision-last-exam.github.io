@@ -111,7 +111,8 @@
     })();
   </script>
   <link rel="stylesheet" href="./static/style.css?v=e772a8b06fad">
-  <script type="module" src="./static/js/splash.js?v=3927a1774829"></script>
+  <link rel="stylesheet" href="./static/overview/overview.css?v=12e46d846012">
+  <script type="module" src="./static/js/splash.js?v=9eeb15d1fc97"></script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "./"}, {"href_matches": "./leaderboard/"},
     {"href_matches": "./leaderboard/\\?*"}, {"href_matches": "./tasks/"}]},
@@ -136,7 +137,7 @@
         stroke="currentColor" stroke-width="1.6"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
   </button>
 </div></header>
-<main class="">
+<main class="benchmark-home">
 
 
 
@@ -167,8 +168,178 @@
 <script type="module" src="./static/js/vision.js"></script>
 <script src="./static/js/haze.js?v=ff179193fb24" defer></script>
 
-
-
+<figure class="atlas" aria-label="Explore the twelve domains of Vision’s Last Exam">
+  <svg class="atlas-map" viewBox="0 0 1740 890" role="group" aria-label="Explore tasks by domain">
+    <defs>
+      <!-- Soften the picture edges only. Keep labels crisp on either page theme. -->
+      <linearGradient id="atlas-vertical" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="890">
+        <stop offset=".038" stop-color="black"/>
+        <stop offset=".063" stop-color="#161616"/>
+        <stop offset=".106" stop-color="#a1a1a1"/>
+        <stop offset=".17" stop-color="white"/>
+        <stop offset=".83" stop-color="white"/>
+        <stop offset=".894" stop-color="#a1a1a1"/>
+        <stop offset=".937" stop-color="#161616"/>
+        <stop offset=".962" stop-color="black"/>
+      </linearGradient>
+      <linearGradient id="atlas-sides" gradientUnits="userSpaceOnUse" x1="0" x2="1740">
+        <stop stop-color="black"/>
+        <stop offset=".014" stop-color="#454545"/>
+        <stop offset=".046" stop-color="#ededed"/>
+        <stop offset=".076" stop-color="white"/>
+        <stop offset=".924" stop-color="white"/>
+        <stop offset=".954" stop-color="#ededed"/>
+        <stop offset=".986" stop-color="#454545"/>
+        <stop offset="1" stop-color="black"/>
+      </linearGradient>
+      <mask id="atlas-ends">
+        <rect x="-4" y="-4" width="1748" height="898" fill="url(#atlas-sides)"/>
+      </mask>
+      <mask id="atlas-blend">
+        <rect x="-4" y="-4" width="1748" height="898" fill="url(#atlas-vertical)" mask="url(#atlas-ends)"/>
+      </mask>
+      <image id="atlas-pieces" width="896" height="600" href="./static/overview/pieces.webp?v=463b4745c5e5"/>
+      <radialGradient id="atlas-flare">
+        <stop stop-color="#fffce2"/><stop offset=".19" stop-color="#ffde88" stop-opacity=".96"/>
+        <stop offset=".52" stop-color="#ffba44" stop-opacity=".47"/><stop offset="1" stop-color="#ffb544" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="atlas-focus"><use/></clipPath>
+      <radialGradient id="atlas-glint"><stop stop-color="#fff8db" stop-opacity=".36"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g mask="url(#atlas-blend)">
+      <image id="atlas-scenes" width="1740" height="890" href="./static/overview/outer.webp?v=5a93bf0009c0"/>
+      <g class="atlas-zoom" clip-path="url(#atlas-focus)"><use href="#atlas-scenes"/></g>
+    </g>
+    <g class="atlas-domains">
+      <a href="./tasks/#d09" data-domain="d09" data-counts="3 0 9" aria-label="Music &amp; Acoustics, 12 tasks">
+        <path id="scene-d09" d="M0,0 C0,194 0,338 0,445 L670,445 C590.76,338 437.94,194 387,0 Z"/>
+        <text x="193.5" y="47"><tspan>Music &amp; acoustics</tspan><tspan class="total" dx="10">12</tspan></text>
+        <text class="short" x="193.5" y="60">Music</text>
+      </a>
+      <a href="./tasks/#d08" data-domain="d08" data-counts="0 8 6" aria-label="Tabletop Games, Magic &amp; Puzzles, 14 tasks">
+        <path id="scene-d08" d="M387,0 C437.94,194 590.76,338 670,445 L830,445 C787.72,338 706.18,194 679,0 Z"/>
+        <text x="533" y="47"><tspan>Games &amp; puzzles</tspan><tspan class="total" dx="10">14</tspan></text>
+        <text class="short" x="533" y="60">Games</text>
+      </a>
+      <a href="./tasks/#d07" data-domain="d07" data-counts="1 3 1" aria-label="Competitive Sports, 5 tasks">
+        <path id="scene-d07" d="M679,0 C706.18,194 787.72,338 830,445 L954,445 C932.16,338 890.04,194 876,0 Z"/>
+        <text x="777.5" y="47"><tspan>Sports</tspan><tspan class="total" dx="10">5</tspan></text>
+        <text class="short" x="777.5" y="60">Sports</text>
+      </a>
+      <a href="./tasks/#d03" data-domain="d03" data-counts="2 3 3" aria-label="Biology, Agriculture &amp; Food, 8 tasks">
+        <path id="scene-d03" d="M876,0 C890.04,194 932.16,338 954,445 L1046,445 C1055.24,338 1073.06,194 1079,0 Z"/>
+        <text x="977.5" y="47"><tspan>Biology</tspan><tspan class="total" dx="10">8</tspan></text>
+        <text class="short" x="977.5" y="60">Biology</text>
+      </a>
+      <a href="./tasks/#d04" data-domain="d04" data-counts="5 2 1" aria-label="Industrial Manufacturing, 8 tasks">
+        <path id="scene-d04" d="M1079,0 C1073.06,194 1055.24,338 1046,445 L1116,445 C1182.64,338 1311.16,194 1354,0 Z"/>
+        <text x="1216.5" y="47"><tspan>Industry</tspan><tspan class="total" dx="10">8</tspan></text>
+        <text class="short" x="1216.5" y="60">Industry</text>
+      </a>
+      <a href="./tasks/#d02" data-domain="d02" data-counts="8 2 1" aria-label="Clinical Medicine, 11 tasks">
+        <path id="scene-d02" d="M1354,0 C1311.16,194 1182.64,338 1116,445 L1740,445 C1740,338 1740,194 1740,0 Z"/>
+        <text x="1547" y="47"><tspan>Medicine</tspan><tspan class="total" dx="10">11</tspan></text>
+        <text class="short" x="1547" y="60">Medicine</text>
+      </a>
+      <a href="./tasks/#d06" data-domain="d06" data-counts="3 5 2" aria-label="Transportation &amp; Aerospace, 10 tasks">
+        <path id="scene-d06" d="M0,890 C0,696 0,530 0,445 L630,445 C560.56,530 426.64,696 382,890 Z"/>
+        <text x="191" y="865"><tspan>Transport &amp; aerospace</tspan><tspan class="total" dx="10">10</tspan></text>
+        <text class="short" x="191" y="857">Transport</text>
+      </a>
+      <a href="./tasks/#d05" data-domain="d05" data-counts="3 3 4" aria-label="Architecture &amp; Earth Sciences, 10 tasks">
+        <path id="scene-d05" d="M382,890 C426.64,696 560.56,530 630,445 L687,445 C692.88,530 704.22,696 708,890 Z"/>
+        <text x="545" y="865"><tspan>Earth &amp; architecture</tspan><tspan class="total" dx="10">10</tspan></text>
+        <text class="short" x="545" y="857">Earth</text>
+      </a>
+      <a href="./tasks/#d12" data-domain="d12" data-counts="4 0 2" aria-label="Security, Forensics &amp; Authentication, 6 tasks">
+        <path id="scene-d12" d="M708,890 C704.22,696 692.88,530 687,445 L802,445 C827.2,530 875.8,696 892,890 Z"/>
+        <text x="800" y="865"><tspan>Forensics</tspan><tspan class="total" dx="10">6</tspan></text>
+        <text class="short" x="800" y="857">Forensics</text>
+      </a>
+      <a href="./tasks/#d11" data-domain="d11" data-counts="0 0 18" aria-label="Language &amp; Human–Computer Interaction, 18 tasks">
+        <path id="scene-d11" d="M892,890 C875.8,696 827.2,530 802,445 L941,445 C1001.76,530 1118.94,696 1158,890 Z"/>
+        <text x="1025" y="865"><tspan>Language &amp; HCI</tspan><tspan class="total" dx="10">18</tspan></text>
+        <text class="short" x="1025" y="857">HCI</text>
+      </a>
+      <a href="./tasks/#d10" data-domain="d10" data-counts="2 0 5" aria-label="Arts &amp; Media, 7 tasks">
+        <path id="scene-d10" d="M1158,890 C1118.94,696 1001.76,530 941,445 L1070,445 C1160.72,530 1335.68,696 1394,890 Z"/>
+        <text x="1276" y="865"><tspan>Arts &amp; media</tspan><tspan class="total" dx="10">7</tspan></text>
+        <text class="short" x="1276" y="857">Arts</text>
+      </a>
+      <a href="./tasks/#d01" data-domain="d01" data-counts="2 0 11" aria-label="Physical Sciences, 13 tasks">
+        <path id="scene-d01" d="M1394,890 C1335.68,696 1160.72,530 1070,445 L1740,445 C1740,530 1740,696 1740,890 Z"/>
+        <text x="1567" y="865"><tspan>Physical sciences</tspan><tspan class="total" dx="10">13</tspan></text>
+        <text class="short" x="1567" y="857">Physics</text>
+      </a>
+    </g>
+    <image class="atlas-eye" width="1740" height="890" href="./static/overview/eye.webp?v=3206fb088080"/>
+    <g class="atlas-illustrations" aria-hidden="true" pointer-events="none">
+      <g class="atlas-light"/>
+      <g transform="translate(539 206)"><g class="atlas-card"><svg x="-112" y="-100" width="224" height="200" viewBox="0 0 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(510 214)"><g class="atlas-card"><svg x="-112" y="-100" width="224" height="200" viewBox="224 0 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(490 240)"><g class="atlas-card"><svg x="-112" y="-100" width="224" height="200" viewBox="448 0 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(506 285)"><g class="atlas-card"><svg x="-112" y="-100" width="224" height="200" viewBox="672 0 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(549 302)"><g class="atlas-card"><svg x="-112" y="-100" width="224" height="200" viewBox="0 200 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(584 310)"><g class="atlas-card"><svg x="-112" y="-100" width="224" height="200" viewBox="224 200 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(1193 281)"><g class="atlas-chip"><svg x="-112" y="-100" width="224" height="200" viewBox="448 200 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(1254 665)"><g class="atlas-fold"><svg x="-112" y="-100" width="224" height="200" viewBox="672 200 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(1244 627)"><g class="atlas-fold"><svg x="-112" y="-100" width="224" height="200" viewBox="0 400 224 200"><use href="#atlas-pieces"/></svg></g></g>
+      <g transform="translate(1213 582)"><g class="atlas-bird"><g class="atlas-crane"><svg x="-112" y="-100" width="224" height="200" viewBox="224 400 224 200"><use href="#atlas-pieces"/></svg></g><g class="atlas-wing"><svg x="-112" y="-100" width="224" height="200" viewBox="448 400 224 200"><use href="#atlas-pieces"/></svg></g></g></g>
+      <g class="atlas-rim" transform="translate(870 445)"/>
+    </g>
+    <!-- These extensions cross the photographic boundaries of their domains. -->
+    <g class="atlas-details" aria-hidden="true">
+      <a href="./tasks/#d09" data-domain="d09" tabindex="-1"><path d="M300 223 Q491 351 615 348L589 431L332 422Z"/></a>
+      <a href="./tasks/#d06" data-domain="d06" tabindex="-1"><path d="M211 519Q300 411 590 437L599 512Q355 456 243 560Z"/></a>
+      <a href="./tasks/#d02" data-domain="d02" tabindex="-1"><path d="M1124 319Q1322 415 1468 197L1590 166Q1400 439 1146 438Z"/></a>
+      <a href="./tasks/#d01" data-domain="d01" tabindex="-1"><path d="M1150 442Q1364 404 1528 546L1465 614Q1358 510 1120 574Z"/></a>
+      <a href="./tasks/#d08" data-domain="d08" tabindex="-1"><path d="M413 227L506 139L591 164L632 284L610 361L456 329Z"/></a>
+      <a href="./tasks/#d04" data-domain="d04" tabindex="-1"><path d="M1121 318L1162 204L1244 244L1296 313L1203 356L1121 351Z"/></a>
+      <a href="./tasks/#d05" data-domain="d05" tabindex="-1"><path d="M420 530L482 492L602 503L661 674L535 675L458 590Z"/></a>
+      <a href="./tasks/#d10" data-domain="d10" tabindex="-1"><path d="M1101 516L1217 506L1272 462L1318 514L1279 681L1179 611Z"/></a>
+    </g>
+    <g transform="translate(870 445)">
+      <g class="atlas-iris" aria-hidden="true">
+        <a href="./tasks/#d09" data-domain="d09" tabindex="-1"><path d="M-282.49 -29.2L-253.648 -26.219 Q-195.154 -26.905 -131.618 -60.842 A145 145 0 0 1 -72.019 -125.85Q-143.467 -135.005 -191.539 -168.339L-213.32 -187.48 A284 284 0 0 0 -282.49 -29.2Z"/></a>
+        <a href="./tasks/#d08" data-domain="d08" tabindex="-1"><path d="M-213.32 -187.48L-191.539 -168.339 Q-143.467 -135.005 -72.019 -125.85 A145 145 0 0 1 28.984 -142.074Q-18.639 -196.116 -32.742 -252.889L-36.47 -281.65 A284 284 0 0 0 -213.32 -187.48Z"/></a>
+        <a href="./tasks/#d07" data-domain="d07" tabindex="-1"><path d="M-36.47 -281.65L-32.742 -252.889 Q-18.639 -196.116 28.984 -142.074 A145 145 0 0 1 64.211 -130.008Q31.921 -194.397 32.742 -252.889L36.47 -281.65 A284 284 0 0 0 -36.47 -281.65Z"/></a>
+        <a href="./tasks/#d03" data-domain="d03" tabindex="-1"><path d="M36.47 -281.65L32.742 -252.889 Q31.921 -194.397 64.211 -130.008 A145 145 0 0 1 110.899 -93.415Q107.097 -165.346 131.272 -218.615L146.2 -243.48 A284 284 0 0 0 36.47 -281.65Z"/></a>
+        <a href="./tasks/#d04" data-domain="d04" tabindex="-1"><path d="M146.2 -243.48L131.272 -218.615 Q107.097 -165.346 110.899 -93.415 A145 145 0 0 1 139.027 -41.188Q164.348 -108.622 207.832 -147.752L231.47 -164.56 A284 284 0 0 0 146.2 -243.48Z"/></a>
+        <a href="./tasks/#d02" data-domain="d02" tabindex="-1"><path d="M231.47 -164.56L207.832 -147.752 Q164.348 -108.622 139.027 -41.188 A145 145 0 0 1 139.413 39.862Q196.97 -3.448 254.662 -13.127L283.62 -14.62 A284 284 0 0 0 231.47 -164.56Z"/></a>
+        <a href="./tasks/#d06" data-domain="d06" tabindex="-1"><path d="M-260.23 113.73L-233.661 102.116 Q-183.092 72.708 -144.513 11.878 A145 145 0 0 1 -131.618 -60.842Q-195.154 -26.905 -253.648 -26.219L-282.49 -29.2 A284 284 0 0 0 -260.23 113.73Z"/></a>
+        <a href="./tasks/#d05" data-domain="d05" tabindex="-1"><path d="M-170.46 227.15L-153.055 203.959 Q-123.53 153.458 -119.917 81.517 A145 145 0 0 1 -144.513 11.878Q-183.092 72.708 -233.661 102.116L-260.23 113.73 A284 284 0 0 0 -170.46 227.15Z"/></a>
+        <a href="./tasks/#d12" data-domain="d12" tabindex="-1"><path d="M-93.31 268.24L-83.778 240.845 Q-71.01 183.757 -89.446 114.124 A145 145 0 0 1 -119.917 81.517Q-123.53 153.458 -153.055 203.959L-170.46 227.15 A284 284 0 0 0 -93.31 268.24Z"/></a>
+        <a href="./tasks/#d11" data-domain="d11" tabindex="-1"><path d="M158.54 235.63L142.352 211.568 Q104.354 167.09 37.594 140.042 A145 145 0 0 1 -89.446 114.124Q-71.01 183.757 -83.778 240.845L-93.31 268.24 A284 284 0 0 0 158.54 235.63Z"/></a>
+        <a href="./tasks/#d10" data-domain="d10" tabindex="-1"><path d="M231.47 164.56L207.832 147.752 Q156.588 119.538 84.578 117.778 A145 145 0 0 1 37.594 140.042Q104.354 167.09 142.352 211.568L158.54 235.63 A284 284 0 0 0 231.47 164.56Z"/></a>
+        <a href="./tasks/#d01" data-domain="d01" tabindex="-1"><path d="M283.62 -14.62L254.662 -13.127 Q196.97 -3.448 139.413 39.862 A145 145 0 0 1 84.578 117.778Q156.588 119.538 207.832 147.752L231.47 164.56 A284 284 0 0 0 283.62 -14.62Z"/></a>
+      </g>
+      <circle class="atlas-core" r="145" fill="transparent"/>
+      <g class="atlas-readout" aria-hidden="true">
+        <text y="-6" class="atlas-number">122</text>
+        <text y="40">tasks</text>
+        <text y="88" class="atlas-scope">12 domains</text>
+      </g>
+      <circle class="atlas-glint" cx="-58" cy="-93" r="52" fill="url(#atlas-glint)"/>
+    </g>
+  </svg>
+  <figcaption>
+    <div class="atlas-actions">
+      <button class="atlas-motion" type="button" hidden aria-label="Pause animation" title="Pause animation">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+          <path class="play" d="M5 2.5 13 8 5 13.5z"/>
+        </svg>
+      </button>
+      <a class="atlas-go" href="./tasks/#domains"><span>Explore all domains</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="atlas-counts" role="group" aria-label="Task counts by capability">
+      <span><b>33</b> Perception</span>
+      <span><b>26</b> Tracking</span>
+      <span><b>63</b> Inverse decoding</span>
+    </div>
+  </figcaption>
+</figure>
+<script type="module" src="./static/overview/overview.js?v=899f7a4d9d4f"></script>
 
 <section id="showcase" aria-labelledby="showcase-heading">
   <nav class="demo-nav" aria-label="Task showcase">
