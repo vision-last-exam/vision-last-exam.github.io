@@ -4,7 +4,7 @@ const [abilities,domains]=document.querySelectorAll('.vle-bank')
 const dialog=document.querySelector('.preview')
 const screen=dialog.querySelector('.screen')
 const directory=new Map()
-const labels={sensing:'Perception', tracking:'Tracking', decoding:'Inverse decoding'}
+const labels={sensing:'Micro-Perception', tracking:'Hyper-Capacity', decoding:'Super-Decoding'}
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 const asset=key=>'../static/previews/'+key
 const selectedSamples={

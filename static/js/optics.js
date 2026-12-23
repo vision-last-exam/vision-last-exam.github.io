@@ -52,7 +52,7 @@ for (let i=0;i<60;i++) {
   svg(engraving,'path',{d:'M'+polar(239,u)+'L'+polar(i%5?242:250,u)})
 }
 const types=['sensing','tracking','decoding']
-const names=['Perception','Tracking','Inverse decoding']
+const names=['Micro-Perception','Hyper-Capacity','Super-Decoding']
 const filaments=svg(dial,'g',{class:'filaments'})
 // Twelve overlapping shutter blades underneath the three calibrated arcs.
 for (let i=0;i<12;i++) {
