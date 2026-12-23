@@ -118,10 +118,10 @@
     {"href_matches": "./leaderboard/\\?*"}, {"href_matches": "./tasks/"}]},
     "eagerness": "moderate"}]}</script>
   
-  <link rel="stylesheet" href="./static/site.css?v=915b6e9ab576">
+  <link rel="stylesheet" href="./static/site.css?v=0e45ab5875d1">
   <script type="module" src="./static/js/site.js?v=9a43e671d786"></script>
-  <link rel="stylesheet" href="./static/optics.css?v=6a12721aca90">
-  <script type="module" src="./static/js/optics.js?v=a9f4269eca21"></script>
+  <link rel="stylesheet" href="./static/optics.css?v=866efbe111dd">
+  <script type="module" src="./static/js/optics.js?v=cf6c28c28f80"></script>
 </head>
 <body>
 
@@ -426,7 +426,7 @@
     </article>
   </div>
 </section>
-<script type="module" src="./static/js/stage.js?v=f5ca9c911da4"></script>
+<script type="module" src="./static/js/stage.js?v=312e4ca4bb93"></script>
 
 <section class="sourced" id="research" aria-labelledby="sourced-title">
   <div class="light-field" aria-hidden="true"></div>
@@ -557,6 +557,13 @@
           <span class="passed">14/122<span class="visually-hidden"> tasks passed</span></span>
         </a>
       </li>
+      <li data-passed="5 0 7" data-family="claude" style="--s:0.09836065573770492">
+        <a aria-describedby="claude-note" href="./leaderboard/?model=Claude%20Opus%205.6">
+          <span class="model-name"><span class="place">5</span><span class="model-label"><img src="./static/icons/lobe/claude-color.svg" width="18" height="18" alt="">Claude Opus 5.6</span></span>
+          <span class="rate-plot"><i aria-hidden="true"></i><b>9.8%</b></span>
+          <span class="passed">12/122<span class="visually-hidden"> tasks passed</span></span>
+        </a>
+      </li>
       <li data-passed="5 2 5" data-family="gpt" style="--s:0.09836065573770492">
         <a href="./leaderboard/?model=GPT-5.6%20Sol">
           <span class="model-name"><span class="place">5</span><span class="model-label"><img class="mono" src="./static/icons/lobe/openai.svg" width="18" height="18" alt="">GPT-5.6 Sol</span></span>
@@ -565,7 +572,9 @@
         </a>
       </li>
     </ol>
-    <p><span>Each line represents one task. </span>All tasks count equally. Timeouts count as zero.</p>
+    <p><span>Each line represents one task. </span>All tasks count equally. Timeouts count as zero.
+      <span class="timeout-note" id="claude-note">* Claude Opus 5.6 timed out on 80 of 122 tasks.</span>
+    </p>
   </figure>
 </section>
 <section class="graded" id="grading">

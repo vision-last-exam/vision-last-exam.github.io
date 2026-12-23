@@ -110,13 +110,13 @@
   </script>
   <link rel="stylesheet" href="../static/style.css?v=e772a8b06fad">
   <script type="module" src="../static/js/splash.js?v=52cc4ffdf370"></script>
-  <script type="importmap">{"imports": {"../static/js/stage.js?v=f5ca9c911da4": "../static/js/stage.js?v=f5ca9c911da4", "../static/js/scenes.js": "../static/js/scenes.js?v=8c5c63edf3de", "../static/vendor/three/three.min.js": "../static/vendor/three/three.min.js?v=26be961efb92"}}</script>
+  <script type="importmap">{"imports": {"../static/js/stage.js?v=312e4ca4bb93": "../static/js/stage.js?v=312e4ca4bb93", "../static/js/scenes.js": "../static/js/scenes.js?v=8c5c63edf3de", "../static/vendor/three/three.min.js": "../static/vendor/three/three.min.js?v=26be961efb92"}}</script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "../"}, {"href_matches": "../leaderboard/"},
     {"href_matches": "../leaderboard/\\?*"}, {"href_matches": "../tasks/"}]},
     "eagerness": "moderate"}]}</script>
   
-  <link rel="stylesheet" href="../static/site.css?v=915b6e9ab576">
+  <link rel="stylesheet" href="../static/site.css?v=0e45ab5875d1">
   <script type="module" src="../static/js/site.js?v=9a43e671d786"></script>
 </head>
 <body>
@@ -167,6 +167,7 @@
 <option>GPT-6.1 Sol</option>
 <option>DeepSeek-V4.1-1214</option>
 <option>MiniMax-M4</option>
+<option>Claude Opus 5.6</option>
 <option>GPT-5.6 Sol</option>
       </select>
     </label>
@@ -194,6 +195,11 @@
       <td class="num rate-cell" style="--s:0.11475409836065574"><b>11.5%</b></td>
         <td class="num">14</td><td class="num">108</td><td class="num">0</td>
         <td class="num">71.1 min</td><td class="num">122/122</td>
+    </tr>
+<tr data-model="Claude Opus 5.6" data-family="claude" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="claude" aria-hidden="true"></i>Claude Opus 5.6*</th>
+      <td class="num rate-cell" style="--s:0.09836065573770492"><b>9.8%</b></td>
+        <td class="num">12</td><td class="num">30</td><td class="num">80</td>
+        <td class="num">75.2 min</td><td class="num">122/122</td>
     </tr>
 <tr data-model="GPT-5.6 Sol" data-family="gpt" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</th>
       <td class="num rate-cell" style="--s:0.09836065573770492"><b>9.8%</b></td>
@@ -228,6 +234,12 @@
       <span class="v-rate">8.0%</span><span class="v-count">2/25</span></td><td class="num heat" style="--s:0.078125" title="5 of 64 passed">
       <span class="v-rate">7.8%</span><span class="v-count">5/64</span></td>
     </tr>
+<tr data-model="Claude Opus 5.6" data-family="claude" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="claude" aria-hidden="true"></i>Claude Opus 5.6*</th>
+      <td class="num heat" style="--s:0.15151515151515152" title="5 of 33 passed">
+      <span class="v-rate">15.2%</span><span class="v-count">5/33</span></td><td class="num heat" style="--s:0" title="0 of 25 passed">
+      <span class="v-rate">0.0%</span><span class="v-count">0/25</span></td><td class="num heat" style="--s:0.109375" title="7 of 64 passed">
+      <span class="v-rate">10.9%</span><span class="v-count">7/64</span></td>
+    </tr>
 <tr data-model="GPT-5.6 Sol" data-family="gpt" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</th>
       <td class="num heat" style="--s:0.15151515151515152" title="5 of 33 passed">
       <span class="v-rate">15.2%</span><span class="v-count">5/33</span></td><td class="num heat" style="--s:0.08" title="2 of 25 passed">
@@ -237,15 +249,17 @@
   </table>
 <table class="lb-grid" data-group="domains">
     <caption class="visually-hidden">VLE results · domains</caption>
-    <thead><tr><th class="model" scope="col">Domain</th><th class="num" scope="col" data-model="GPT-6.3 Astra" data-family="gpt"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.3 Astra</th><th class="num" scope="col" data-model="GPT-6.1 Sol" data-family="gpt"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.1 Sol</th><th class="num" scope="col" data-model="DeepSeek-V4.1-1214" data-family="deepseek"><i class="fam" data-family="deepseek" aria-hidden="true"></i>DeepSeek-V4.1-1214</th><th class="num" scope="col" data-model="MiniMax-M4" data-family="minimax"><i class="fam" data-family="minimax" aria-hidden="true"></i>MiniMax-M4</th><th class="num" scope="col" data-model="GPT-5.6 Sol" data-family="gpt"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</th></tr></thead>
+    <thead><tr><th class="model" scope="col">Domain</th><th class="num" scope="col" data-model="GPT-6.3 Astra" data-family="gpt"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.3 Astra</th><th class="num" scope="col" data-model="GPT-6.1 Sol" data-family="gpt"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-6.1 Sol</th><th class="num" scope="col" data-model="DeepSeek-V4.1-1214" data-family="deepseek"><i class="fam" data-family="deepseek" aria-hidden="true"></i>DeepSeek-V4.1-1214</th><th class="num" scope="col" data-model="MiniMax-M4" data-family="minimax"><i class="fam" data-family="minimax" aria-hidden="true"></i>MiniMax-M4</th><th class="num" scope="col" data-model="Claude Opus 5.6" data-family="claude"><i class="fam" data-family="claude" aria-hidden="true"></i>Claude Opus 5.6*</th><th class="num" scope="col" data-model="GPT-5.6 Sol" data-family="gpt"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</th></tr></thead>
     <tbody><tr><th class="model" scope="row">Physical Sciences (13)</th><td class="num heat" style="--s:0.15384615384615385" title="2 of 13 passed" data-model="GPT-6.3 Astra" data-family="gpt">
       <span class="v-rate">15.4%</span><span class="v-count">2/13</span></td>
-<td class="num heat top" style="--s:0.23076923076923078" title="3 of 13 passed" data-model="GPT-6.1 Sol" data-family="gpt">
+<td class="num heat" style="--s:0.23076923076923078" title="3 of 13 passed" data-model="GPT-6.1 Sol" data-family="gpt">
       <span class="v-rate">23.1%</span><span class="v-count">3/13</span></td>
-<td class="num heat top" style="--s:0.23076923076923078" title="3 of 13 passed" data-model="DeepSeek-V4.1-1214" data-family="deepseek">
+<td class="num heat" style="--s:0.23076923076923078" title="3 of 13 passed" data-model="DeepSeek-V4.1-1214" data-family="deepseek">
       <span class="v-rate">23.1%</span><span class="v-count">3/13</span></td>
 <td class="num heat" style="--s:0.07692307692307693" title="1 of 13 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">7.7%</span><span class="v-count">1/13</span></td>
+<td class="num heat top" style="--s:0.3076923076923077" title="4 of 13 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">30.8%</span><span class="v-count">4/13</span></td>
 <td class="num heat" style="--s:0.15384615384615385" title="2 of 13 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">15.4%</span><span class="v-count">2/13</span></td></tr>
 <tr><th class="model" scope="row">Clinical Medicine (11)</th><td class="num heat" style="--s:0.2727272727272727" title="3 of 11 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -255,6 +269,8 @@
 <td class="num heat top" style="--s:0.36363636363636365" title="4 of 11 passed" data-model="DeepSeek-V4.1-1214" data-family="deepseek">
       <span class="v-rate">36.4%</span><span class="v-count">4/11</span></td>
 <td class="num heat" style="--s:0.18181818181818182" title="2 of 11 passed" data-model="MiniMax-M4" data-family="minimax">
+      <span class="v-rate">18.2%</span><span class="v-count">2/11</span></td>
+<td class="num heat" style="--s:0.18181818181818182" title="2 of 11 passed" data-model="Claude Opus 5.6" data-family="claude">
       <span class="v-rate">18.2%</span><span class="v-count">2/11</span></td>
 <td class="num heat" style="--s:0.18181818181818182" title="2 of 11 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">18.2%</span><span class="v-count">2/11</span></td></tr>
@@ -266,6 +282,8 @@
       <span class="v-rate">25.0%</span><span class="v-count">2/8</span></td>
 <td class="num heat" style="--s:0.25" title="2 of 8 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">25.0%</span><span class="v-count">2/8</span></td>
+<td class="num heat" style="--s:0" title="0 of 8 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">0.0%</span><span class="v-count">0/8</span></td>
 <td class="num heat" style="--s:0.125" title="1 of 8 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">12.5%</span><span class="v-count">1/8</span></td></tr>
 <tr><th class="model" scope="row">Industrial Manufacturing (8)</th><td class="num heat" style="--s:0.25" title="2 of 8 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -276,6 +294,8 @@
       <span class="v-rate">37.5%</span><span class="v-count">3/8</span></td>
 <td class="num heat" style="--s:0.25" title="2 of 8 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">25.0%</span><span class="v-count">2/8</span></td>
+<td class="num heat" style="--s:0.125" title="1 of 8 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">12.5%</span><span class="v-count">1/8</span></td>
 <td class="num heat" style="--s:0.25" title="2 of 8 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">25.0%</span><span class="v-count">2/8</span></td></tr>
 <tr><th class="model" scope="row">Architecture &amp; Earth Sciences (10)</th><td class="num heat top" style="--s:0.5" title="5 of 10 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -286,6 +306,8 @@
       <span class="v-rate">40.0%</span><span class="v-count">4/10</span></td>
 <td class="num heat" style="--s:0.2" title="2 of 10 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">20.0%</span><span class="v-count">2/10</span></td>
+<td class="num heat" style="--s:0.1" title="1 of 10 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">10.0%</span><span class="v-count">1/10</span></td>
 <td class="num heat" style="--s:0.1" title="1 of 10 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">10.0%</span><span class="v-count">1/10</span></td></tr>
 <tr><th class="model" scope="row">Transportation &amp; Aerospace (10)</th><td class="num heat top" style="--s:0.4" title="4 of 10 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -296,6 +318,8 @@
       <span class="v-rate">10.0%</span><span class="v-count">1/10</span></td>
 <td class="num heat" style="--s:0" title="0 of 10 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">0.0%</span><span class="v-count">0/10</span></td>
+<td class="num heat" style="--s:0.1" title="1 of 10 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">10.0%</span><span class="v-count">1/10</span></td>
 <td class="num heat" style="--s:0" title="0 of 10 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">0.0%</span><span class="v-count">0/10</span></td></tr>
 <tr><th class="model" scope="row">Competitive Sports (5)</th><td class="num heat top" style="--s:0.4" title="2 of 5 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -305,6 +329,8 @@
 <td class="num heat" style="--s:0.2" title="1 of 5 passed" data-model="DeepSeek-V4.1-1214" data-family="deepseek">
       <span class="v-rate">20.0%</span><span class="v-count">1/5</span></td>
 <td class="num heat" style="--s:0" title="0 of 5 passed" data-model="MiniMax-M4" data-family="minimax">
+      <span class="v-rate">0.0%</span><span class="v-count">0/5</span></td>
+<td class="num heat" style="--s:0" title="0 of 5 passed" data-model="Claude Opus 5.6" data-family="claude">
       <span class="v-rate">0.0%</span><span class="v-count">0/5</span></td>
 <td class="num heat" style="--s:0" title="0 of 5 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">0.0%</span><span class="v-count">0/5</span></td></tr>
@@ -316,6 +342,8 @@
       <span class="v-rate">0.0%</span><span class="v-count">0/14</span></td>
 <td class="num heat" style="--s:0" title="0 of 14 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">0.0%</span><span class="v-count">0/14</span></td>
+<td class="num heat" style="--s:0" title="0 of 14 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">0.0%</span><span class="v-count">0/14</span></td>
 <td class="num heat" style="--s:0.07142857142857142" title="1 of 14 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">7.1%</span><span class="v-count">1/14</span></td></tr>
 <tr><th class="model" scope="row">Music &amp; Acoustics (12)</th><td class="num heat top" style="--s:0.3333333333333333" title="4 of 12 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -325,6 +353,8 @@
 <td class="num heat" style="--s:0" title="0 of 12 passed" data-model="DeepSeek-V4.1-1214" data-family="deepseek">
       <span class="v-rate">0.0%</span><span class="v-count">0/12</span></td>
 <td class="num heat" style="--s:0.16666666666666666" title="2 of 12 passed" data-model="MiniMax-M4" data-family="minimax">
+      <span class="v-rate">16.7%</span><span class="v-count">2/12</span></td>
+<td class="num heat" style="--s:0.16666666666666666" title="2 of 12 passed" data-model="Claude Opus 5.6" data-family="claude">
       <span class="v-rate">16.7%</span><span class="v-count">2/12</span></td>
 <td class="num heat" style="--s:0.08333333333333333" title="1 of 12 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">8.3%</span><span class="v-count">1/12</span></td></tr>
@@ -336,6 +366,8 @@
       <span class="v-rate">28.6%</span><span class="v-count">2/7</span></td>
 <td class="num heat" style="--s:0.14285714285714285" title="1 of 7 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">14.3%</span><span class="v-count">1/7</span></td>
+<td class="num heat" style="--s:0" title="0 of 7 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">0.0%</span><span class="v-count">0/7</span></td>
 <td class="num heat" style="--s:0.14285714285714285" title="1 of 7 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">14.3%</span><span class="v-count">1/7</span></td></tr>
 <tr><th class="model" scope="row">Language &amp; Human–Computer Interaction (18)</th><td class="num heat top" style="--s:0.16666666666666666" title="3 of 18 passed" data-model="GPT-6.3 Astra" data-family="gpt">
@@ -345,6 +377,8 @@
 <td class="num heat" style="--s:0" title="0 of 18 passed" data-model="DeepSeek-V4.1-1214" data-family="deepseek">
       <span class="v-rate">0.0%</span><span class="v-count">0/18</span></td>
 <td class="num heat" style="--s:0" title="0 of 18 passed" data-model="MiniMax-M4" data-family="minimax">
+      <span class="v-rate">0.0%</span><span class="v-count">0/18</span></td>
+<td class="num heat" style="--s:0" title="0 of 18 passed" data-model="Claude Opus 5.6" data-family="claude">
       <span class="v-rate">0.0%</span><span class="v-count">0/18</span></td>
 <td class="num heat" style="--s:0" title="0 of 18 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">0.0%</span><span class="v-count">0/18</span></td></tr>
@@ -356,6 +390,8 @@
       <span class="v-rate">33.3%</span><span class="v-count">2/6</span></td>
 <td class="num heat" style="--s:0.3333333333333333" title="2 of 6 passed" data-model="MiniMax-M4" data-family="minimax">
       <span class="v-rate">33.3%</span><span class="v-count">2/6</span></td>
+<td class="num heat" style="--s:0.16666666666666666" title="1 of 6 passed" data-model="Claude Opus 5.6" data-family="claude">
+      <span class="v-rate">16.7%</span><span class="v-count">1/6</span></td>
 <td class="num heat" style="--s:0.16666666666666666" title="1 of 6 passed" data-model="GPT-5.6 Sol" data-family="gpt">
       <span class="v-rate">16.7%</span><span class="v-count">1/6</span></td></tr></tbody>
   </table>
@@ -386,6 +422,12 @@
       <span class="v-rate">6.7%</span><span class="v-count">2/30</span></td><td class="num heat" style="--s:0.1038961038961039" title="8 of 77 passed">
       <span class="v-rate">10.4%</span><span class="v-count">8/77</span></td>
     </tr>
+<tr data-model="Claude Opus 5.6" data-family="claude" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="claude" aria-hidden="true"></i>Claude Opus 5.6*</th>
+      <td class="num heat" style="--s:0.13333333333333333" title="2 of 15 passed">
+      <span class="v-rate">13.3%</span><span class="v-count">2/15</span></td><td class="num heat" style="--s:0.03333333333333333" title="1 of 30 passed">
+      <span class="v-rate">3.3%</span><span class="v-count">1/30</span></td><td class="num heat" style="--s:0.11688311688311688" title="9 of 77 passed">
+      <span class="v-rate">11.7%</span><span class="v-count">9/77</span></td>
+    </tr>
 <tr data-model="GPT-5.6 Sol" data-family="gpt" class=""><td class="rank">5</td><th class="model" scope="row"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</th>
       <td class="num heat" style="--s:0.2" title="3 of 15 passed">
       <span class="v-rate">20.0%</span><span class="v-count">3/15</span></td><td class="num heat" style="--s:0.06666666666666667" title="2 of 30 passed">
@@ -394,14 +436,17 @@
     </tr></tbody>
   </table>
     </div>
-    <p class="lb-card-foot" data-explain>Timeouts count as zero and are listed separately from other failures.</p>
+    <p class="lb-card-foot">
+      <span data-explain>Timeouts count as zero and are listed separately from other failures.</span>
+      <span class="timeout-note" id="claude-note">* Claude Opus 5.6 reached the 90-minute limit on 80 of 122 tasks. It passed 12 of the 42 completed tasks (28.6%). The evaluation reported low token efficiency at High effort and no API errors.</span>
+    </p>
   </div>
 
   <div class="lb-takeaways">
     <h2>Key takeaways</h2>
     <ul role="list">
       <li><span class="finding">42 <i>of</i> 122</span><span class="lead">Tasks passed by GPT-6.3 Astra</span>It led all three capabilities, passing 13 perception tasks, 7 tracking tasks and 22 inverse decoding tasks.</li>
-      <li><span class="finding">15.2% <i>to</i> 39.4%</span><span class="lead">Pass rates on the 33 perception tasks</span>Every model scored highest on perception. Scores ranged from GPT-5.6 Sol at the low end to GPT-6.3 Astra at the high end.</li>
+      <li><span class="finding">15.2% <i>to</i> 39.4%</span><span class="lead">Pass rates on the 33 perception tasks</span>Every model scored highest on perception. Claude Opus 5.6 and GPT-5.6 Sol both passed 5 of 33 tasks. GPT-6.3 Astra passed 13.</li>
     </ul>
   </div>
 
@@ -411,7 +456,7 @@
     </figcaption>
     <div class="lb-key">
       <span data-detail-line aria-live="polite">Select a point to highlight a model.</span>
-      <span class="fam-key"><span data-family="gpt"><i class="fam"></i>GPT</span><span data-family="deepseek"><i class="fam"></i>DeepSeek</span><span data-family="minimax"><i class="fam"></i>MiniMax</span></span>
+      <span class="fam-key"><span data-family="gpt"><i class="fam"></i>GPT</span><span data-family="deepseek"><i class="fam"></i>DeepSeek</span><span data-family="minimax"><i class="fam"></i>MiniMax</span><span data-family="claude"><i class="fam"></i>Claude</span></span>
     </div>
     <div class="scatter-plot">
       <span class="scatter-y">Pass rate</span>
@@ -423,6 +468,8 @@
         data-detail="18.0% · 106.2 min · 121/122 timed" aria-label="DeepSeek-V4.1-1214, 18.0% · 106.2 min · 121/122 timed" aria-pressed="false"><em><b>DeepSeek-V4.1-1214</b></em></button>
 <button type="button" class="pt named l interior" data-model="MiniMax-M4" data-family="minimax" style="--x:0.59272427140255;--y:0.28688524590163933"
         data-detail="11.5% · 71.1 min · 122/122 timed" aria-label="MiniMax-M4, 11.5% · 71.1 min · 122/122 timed" aria-pressed="false"><em><b>MiniMax-M4</b></em></button>
+<button type="button" class="pt named r" aria-describedby="claude-note" data-model="Claude Opus 5.6" data-family="claude" style="--x:0.6269808743169399;--y:0.2459016393442623"
+        data-detail="9.8% · 75.2 min · 122/122 timed · 80 timeouts" aria-label="Claude Opus 5.6, 9.8% · 75.2 min · 122/122 timed · 80 timeouts" aria-pressed="false"><em><b>Claude Opus 5.6*</b></em></button>
 <button type="button" class="pt named r" data-model="GPT-5.6 Sol" data-family="gpt" style="--x:0.17924217907227613;--y:0.2459016393442623"
         data-detail="9.8% · 21.5 min · 103/122 timed" aria-label="GPT-5.6 Sol, 9.8% · 21.5 min · 103/122 timed" aria-pressed="false"><em><b>GPT-5.6 Sol</b></em></button></div>
       <span class="scatter-x">Average time per task (min)</span>
@@ -481,6 +528,17 @@
     <span class="spread-ends">Inverse decoding 7.8% – Perception 21.2%</span>
     <span class="spread-value"><i>Overall </i>11.5%</span>
   </div>
+<div class="spread-row" data-model="Claude Opus 5.6" data-family="claude">
+    <span class="spread-name"><i class="fam" data-family="claude" aria-hidden="true"></i>Claude Opus 5.6*</span>
+    <div class="spread-track">
+      <span class="spread-band" style="--a:0;--b:0.15151515151515152"></span>
+      <span class="spread-avg" style="--v:0.09836065573770492"></span>
+      <span class="spread-dot low" style="--v:0"><em>Tracking<b>0.0%</b></em></span>
+      <span class="spread-dot high" style="--v:0.15151515151515152"><em>Perception<b>15.2%</b></em></span>
+    </div>
+    <span class="spread-ends">Tracking 0.0% – Perception 15.2%</span>
+    <span class="spread-value"><i>Overall </i>9.8%</span>
+  </div>
 <div class="spread-row" data-model="GPT-5.6 Sol" data-family="gpt">
     <span class="spread-name"><i class="fam" data-family="gpt" aria-hidden="true"></i>GPT-5.6 Sol</span>
     <div class="spread-track">
@@ -506,7 +564,7 @@
     </div>
   </div>
   <div class="lb-card lb-settings">
-    <div class="lb-card-head"><b>Evaluation settings</b><span>All five models</span></div>
+    <div class="lb-card-head"><b>Evaluation settings</b><span>All six models</span></div>
     <dl class="lb-legend">
       <div><dt>Scoring</dt><dd>Binary (0 or 1)</dd></div>
       <div><dt>Reasoning</dt><dd>High</dd></div>
@@ -541,7 +599,7 @@
     if (document.fonts) document.fonts.ready.then(update);
   })();
 </script>
-<script type="module" src="../static/js/leaderboard.js?v=3f6a1c231f3a"></script>
+<script type="module" src="../static/js/leaderboard.js?v=9e931e8f0522"></script>
 <footer class="foot" id="footer">
   <div class="end-rule" aria-hidden="true">
     <svg width="128" height="36" viewBox="0 0 128 36" fill="none">

@@ -124,7 +124,7 @@
   --print:#0a192e; --ink:#f4f8ff; --graphite:#d1def3; --muted:#b0c0dc; --blueline:#a3c4ff;
   --on-blueline:#0b2042; --highlight:#203960; --hairline:#b0d4ff30;
   --wash:#04152a88; --sheet:#2b476f;
-  --fam-gpt:#21c3ab; --fam-deepseek:#647eff; --fam-minimax:#ff6895;
+  --fam-gpt:#21c3ab; --fam-deepseek:#647eff; --fam-minimax:#ff6895; --fam-claude:#df8057;
   isolation:isolate; position:relative; color:var(--ink);
   padding-block:clamp(3rem,5.8vw,6rem); scroll-margin-top:0;
 }
@@ -139,6 +139,8 @@
 .lb-preview [data-family=gpt] { --end-color:#68f2d6; }
 .lb-preview [data-family=deepseek] { --end-color:#a1b0ff; }
 .lb-preview [data-family=minimax] { --end-color:#ffad8e; }
+.lb-preview [data-family=claude] { --end-color:#ffcd7a; }
+.performance [data-family=claude] .model-label::after { content:"*"; align-self:flex-start; margin-left:-.55rem; color:var(--end-color); }
 .lb-preview .mono { filter:invert(1); }
 .performance:has(.exposure:not([hidden])) {
   display:grid; grid-template-columns:minmax(0, .46fr) minmax(0, 1fr);
@@ -185,14 +187,14 @@
 .performance .rate-axis > span:last-child,.performance .passed { padding-right:0; }
 .performance .rate-plot { position:relative; gap:.48rem; }
 .performance .rate-plot i { border-radius:0 4px 4px 0; height:1.23rem; }
-.performance li { --row:4.3rem; --paper:transparent; }
+.performance li { --row:3.7rem; --paper:transparent; }
 .performance .rate-plot b { box-shadow:none; }
 .performance li.inside .rate-plot b { color:#07213a; margin-left:-4.25rem; z-index:1; background:none; }
 .performance .model-name,.rate-plot b { letter-spacing:-.01em; }
 .performance li:is(:hover,:focus-within) { --paper:#ffffff08; }
 .performance li:is(:hover,:focus-within) .model-label { color:var(--end-color); text-decoration:none; }
 .performance p { display:block; grid-column:1/-1; margin-top:.9rem; }
-.exposure[hidden] ~ p > span { display:none; }
+.exposure[hidden] ~ p > span:first-child { display:none; }
 @media (min-width:761px) and (max-width:1060px) {
   .performance:has(.exposure:not([hidden])) { grid-template-columns:1fr; }
   .exposure { grid-row:auto; flex-direction:row; justify-content:space-between; align-items:center; margin-bottom:1rem; }
@@ -350,6 +352,7 @@
   .performance li:nth-child(3) { --row-delay:.13s; }
   .performance li:nth-child(4) { --row-delay:.195s; }
   .performance li:nth-child(5) { --row-delay:.26s; }
+  .performance li:nth-child(6) { --row-delay:.325s; }
   .light-field .wing > g { animation:tide 10s cubic-bezier(.38,0,.62,1) infinite alternate; }
   .light-field .wing + .wing > g { animation-delay:-6.5s; }
   @keyframes tide { from { translate:0 -10px; } to { translate:0 12px; } }

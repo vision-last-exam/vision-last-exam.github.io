@@ -1,4 +1,4 @@
-import {domains,glyph} from './fields.js?v=813d53bb32c0'
+import {domains,glyph} from './fields.js?v=bb858b03cd8c'
 
 const board = document.querySelector('#leaderboard')
 const picker = board.querySelector('[data-model-picker]')
@@ -147,30 +147,37 @@ resize.observe(scroll)
 tables.forEach(table => resize.observe(table))
 
 // Selecting a model works from a row heading, a domain column, or a plot point.
-const logos = { gpt: 'openai', deepseek: 'deepseek-color', minimax: 'minimax-color' }
+const logos = { gpt: 'openai', deepseek: 'deepseek-color', minimax: 'minimax-color', claude: 'claude-color' }
+function modelLogo(family) {
+  const logo = new Image(18, 18)
+  logo.src = '../static/icons/lobe/' + logos[family] + '.svg'
+  logo.alt = ''
+  if (family === 'gpt') logo.className = 'mono'
+  return logo
+}
+for (const row of rangeRows) {
+  const family = row.dataset.family
+  if (logos[family]) row.querySelector('.spread-name .fam')?.replaceWith(modelLogo(family))
+}
 for (const cell of board.querySelectorAll('tr[data-model] th.model, thead th[data-model]')) {
   const {model, family} = cell.closest('[data-model]').dataset
   const button = document.createElement('button')
   button.className = 'model-pick'
   button.type = 'button'
   button.title = 'Highlight ' + model
-  if (logos[family]) {
-    const logo = new Image(18, 18)
-    logo.src = '../static/icons/lobe/' + logos[family] + '.svg'
-    logo.alt = ''
-    if (family === 'gpt') logo.className = 'mono'
-    button.append(logo)
-  }
+  if (logos[family]) button.append(modelLogo(family))
+  const label = cell.textContent.trim()
+  if (label.endsWith('*')) button.setAttribute('aria-describedby','claude-note')
   if (matrix.contains(cell)) {
     const compact=document.createElement('span')
     compact.className='short-name'
-    compact.textContent=model.split('-')[1].split(' ')[0]
+    compact.textContent=family==='claude' ? 'Opus' : model.split('-')[1]?.split(' ')[0] || model
     const full=document.createElement('span')
     full.className='long-name'
-    full.textContent=model
+    full.textContent=label
     button.append(full,compact)
     button.setAttribute('aria-label',button.title)
-  } else button.append(model)
+  } else button.append(label)
   button.addEventListener('click', () => pick(model))
   cell.replaceChildren(button)
 }

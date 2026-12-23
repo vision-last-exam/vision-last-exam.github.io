@@ -1,5 +1,5 @@
 import { cases } from './scenes.js?v=b6d2dd3c68de';
-import { glyph } from './fields.js?v=813d53bb32c0';
+import { glyph } from './fields.js?v=bb858b03cd8c';
 
 const root = document.querySelector('#showcase');
 const $ = selector => root.querySelector(selector);

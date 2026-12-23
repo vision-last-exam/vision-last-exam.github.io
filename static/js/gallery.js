@@ -1,4 +1,4 @@
-import {glyph,domains as fields} from './fields.js?v=813d53bb32c0'
+import {glyph,domains as fields} from './fields.js?v=bb858b03cd8c'
 
 const [abilities,domains]=document.querySelectorAll('.vle-bank')
 const dialog=document.querySelector('.preview')

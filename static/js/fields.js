@@ -25,16 +25,16 @@ export function glyph(key) {
 
 // Public domain results, indexed by model name so chart reordering is safe.
 export const domains = [
-  {id:'d01', name:'Physical sciences', size:13, passed:{"GPT-6.3 Astra":2,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":3,"MiniMax-M4":1,"GPT-5.6 Sol":2}},
-  {id:'d02', name:'Medicine', size:11, passed:{"GPT-6.3 Astra":3,"GPT-6.1 Sol":4,"DeepSeek-V4.1-1214":4,"MiniMax-M4":2,"GPT-5.6 Sol":2}},
-  {id:'d03', name:'Biology', size:8, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":2,"MiniMax-M4":2,"GPT-5.6 Sol":1}},
-  {id:'d04', name:'Industry', size:8, passed:{"GPT-6.3 Astra":2,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":3,"MiniMax-M4":2,"GPT-5.6 Sol":2}},
-  {id:'d05', name:'Earth & architecture', size:10, passed:{"GPT-6.3 Astra":5,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":4,"MiniMax-M4":2,"GPT-5.6 Sol":1}},
-  {id:'d06', name:'Transport & aerospace', size:10, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":1,"MiniMax-M4":0,"GPT-5.6 Sol":0}},
-  {id:'d07', name:'Sports', size:5, passed:{"GPT-6.3 Astra":2,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":1,"MiniMax-M4":0,"GPT-5.6 Sol":0}},
-  {id:'d08', name:'Games & puzzles', size:14, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":0,"MiniMax-M4":0,"GPT-5.6 Sol":1}},
-  {id:'d09', name:'Music & acoustics', size:12, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":0,"MiniMax-M4":2,"GPT-5.6 Sol":1}},
-  {id:'d10', name:'Arts & media', size:7, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":2,"MiniMax-M4":1,"GPT-5.6 Sol":1}},
-  {id:'d11', name:'Language & HCI', size:18, passed:{"GPT-6.3 Astra":3,"GPT-6.1 Sol":0,"DeepSeek-V4.1-1214":0,"MiniMax-M4":0,"GPT-5.6 Sol":0}},
-  {id:'d12', name:'Forensics', size:6, passed:{"GPT-6.3 Astra":5,"GPT-6.1 Sol":2,"DeepSeek-V4.1-1214":2,"MiniMax-M4":2,"GPT-5.6 Sol":1}},
+  {id:'d01', name:'Physical sciences', size:13, passed:{"GPT-6.3 Astra":2,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":3,"MiniMax-M4":1,"Claude Opus 5.6":4,"GPT-5.6 Sol":2}},
+  {id:'d02', name:'Medicine', size:11, passed:{"GPT-6.3 Astra":3,"GPT-6.1 Sol":4,"DeepSeek-V4.1-1214":4,"MiniMax-M4":2,"Claude Opus 5.6":2,"GPT-5.6 Sol":2}},
+  {id:'d03', name:'Biology', size:8, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":2,"MiniMax-M4":2,"Claude Opus 5.6":0,"GPT-5.6 Sol":1}},
+  {id:'d04', name:'Industry', size:8, passed:{"GPT-6.3 Astra":2,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":3,"MiniMax-M4":2,"Claude Opus 5.6":1,"GPT-5.6 Sol":2}},
+  {id:'d05', name:'Earth & architecture', size:10, passed:{"GPT-6.3 Astra":5,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":4,"MiniMax-M4":2,"Claude Opus 5.6":1,"GPT-5.6 Sol":1}},
+  {id:'d06', name:'Transport & aerospace', size:10, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":1,"MiniMax-M4":0,"Claude Opus 5.6":1,"GPT-5.6 Sol":0}},
+  {id:'d07', name:'Sports', size:5, passed:{"GPT-6.3 Astra":2,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":1,"MiniMax-M4":0,"Claude Opus 5.6":0,"GPT-5.6 Sol":0}},
+  {id:'d08', name:'Games & puzzles', size:14, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":0,"MiniMax-M4":0,"Claude Opus 5.6":0,"GPT-5.6 Sol":1}},
+  {id:'d09', name:'Music & acoustics', size:12, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":1,"DeepSeek-V4.1-1214":0,"MiniMax-M4":2,"Claude Opus 5.6":2,"GPT-5.6 Sol":1}},
+  {id:'d10', name:'Arts & media', size:7, passed:{"GPT-6.3 Astra":4,"GPT-6.1 Sol":3,"DeepSeek-V4.1-1214":2,"MiniMax-M4":1,"Claude Opus 5.6":0,"GPT-5.6 Sol":1}},
+  {id:'d11', name:'Language & HCI', size:18, passed:{"GPT-6.3 Astra":3,"GPT-6.1 Sol":0,"DeepSeek-V4.1-1214":0,"MiniMax-M4":0,"Claude Opus 5.6":0,"GPT-5.6 Sol":0}},
+  {id:'d12', name:'Forensics', size:6, passed:{"GPT-6.3 Astra":5,"GPT-6.1 Sol":2,"DeepSeek-V4.1-1214":2,"MiniMax-M4":2,"Claude Opus 5.6":1,"GPT-5.6 Sol":1}},
 ]
