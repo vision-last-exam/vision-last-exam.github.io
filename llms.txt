@@ -7,7 +7,8 @@ Each task requires visual evidence from images or video. Some tasks also include
 ## Benchmark
 
 - [Overview](https://vision-last-exam.github.io/#overview): What VLE measures and how tasks are selected.
-- [Tasks](https://vision-last-exam.github.io/tasks/): 122 tasks across 3 categories and 12 domains. Superhuman Sensory Perception has 33 tasks, Hyper-Capacity Tracking has 26 and Superhuman Inverse Decoding has 63.
+- [Visual capabilities](https://vision-last-exam.github.io/tasks/#categories): Superhuman Sensory Perception (33 tasks), Hyper-Capacity Tracking (26 tasks) and Superhuman Inverse Decoding (63 tasks).
+- [Domain coverage](https://vision-last-exam.github.io/tasks/#domains): Browse all 122 tasks by name across 12 domains.
 - [Grading](https://vision-last-exam.github.io/#grading): Verification and binary scoring.
 
 ## Public examples
