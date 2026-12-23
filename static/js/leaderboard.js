@@ -1,4 +1,4 @@
-import {domains,glyph} from './fields.js?v=bb858b03cd8c'
+import {domains,glyph} from './fields.js?v=vle10m341870'
 
 const board = document.querySelector('#leaderboard')
 const picker = board.querySelector('[data-model-picker]')
@@ -147,7 +147,7 @@ resize.observe(scroll)
 tables.forEach(table => resize.observe(table))
 
 // Selecting a model works from a row heading, a domain column, or a plot point.
-const logos = { gpt: 'openai', deepseek: 'deepseek-color', minimax: 'minimax-color', claude: 'claude-color' }
+const logos = { gpt: 'openai', deepseek: 'deepseek-color', gemini: 'gemini-color', kimi: 'kimi-color', minimax: 'minimax-color', claude: 'claude-color', qwen: 'qwen-color' }
 function modelLogo(family) {
   const logo = new Image(18, 18)
   logo.src = '../static/icons/lobe/' + logos[family] + '.svg'
@@ -171,7 +171,7 @@ for (const cell of board.querySelectorAll('tr[data-model] th.model, thead th[dat
   if (matrix.contains(cell)) {
     const compact=document.createElement('span')
     compact.className='short-name'
-    compact.textContent=family==='claude' ? 'Opus' : model.split('-')[1]?.split(' ')[0] || model
+    compact.textContent=family==='claude' ? 'Opus' : family==='qwen' ? 'Qwen4' : family==='gemini' ? 'Neon' : family==='kimi' ? 'K3.2' : model.includes('1017') ? 'V4.1-1017' : model.split('-')[1]?.split(' ')[0] || model
     const full=document.createElement('span')
     full.className='long-name'
     full.textContent=label

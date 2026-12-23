@@ -122,7 +122,7 @@
   --print:#0a192e; --ink:#f4f8ff; --graphite:#d1def3; --muted:#b0c0dc; --blueline:#a3c4ff;
   --on-blueline:#0b2042; --highlight:#203960; --hairline:#b0d4ff30;
   --wash:#04152a88; --sheet:#2b476f;
-  --fam-gpt:#21c3ab; --fam-deepseek:#647eff; --fam-minimax:#ff6895; --fam-claude:#df8057;
+  --fam-gpt:#21c3ab; --fam-deepseek:#647eff; --fam-minimax:#ff6895; --fam-claude:#df8057; --fam-gemini:#3b9cff; --fam-kimi:#ff5768; --fam-qwen:#a474ff;
   isolation:isolate; position:relative; color:var(--ink);
   padding-block:clamp(3rem,5.8vw,6rem); scroll-margin-top:0;
 }
@@ -138,6 +138,9 @@
 .lb-preview [data-family=deepseek] { --end-color:#a1b0ff; }
 .lb-preview [data-family=minimax] { --end-color:#ffad8e; }
 .lb-preview [data-family=claude] { --end-color:#ffcd7a; }
+.lb-preview [data-family=gemini] { --end-color:#8cc8ff; }
+.lb-preview [data-family=kimi] { --end-color:#ff9ba6; }
+.lb-preview [data-family=qwen] { --end-color:#d4b3ff; }
 .performance [data-family=claude] .model-label::after { content:"*"; align-self:flex-start; margin-left:-.55rem; color:var(--end-color); }
 .lb-preview .mono { filter:invert(1); }
 .performance:has(.exposure:not([hidden])) {

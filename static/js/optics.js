@@ -1,4 +1,4 @@
-import {glyph,icons,domains} from './fields.js?v=bb858b03cd8c'
+import {glyph,icons,domains} from './fields.js?v=vle10m341870'
 // Draw the diagrams in page coordinates so they stay sharp at every zoom level.
 const ns = 'http://www.w3.org/2000/svg'
 const still = matchMedia('(prefers-reduced-motion: reduce)')
@@ -227,7 +227,8 @@ function compare(index) {
   const before=sorted.map(({li})=>[li,li.querySelector('i'),li.querySelector('.rate-plot b')].map(el=>el.getBoundingClientRect()))
   plot.classList.add('compared')
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed', i===index))
-  const ceiling=domain ? 1 : .4
+  const maxRate=Math.max(...sorted.map(m=>m.successes[index]/size))
+  const ceiling=domain ? 1 : (maxRate>.4 ? .6 : .4)
   plot.style.setProperty('--max',ceiling)
   plot.querySelectorAll('.rate-axis div span').forEach((tick,n)=>tick.textContent=Math.round(n*ceiling*25)+'%')
   title.textContent=domain ? domain.name+' · '+size+' tasks' : index ? 'Pass rate across '+size+' tasks' : 'Pass rate across all '+size+' tasks'
