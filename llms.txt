@@ -13,9 +13,9 @@ Each task requires visual evidence from images or video. Some tasks also include
 
 ## Public examples
 
-- [Superhuman Sensory Perception](https://vision-last-exam.github.io/#demo-sensing): Recover notes from vibrating guitar strings or read distant text on a sailboat.
-- [Hyper-Capacity Tracking](https://vision-last-exam.github.io/#demo-tracking): Count balls hidden under stacked bowls, track shuffled cards or reconstruct a masked cube face.
-- [Superhuman Inverse Decoding](https://vision-last-exam.github.io/#demo-decoding): Recover handwriting from pen motion or identify airfoil configurations from smoke trails.
+- [Superhuman Sensory Perception](https://vision-last-exam.github.io/#demo-sensing): Estimate a cyclist’s pulse from his face, locate a rainy parking lot and identify a song from water ripples.
+- [Hyper-Capacity Tracking](https://vision-last-exam.github.io/#demo-tracking): Follow a sliding puzzle under a mask, match a house tour to a floor plan and track three shuffled cards.
+- [Superhuman Inverse Decoding](https://vision-last-exam.github.io/#demo-decoding): Reconstruct a rhythm from pen taps, predict a folded paper cutout and place pieces in a 500-piece jigsaw.
 
 ## Citation and release status
 

@@ -111,7 +111,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="./static/style.css?v=db856d8826e8">
+  <link rel="stylesheet" href="./static/style.css?v=c87d43b538b8">
   <script type="module" src="./static/js/splash.js?v=3927a1774829"></script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"or": [{"href_matches": "./"}, {"href_matches": "./leaderboard/"},
@@ -181,14 +181,75 @@
   </nav>
   <div class="players">
     <noscript>
-      <section id="demo-sensing"><h3>Superhuman Sensory Perception</h3><p>Identify notes from the movement of guitar strings and read a distant name on a sailboat’s cover.</p></section>
-      <section id="demo-tracking"><h3>Hyper-Capacity Tracking</h3><p>Count red balls under stacked bowls, follow cards through a shuffle and reconstruct the bottom face of a masked cube.</p></section>
-      <section id="demo-decoding"><h3>Superhuman Inverse Decoding</h3><p>Recover handwriting from pen motion and infer an airfoil’s configuration from smoke trails in a wind tunnel.</p></section>
-      <a href="./tasks/">Explore the tasks</a>
+      <section id="demo-sensing"><h3>Superhuman Sensory Perception</h3>
+        <a href="./static/showcase/reels/0.mp4">Heart rate</a> ·
+        <a href="./static/showcase/reels/1.mp4">Rainy parking lot</a> ·
+        <a href="./static/showcase/reels/2.mp4">Water ripples</a>
+      </section>
+      <section id="demo-tracking"><h3>Hyper-Capacity Tracking</h3>
+        <a href="./static/showcase/reels/3.mp4">Sliding puzzle</a> ·
+        <a href="./static/showcase/reels/4.mp4">Floor plan match</a> ·
+        <a href="./static/showcase/reels/5.mp4">Card shuffle</a>
+      </section>
+      <section id="demo-decoding"><h3>Superhuman Inverse Decoding</h3>
+        <a href="./static/showcase/reels/6.mp4">Pen beats</a> ·
+        <a href="./static/showcase/reels/7.mp4">Paper cutting</a> ·
+        <a href="./static/showcase/reels/8.mp4">Jigsaw puzzle</a>
+      </section>
     </noscript>
+    <article class="case-study" hidden aria-labelledby="case-question">
+      <div class="case-intro">
+        <div class="modes" role="group" aria-label="Viewing mode">
+          <button data-view="film" aria-pressed="true">Walkthrough</button>
+          <button data-view="challenge" aria-pressed="false">Try it yourself</button>
+        </div>
+        <h3 id="case-question" aria-live="polite"></h3>
+      </div>
+      <div class="viewer">
+        <div class="footage">
+          <div class="projection">
+            <video playsinline preload="none"></video>
+            <button class="play-surface" aria-label="Play"><span></span></button>
+            <p class="player-message" role="status" hidden></p>
+          </div>
+          <div class="transport">
+            <div class="seek">
+              <i aria-hidden="true"></i>
+              <input type="range" min="0" value="0" step="1" aria-label="Video position">
+            </div>
+            <button data-action="play" aria-label="Play"></button>
+            <button data-action="restart" aria-label="Restart"></button>
+            <output aria-live="off"></output>
+            <button data-action="audio" aria-label="Mute"></button>
+            <button data-action="captions" aria-label="English captions" aria-pressed="false">CC</button>
+            <button data-action="speed" aria-label="Playback speed">1×</button>
+            <button data-action="full" aria-label="Full screen"></button>
+          </div>
+        </div>
+        <nav class="filmstrip" aria-label="Choose a task"></nav>
+      </div>
+      <div class="guide">
+        <div class="cue-list" role="group" aria-label="Jump to a scene"></div>
+        <div class="reading" aria-live="polite" aria-atomic="true"></div>
+        <div class="study-tools" hidden>
+          <p class="prompt"></p>
+          <button class="reference" aria-haspopup="dialog" hidden><img alt=""><span></span></button>
+          <div class="stepper">
+            <button data-action="back" aria-label="Previous frame"></button>
+            <output aria-live="off"></output>
+            <button data-action="forward" aria-label="Next frame"></button>
+          </div>
+          <button class="reveal primary">Watch walkthrough <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <dialog aria-labelledby="reference-title">
+        <div><strong id="reference-title"></strong><button data-action="close" aria-label="Close"></button></div>
+        <div class="sheet-scroll"><button class="magnify" aria-label="Zoom in"><img alt=""></button></div>
+      </dialog>
+    </article>
   </div>
 </section>
-<script type="module" src="./static/js/stage.js?v=273eda62b68c"></script>
+<script type="module" src="./static/js/stage.js?v=0dbcab19c0ca"></script>
 
 <section class="sourced" id="research" aria-labelledby="sourced-title">   
   <div class="sourced-field" aria-hidden="true"><canvas></canvas></div>
