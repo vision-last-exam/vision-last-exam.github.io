@@ -131,11 +131,13 @@ function compare(index) {
   plot.classList.add('compared')
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed', i===index))
   title.textContent=index ? 'Pass rate across '+size+' tasks' : 'Pass rate across all '+size+' tasks'
+  let rank=0
   sorted.forEach(({li,successes},i)=>{
+    if (!i || successes[index]!==sorted[i-1].successes[index]) rank=i+1
     const rate=successes[index]/size
     li.style.setProperty('--s',rate)
     li.classList.toggle('inside',rate>.35)
-    li.querySelector('.place').textContent=i+1
+    li.querySelector('.place').textContent=rank
     li.querySelector('.rate-plot b').textContent=(rate*100).toFixed(1)+'%'
     li.querySelector('.passed').firstChild.data=successes[index]+'/'+size
     li.parentElement.append(li)
