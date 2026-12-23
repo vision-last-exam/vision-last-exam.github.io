@@ -577,3 +577,102 @@ header.top { background:var(--print); border-bottom:1px solid var(--hairline); }
   .lb-takeaways.in-view .finding { animation:expose .87s .1s var(--ease) backwards; }
   .lb-takeaways.in-view li+li .finding { animation-delay:.19s; }
 }
+
+/* Keep global destinations in reach; only the tab row stays on small screens. */
+:root { --nav-height:64px; }
+html { scroll-padding-top:var(--nav-height); }
+header.top {
+  position:sticky; top:0; z-index:30;
+  background:color-mix(in srgb,var(--print) 91%,transparent);
+  -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+}
+.top .bar,.top .tabs a { min-height:var(--nav-height); }
+.top .tabs a { font-weight:530; }
+.top::after {
+  content:""; position:absolute; bottom:-1px; left:0; width:100%; height:2px;
+  background:var(--blueline); transform-origin:left; transform:scaleX(0); opacity:.5; pointer-events:none;
+}
+@supports (animation-timeline:scroll()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .top::after { animation:read-page auto linear both; animation-timeline:scroll(root); }
+    @keyframes read-page { to { transform:scaleX(1); } }
+  }
+}
+.glyph { stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none; vertical-align:middle; }
+.chapter-nav {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:.3rem clamp(1rem,2.5vw,2.8rem); margin:1.6rem auto 0; padding:1.2rem var(--edge);
+  border-top:1px solid var(--hairline); max-width:76rem; width:100%;
+}
+.chapter-nav a { color:var(--graphite); font-size:.94rem; font-weight:500; text-decoration:none; padding:.55rem 0; }
+.chapter-nav a:hover { color:var(--blueline); text-decoration:underline; text-underline-offset:.35em; }
+@media(max-width:810px) {
+  :root { --nav-height:45px; }
+  header.top { top:calc(-38px - .8rem); }
+  header.top:has(.wordmark:focus-visible,.theme-switch:focus-visible,.repo-link:focus-visible) { top:0; }
+  .top .bar { grid-template-rows:38px var(--nav-height); }
+  .chapter-nav { gap:.25rem 1.2rem; }
+  .chapter-nav a { font-size:.84rem; }
+}
+@media print { header.top { position:static; } }
+
+/* Domain comparison. All five columns stay in view even on a phone. */
+.lb-page .matrix-info {
+  display:flex; flex-wrap:wrap; gap:.18rem .8rem; align-items:center; color:var(--graphite);
+  padding:.62rem 1.32rem; min-height:2.9rem; font-size:.875rem; line-height:1.42; font-variant-numeric:tabular-nums;
+}
+.matrix-info strong { color:var(--ink); font-weight:570; }
+.lb-page .lb-table table[data-group=domains] { table-layout:fixed; }
+.lb-page .lb-table table[data-group=domains] tr > :is(td,th) {
+  width:auto; min-width:0; max-width:none; padding:.62rem .5rem; text-align:center;
+  font-size:.91rem; border-right:1px solid color-mix(in srgb,var(--hairline) 59%,transparent);
+}
+.lb-page .lb-table table.lb-grid[data-group=domains] tr > th.model { width:26%; padding:.32rem .95rem; text-align:left; }
+.lb-page .lb-table table[data-group=domains] thead th { font-size:.83rem; padding-block:.9rem; }
+.lb-page .lb-table table[data-group=domains] thead .model-pick { flex-direction:column; gap:.42rem; line-height:1.23; }
+.lb-page .lb-table table[data-group=domains] thead .model-pick img { height:21px; width:21px; }
+.lb-page .lb-table table[data-group=domains] th a {
+  color:var(--ink); display:flex; align-items:center; gap:.6rem; font-size:.895rem; min-height:2rem;
+  text-decoration:none; line-height:1.22; text-indent:0;
+}
+.lb-page [data-group=domains] th a .glyph { color:var(--blueline); }
+.lb-page [data-group=domains] th a small { margin-left:auto; color:var(--muted); font-size:.82rem; font-weight:460; }
+.lb-page .lb-table table[data-group=domains] th a:hover { color:var(--blueline); text-decoration:underline; }
+.lb-page [data-group=domains] .short-name { display:none; }
+.lb-page .lb-table table[data-group=domains] .chosen-domain > * { background-color:var(--highlight); }
+.lb-page .lb-table table[data-group=domains] .chosen-domain > th { box-shadow:inset 3px 0 var(--blueline); }
+.lb-page [data-group=domains] td.heat { cursor:pointer; }
+.lb-page [data-group=domains] td.heat::after { opacity:.38; }
+.lb-page [data-group=domains] .heat.top::after { opacity:1; }
+.lb-page .lb-table table[data-group=domains] td.heat.top { color:color-mix(in srgb,var(--blueline) 44%,var(--ink)); }
+.lb-page [data-group=domains] td.heat:focus-visible { outline-offset:-3px; }
+@media(max-width:1000px) {
+  .lb-page .lb-table table.lb-grid[data-group=domains] tr > th.model { width:29%; padding-inline:.52rem; }
+  .lb-page .lb-table table[data-group=domains] th a { font-size:.81rem; gap:.32rem; }
+  .lb-page .lb-table table[data-group=domains] thead th { font-size:.77rem; }
+  .lb-page .lb-table table[data-group=domains] tr > td { font-size:.83rem; }
+}
+@media(max-width:780px) {
+  .lb-page .lb-table table[data-group=domains] .short-name { display:inline; }
+  .lb-page [data-group=domains] .long-name { display:none; }
+  .lb-page .matrix-info { min-height:3.65rem; padding:.55rem .78rem; font-size:.8rem; }
+  .lb-page .lb-table table[data-group=domains] thead .model-pick img { width:17px; height:17px; }
+  .lb-page .lb-table table[data-group=domains] tr > :is(td,th) {
+    padding:.6rem .05rem; font-size:clamp(.67rem,2.95vw,.835rem); letter-spacing:-.015em;
+  }
+  .lb-page .lb-table table.lb-grid[data-group=domains] tr > th.model { width:30%; min-width:0; max-width:none; padding:.3rem .32rem; font-size:.78rem; position:static; }
+  .lb-page .lb-table table[data-group=domains] th a { font-size:clamp(.7rem,2.88vw,.84rem); gap:.28rem; text-align:left; }
+  .lb-page [data-group=domains] .glyph { width:15px; height:15px; }
+  .lb-page .lb-table table[data-group=domains] th a small { display:none; }
+  .lb-page .lb-table table[data-group=domains] th a span { overflow-wrap:normal; }
+}
+@media(max-width:380px) {
+  .lb-page [data-group=domains] th a .glyph { display:none; }
+  .lb-page .lb-table table[data-group=domains] th a { font-size:.67rem; }
+}
+.lb-page .lb-table .lb-grid[data-group=domains] td.pinned { box-shadow:inset 0 0 0 1.5px var(--blueline); }
+.lb-page .lb-table:has([data-group=domains]:not([hidden])) { overflow:visible; }
+.lb-page .lb-table:has([data-group=domains]:not([hidden])) .matrix-info {
+  position:sticky; top:var(--nav-height); z-index:6; background:var(--sheet); border-bottom:1px solid var(--hairline);
+}
+.lb-page [data-group=domains] td { scroll-margin-top:5rem; }

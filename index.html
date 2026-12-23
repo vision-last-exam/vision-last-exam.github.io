@@ -118,10 +118,10 @@
     {"href_matches": "./leaderboard/\\?*"}, {"href_matches": "./tasks/"}]},
     "eagerness": "moderate"}]}</script>
   
-  <link rel="stylesheet" href="./static/site.css?v=d8ae5253928c">
-  <script type="module" src="./static/js/site.js?v=75f44bcfc63a"></script>
-  <link rel="stylesheet" href="./static/optics.css?v=3969961a4cee">
-  <script type="module" src="./static/js/optics.js?v=ce6542adfe56"></script>
+  <link rel="stylesheet" href="./static/site.css?v=3b61efd5d8b5">
+  <script type="module" src="./static/js/site.js?v=65dad7365285"></script>
+  <link rel="stylesheet" href="./static/optics.css?v=3188a5cb94c8">
+  <script type="module" src="./static/js/optics.js?v=a9f4269eca21"></script>
 </head>
 <body>
 
@@ -426,7 +426,7 @@
     </article>
   </div>
 </section>
-<script type="module" src="./static/js/stage.js?v=801fffc34a36"></script>
+<script type="module" src="./static/js/stage.js?v=f5ca9c911da4"></script>
 
 <section class="sourced" id="research" aria-labelledby="sourced-title">
   <div class="light-field" aria-hidden="true"></div>
@@ -504,12 +504,17 @@
   <figure class="performance" aria-labelledby="rate-title" style="--max:.4">
     <figcaption>
       <span id="rate-title" aria-live="polite">Pass rate across all 122 tasks</span>
+      <div class="compare-by">
       <span class="chart-filters" role="group" aria-label="Compare pass rates by capability" hidden>
         <button type="button" aria-pressed="true">Overall</button>
         <button type="button" aria-pressed="false">Perception</button>
         <button type="button" aria-pressed="false">Tracking</button>
         <button type="button" aria-pressed="false">Inverse decoding</button>
       </span>
+      <label class="domain-choice" hidden>
+        <select aria-label="Compare by domain"><option value="">By domain</option></select>
+      </label>
+      </div>
     </figcaption>
     <div class="exposure" aria-hidden="true" hidden>
       <div class="exposure-caption">

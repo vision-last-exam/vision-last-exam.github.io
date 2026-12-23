@@ -1,3 +1,4 @@
+import {glyph,icons,domains} from './fields.js?v=813d53bb32c0'
 // Draw the diagrams in page coordinates so they stay sharp at every zoom level.
 const ns = 'http://www.w3.org/2000/svg'
 const still = matchMedia('(prefers-reduced-motion: reduce)')
@@ -45,44 +46,58 @@ const start = -Math.PI/2
 const step = tau/total
 const sector = (r,a,b) => 'M'+polar(r,a)+' A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+polar(r,b)
 const engraving = svg(dial,'g',{class:'engraving'})
-for (const r of [91,97,109,190,204,235]) svg(engraving, 'circle',{r})
-for (let i=0;i<12;i++) {
-  const u = i*tau/12
-  svg(engraving,'path',{d:'M'+polar(238,u)+'L'+polar(i%3?243:252,u)})
+for (const r of [88,98,193,236]) svg(engraving,'circle',{r})
+for (let i=0;i<60;i++) {
+  const u = i*tau/60
+  svg(engraving,'path',{d:'M'+polar(239,u)+'L'+polar(i%5?242:250,u)})
 }
+const types=['sensing','tracking','decoding']
+const names=['Perception','Tracking','Inverse decoding']
 const filaments=svg(dial,'g',{class:'filaments'})
-for (let i=0;i<180;i++) {
-  const u=tau*i/180
-  const r=156 + Math.cos(u*12)*22
-  svg(filaments,'path',{d:'M'+polar(89,u)+'Q'+polar(r,u+.72)+' '+polar(187,u+.82),
-    opacity: .14+.28*(1+Math.sin(u*12))*.5})
+// Twelve overlapping shutter blades underneath the three calibrated arcs.
+for (let i=0;i<12;i++) {
+  const blade=svg(filaments,'g',{transform:'rotate('+i*30+')'})
+  svg(blade,'path',{class:'blade',d:'M0 -99 Q109 -105 166 -91 A189 189 0 0 0 98 -162 Q-22 -149 -49.5 -85.74 A99 99 0 0 1 0 -99Z'})
 }
 let n=0
 const slices=rows.map((row,i) => {
   const group=svg(dial,'g',{class:'sector'})
   const a=start+n*step, b=a+step*counts[i]
-  svg(group,'path',{class:'arc', d:sector(198,a+.014,b-.014)})
+  const middle=(a+b)/2
+  svg(group,'path',{class:'band',d:sector(147,a+.018,b-.018)})
+  svg(group,'path',{class:'arc',d:sector(196,a+.018,b-.018),pathLength:1})
   for (let k=0;k<counts[i];k++,n++) {
     const u=(n+.5)*step+start
-    svg(group,'path',{class:'mark',d:'M'+polar(210,u)+'L'+polar(227,u)})
+    const mark=svg(group,'path',{class:'mark',d:'M'+polar(207,u)+'L'+polar(227,u)})
+    mark.style.setProperty('--lag',Math.round(n/total*750)+'ms')
+    svg(group,'path',{class:'fiber',d:'M'+polar(102,u-.44)+' Q'+polar(128,u-.06)+' '+polar(187,u)})
   }
-  const hit = svg(group,'path',{class:'hit',d:sector(163,a,b)})
-  hit.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch') focusGroup(i)})
-  hit.addEventListener('pointerleave',()=>focusGroup(-1))
-  hit.addEventListener('click',()=>row.querySelector('a').click())
-  row.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch') focusGroup(i)})
-  row.addEventListener('pointerleave',()=>focusGroup(-1))
+  const point=svg(group,'g',{class:'iris-symbol',transform:'translate('+polar(151,middle)+')'})
+  svg(point,'circle',{r:25})
+  svg(point,'path',{d:icons[types[i]],transform:'translate(-14 -14) scale(1.1667)'})
+  const hit=svg(group,'path',{class:'hit',d:sector(164,a,b)})
+  const link=row.querySelector('a')
+  const thumb=link.querySelector('.thumb')
+  thumb.innerHTML=glyph(types[i])
+  const show=e=>{if(e.pointerType!=='touch') focusGroup(i)}
+  for (const el of [hit,row]) {
+    el.addEventListener('pointerenter',show)
+    el.addEventListener('pointerleave',()=>focusGroup(-1))
+  }
+  hit.addEventListener('click',()=>link.click())
   row.addEventListener('focusin',()=>focusGroup(i))
   row.addEventListener('focusout',()=>focusGroup(-1))
   return group
 })
 function focusGroup(i) {
   dial.classList.toggle('selected',i!==-1)
-  slices.forEach((el,j) => {
+  slices.forEach((el,j)=>{
     el.classList.toggle('active',i===j)
     rows[j].classList.toggle('active',i===j)
   })
-  readout.querySelector('strong').textContent = counts[i] ?? total
+  readout.querySelector('strong').textContent=counts[i] ?? total
+  readout.querySelector('span').textContent=names[i] ?? 'tasks'
+  readout.style.color=i<0?'':'var(--c'+(i+1)+')'
   if (!still.matches) readout.animate([{opacity:.52,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:360,easing:ease})
 }
 dial.parentElement.classList.add('drawn')
@@ -123,7 +138,15 @@ const controls=plot.querySelector('.chart-filters')
 const models = [...plot.querySelectorAll('li')].map(li => ({
   li, successes:[parseInt(li.querySelector('.passed').textContent), ...li.dataset.passed.split(' ').map(Number)]
 }))
-const groups=[total,...counts]
+const groups=[total,...counts,...domains.map(d=>d.size)]
+for (const model of models) {
+  const name=model.li.querySelector('.model-label').textContent
+  model.successes.push(...domains.map(domain=>domain.passed[name]))
+}
+const choice=plot.querySelector('.domain-choice select')
+domains.forEach(domain=>choice.add(new Option(domain.name,domain.id)))
+choice.onchange=()=>compare(choice.selectedIndex ? choice.selectedIndex+3 : 0)
+choice.parentElement.hidden=false
 const title=plot.querySelector('#rate-title')
 const buttons=[...controls.querySelectorAll('button')]
 
@@ -135,15 +158,19 @@ const raysBySize=new Map()
 function bundle(size) {
   if (raysBySize.has(size)) return raysBySize.get(size)
   const wrap=svg(field,'g',{})
+  // Keep small domains readable while preserving the same left-to-right scale.
+  const weight=Math.max(1.3,Math.min(24,160/size))
+  const amplitude=Math.min(1,size/25)
+  wrap.style.setProperty('--weight',weight)
   const rays=[]
   for (let k=0;k<size;k++) {
     const t=(k+.5)/size
     const wave=Math.sin(Math.PI*t)
     const x=16+448*t
-    const y=140-35*Math.cos(2*Math.PI*(t-.22))
-    const lean=70*Math.sin(2*Math.PI*t)
-    const h=24+Math.pow(Math.sin(Math.PI*(2.05*t+.025)),2)*73
-    const ray=svg(wrap,'path',{d:'M'+x+' '+(y-h)+' Q'+(x+lean*.65)+' '+(y+wave*18)+' '+(x+lean*.40)+' '+(y+h)})
+    const y=140-35*amplitude*Math.cos(2*Math.PI*(t-.22))
+    const lean=70*amplitude*Math.sin(2*Math.PI*t)
+    const h=66+amplitude*(Math.pow(Math.sin(Math.PI*(2.05*t+.025)),2)*73-42)
+    const ray=svg(wrap,'path',{class:'ray',d:'M'+x+' '+(y-h)+' Q'+(x+lean*.65)+' '+(y+wave*18)+' '+(x+lean*.40)+' '+(y+h)})
     ray.style.setProperty('--delay',Math.round(t*440)+'ms')
     rays.push(ray)
   }
@@ -184,26 +211,32 @@ inspect(leader)
 const resultLinks=[...document.querySelectorAll('.lb-preview a')].map(a=>[a,a.getAttribute('href')])
 const capabilityKeys=['','perception','tracking','decoding']
 function compare(index) {
-  if (buttons[index].getAttribute('aria-pressed')==='true') return
+  if (selected===index) return
   const size=groups[index]
   const sorted=[...models].sort((a,b)=>b.successes[index]-a.successes[index])
   selected=index
+  const domain=domains[index-4]
+  choice.value=domain?.id ?? ''
+  choice.parentElement.classList.toggle('chosen',!!domain)
   for (const [link,base] of resultLinks) {
     const join=base.includes('?') ? '&' : '?'
-    link.setAttribute('href', index ? base+join+'capability='+capabilityKeys[index] : base)
+    link.setAttribute('href', domain ? base+join+'domain='+domain.id : index ? base+join+'capability='+capabilityKeys[index] : base)
   }
   leader=sorted[0]
   inspect(leader)
   const before=sorted.map(({li})=>[li,li.querySelector('i'),li.querySelector('.rate-plot b')].map(el=>el.getBoundingClientRect()))
   plot.classList.add('compared')
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed', i===index))
-  title.textContent=index ? 'Pass rate across '+size+' tasks' : 'Pass rate across all '+size+' tasks'
+  const ceiling=domain ? 1 : .4
+  plot.style.setProperty('--max',ceiling)
+  plot.querySelectorAll('.rate-axis div span').forEach((tick,n)=>tick.textContent=Math.round(n*ceiling*25)+'%')
+  title.textContent=domain ? domain.name+' · '+size+' tasks' : index ? 'Pass rate across '+size+' tasks' : 'Pass rate across all '+size+' tasks'
   let rank=0
   sorted.forEach(({li,successes},i)=>{
     if (!i || successes[index]!==sorted[i-1].successes[index]) rank=i+1
     const rate=successes[index]/size
     li.style.setProperty('--s',rate)
-    li.classList.toggle('inside',rate>.35)
+    li.classList.toggle('inside',rate/ceiling>.86)
     li.querySelector('.place').textContent=rank
     li.querySelector('.rate-plot b').textContent=(rate*100).toFixed(1)+'%'
     li.querySelector('.passed').firstChild.data=successes[index]+'/'+size

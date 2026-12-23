@@ -1,4 +1,5 @@
 import { cases } from './scenes.js?v=b6d2dd3c68de';
+import { glyph } from './fields.js?v=813d53bb32c0';
 
 const root = document.querySelector('#showcase');
 const $ = selector => root.querySelector(selector);
@@ -7,6 +8,16 @@ const article = $('.case-study'), strip = $('.filmstrip'), screen = $('.footage'
 const surface = $('.play-surface'), seek = $('.seek input'), clock = $('.transport output');
 const guide = $('.cue-list'), reading = $('.reading'), dialog = $('dialog');
 const modes = [...root.querySelectorAll('[data-view]')];
+const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+const easing = 'cubic-bezier(.18,.75,.22,1)';
+chapterLinks.forEach(link => link.insertAdjacentHTML('afterbegin',glyph(link.hash.slice(6))));
+modes.forEach((button,i)=>button.insertAdjacentHTML('afterbegin',glyph(i ? 'tracking' : 'video')));
+function arrive(el,delay=0,shift=9) {
+  if (quiet.matches) return;
+  el.getAnimations().filter(anim=>anim.id==='arrive').forEach(anim=>anim.cancel());
+  el.animate([{opacity:.12,transform:'translateY('+shift+'px)'},{opacity:1,transform:'none'}],
+    {id:'arrive',duration:380,delay,easing,fill:'backwards'});
+}
 const buttons = Object.fromEntries([...root.querySelectorAll('[data-action]')].map(el => [el.dataset.action, el]));
 const paths = {
   play: 'M6 3.8 20 12 6 20.2Z', pause: 'M7 5v14M17 5v14',
@@ -82,6 +93,7 @@ function describe(t) {
   const note = document.createElement('p');
   note.textContent = reveal ? task.detail : task.steps[n].text;
   reading.append(note);
+  arrive(reading,0,5);
 }
 
 function paint(seconds) {
@@ -148,6 +160,25 @@ function openMedia() {
   cancelAnimationFrame(raf);
   video.pause();
   const old = video;
+  // Only the new video owns the player. A still of the previous frame bridges
+  // the poster swap so a slow decode never exposes a blank flash.
+  const pane=old.parentElement;
+  pane.querySelector('.afterimage')?.remove();
+  let still;
+  if (!quiet.matches && old.poster) {
+    if (old.readyState>=2 && screen.classList.contains('started')) {
+      still=document.createElement('canvas');
+      still.width=old.videoWidth;
+      still.height=old.videoHeight;
+      still.getContext('2d').drawImage(old,0,0);
+    } else {
+      still=new Image();
+      still.src=old.poster;
+    }
+    still.className='afterimage';
+    still.setAttribute('aria-hidden','true');
+    old.after(still);
+  }
   video = document.createElement('video');
   old.replaceWith(video);
   old.removeAttribute('src');
@@ -162,6 +193,16 @@ function openMedia() {
   v.playsInline = true;
   v.preload = study ? 'auto' : 'none';
   v.poster = (study ? source + current : reel(current)) + '.webp';
+  if (still) {
+    const next=new Image();
+    next.src=v.poster;
+    const fade=()=>{
+      if (!still.isConnected) return;
+      still.animate([{opacity:1},{opacity:0}],{duration:320,easing}).onfinish=()=>still.remove();
+    };
+    Promise.race([next.decode(),new Promise(resolve=>setTimeout(resolve,400))]).then(fade,fade);
+    v.addEventListener('play',()=>still.remove(),{once:true});
+  }
   v.muted = muted || study;
   v.defaultPlaybackRate = v.playbackRate = speed;
   v.setAttribute('aria-label', task.title + (study ? ', silent challenge' : ', narrated walkthrough'));
@@ -219,12 +260,16 @@ function loadMode(isStudy) {
   $('.seek i').innerHTML = study ? '' : task.steps.slice(1).map(step =>
     `<b style="left:${step.at * 100 / task.duration}%"></b>`).join('');
   openMedia();
+  if (study) arrive($('.study-tools'));
+  else [...guide.children].forEach((b,j)=>arrive(b,j*45));
 }
 
 function choose(index) {
   if (current === index) return;
   const chapter = chapterOf(index);
   if (chapterOf(current) !== chapter) {
+    root.style.setProperty('--chapter',chapter);
+    root.style.setProperty('--accent','var(--c'+(chapter+1)+')');
     chapterLinks.forEach((link, j) => {
       if (j === chapter) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -235,6 +280,8 @@ function choose(index) {
         <span class="still"><img src="${reel(i)}.webp" width="1600" height="736" alt=""></span>
         <span>${title}<small>${duration.toFixed(1)} s</small></span></a>`;
     }).join('');
+    strip.scrollLeft=0;
+    [...strip.children].forEach((link,i)=>arrive(link,45*i));
   }
   current = index;
   task = cases[index];
@@ -243,7 +290,13 @@ function choose(index) {
     else link.removeAttribute('aria-current');
   }
   $('#case-question').textContent = task.question;
+  arrive($('#case-question'));
   article.hidden = false;
+  const thumb=strip.querySelector('[aria-current]');
+  const dx=thumb.getBoundingClientRect().left-strip.getBoundingClientRect().left;
+  if (dx<0 || dx+thumb.offsetWidth>strip.clientWidth) {
+    strip.scrollBy({left:dx,behavior:quiet.matches?'instant':'smooth'});
+  }
   loadMode(study);
 }
 const find = hash => cases.findIndex((_, i) => id(i) === hash);

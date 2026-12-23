@@ -82,3 +82,19 @@ if (badge) {
   badge.addEventListener("error",hide);
   if (badge.complete && !badge.naturalWidth) hide();
 }
+
+// Give readers at the end of any page direct routes into the benchmark.
+const footer=document.querySelector('footer.foot')
+if (footer) {
+  const nav=document.createElement('nav')
+  nav.className='chapter-nav'
+  nav.setAttribute('aria-label','Explore the benchmark')
+  const home=document.querySelector('.wordmark').href
+  for (const [route,name] of [['#showcase','Task showcase'],['#task-categories','Visual capabilities'],['#results','Model performance'],['tasks/#domains','Task gallery'],['leaderboard/','Leaderboard'],['#citation','Citation']]) {
+    const link=document.createElement('a')
+    link.href=new URL(route,home)
+    link.textContent=name
+    nav.append(link)
+  }
+  footer.before(nav)
+}
