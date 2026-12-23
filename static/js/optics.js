@@ -1,4 +1,4 @@
-import {glyph,icons,domains} from './fields.js?v=vle10m341870'
+import {glyph,icons,domains} from './fields.js?v=vle10m3'
 // Draw the diagrams in page coordinates so they stay sharp at every zoom level.
 const ns = 'http://www.w3.org/2000/svg'
 const still = matchMedia('(prefers-reduced-motion: reduce)')

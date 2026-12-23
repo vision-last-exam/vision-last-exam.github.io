@@ -1,4 +1,4 @@
-import {domains,glyph} from './fields.js?v=vle10m341870'
+import {domains,glyph} from './fields.js?v=vle10m3'
 
 const board = document.querySelector('#leaderboard')
 const picker = board.querySelector('[data-model-picker]')
