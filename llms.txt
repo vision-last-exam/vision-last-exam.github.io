@@ -1,6 +1,6 @@
-# Vision's Last Exam: Benchmarking Superhuman Visual Intelligence
+# Vision's Last Exam (VLE): A Native Multimodal Benchmark for Superhuman Visual Intelligence
 
-> Vision's Last Exam (VLE) is a benchmark by CUHK-Shenzhen and Arkevo. It tests whether frontier models can recover information that trained observers miss even with replay, slow motion and zoom.
+> Vision's Last Exam (VLE) is a native multimodal benchmark for superhuman visual intelligence from CUHK-Shenzhen and Arkevo. It tests whether frontier models can recover information that trained observers miss even with replay, slow motion and zoom.
 
 Each task requires visual evidence from images or video. Some tasks also include audio. Independent measurements or records establish ground truth. A deterministic verifier checks the agent’s JSON answer. A task earns 1 only when every required condition is met and 0 otherwise.
 
@@ -19,6 +19,6 @@ Each task requires visual evidence from images or video. Some tasks also include
 
 ## Citation and release status
 
-- [Suggested citation](https://vision-last-exam.github.io/#citation): CUHK-Shenzhen and Arkevo. Vision's Last Exam: Benchmarking Superhuman Visual Intelligence. 2026.
+- [Suggested citation](https://vision-last-exam.github.io/#citation): Vision's Last Exam (VLE) Contributors. Vision's Last Exam (VLE): A Native Multimodal Benchmark for Superhuman Visual Intelligence. 2026. [v0.1.0](https://github.com/vision-last-exam/vision-last-exam).
 
-The examples show reference answers. Official VLE scores and model traces have not been released. The preview rankings are placeholders.
+The examples show reference answers. The [leaderboard](https://vision-last-exam.github.io/leaderboard/) reports pass rates across all 122 tasks. Timing averages cover only tasks with recorded durations. Model traces are not yet available.
